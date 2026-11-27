@@ -5128,7 +5128,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
         '<div class="ks-chpick" '+(run?'':'style="display:none"')+'><label>Lock to channel</label>'+
           '<select id="ks-ch"></select> <button class="btn sm" id="ks-lock">Lock</button>'+
           '<div class="ks-mut">Tip: lock to your target\u2019s channel so you don\u2019t hop away and miss its packets. HomeNet_5G is on channel 36; the flat\u2019s 2.4 GHz gear is on 1, 6 and 11.</div></div>'+
-        (ENV.lab4.kismetRunning?'<div class="ks-logbox"><button class="btn sm" id="ks-log">'+(ENV.lab4.logged?'Logged ✓ HomeNet_capture.pcapng':'�save capture → .pcapng')+'</button> <span class="ks-mut">Wireshark (Lab 4B) opens this file.</span></div>':'')+
+        (ENV.lab4.kismetRunning?'<div class="ks-logbox"><button class="btn sm" id="ks-log">'+(ENV.lab4.logged?'Logged ✓ HomeNet_capture.pcapng':'Save capture → .pcapng')+'</button> <span class="ks-mut">Wireshark (Lab 4B) opens this file.</span></div>':'')+
         '</div>';
       var sel=$('#ks-ch',v); if(sel){ var chs=[1,6,11,36]; sel.innerHTML=chs.map(function(c){return '<option value="'+c+'">'+c+' — '+chFreq(c)+' MHz ('+bandOf(c)+')</option>';}).join(''); if(ENV.lab4.channel)sel.value=ENV.lab4.channel; }
       var add=$('#ks-add',v); if(add)add.onclick=function(){ Kismet.startCapture('wlan0mon'); };
@@ -8768,6 +8768,170 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
   var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 })();
 
+
+/* ============================================================================
+   GUIDED TRAINING FIX  (Nov 2026)
+   1. zphisher no longer traps the terminal after the phishing lessons. It has
+      its own prompt, it stops when the lesson moves on, and it stops by itself
+      if a normal shell command is typed while it is listening.
+   2. A lesson only ticks when its command actually worked (state is checked),
+      and the mentor says why when it didn't.
+   3. Back never locks you out of a step you've already passed, and going back
+      no longer throws the Lab 4 worksheet over everything.
+   4. Kismet lessons: no extra commands to type; the capture step lists each
+      click in order. "Run it for me" is a visible button.
+   ========================================================================== */
+(function(){
+  if(typeof Tutorial==='undefined' || typeof Term==='undefined') return;
+  var $q = function(s){ return document.querySelector(s); };
+  var say = function(m){ try{ toast(m); }catch(e){} };
+  var WIFI = (window.TARGET && TARGET.wifi) || 'HomeNet_5G';
+
+  /* ---------- 1. zphisher: own prompt, clean stop ---------- */
+  if(typeof promptLead==='function'){
+    var _lead = promptLead;
+    promptLead = function(){
+      if(Term.mode==='zphisher') return '<span class="p">zphisher</span> <span class="b">&gt;</span>&nbsp;';
+      return _lead();
+    };
+  }
+  function zphOn(){ return Term.mode==='zphisher'; }
+  function zStop(msg){
+    if(!zphOn()) return false;
+    try{ Term.print('^C','dim'); }catch(e){}
+    try{ if(window.ZPHISH && ZPHISH.end) ZPHISH.end(); }catch(e){}
+    Term.mode='sh';
+    if(msg){ try{ Term.print('<span class="y">'+msg+'</span>'); }catch(e){} }
+    try{ Term.showPrompt(); }catch(e){}
+    return true;
+  }
+  window.zphisherStop = zStop;
+
+  // Typing a normal shell command while zphisher is only listening stops it first,
+  // so the command runs instead of being swallowed with "Still listening ...".
+  var ZINPUT = /^(open|login|exit|q|quit|y|n|yes|no|\d+)$/i;
+  var _submit = Term.submit;
+  Term.submit = function(raw){
+    var line  = String(raw==null?'':raw).trim();
+    var first = line.replace(/^sudo\s+/,'').split(/\s+/)[0] || '';
+    var listening = !window.ZPHISH || ZPHISH.stage==='listen' || !ZPHISH.stage;
+    if(zphOn() && listening && first && !ZINPUT.test(first) && typeof CMD!=='undefined' && CMD[first]){
+      zStop('[-] zphisher stopped so your command runs in the normal shell. (In a real terminal you press Ctrl+C first.)');
+    }
+    Term._modeAtSubmit = Term.mode;
+    return _submit.apply(this, arguments);
+  };
+
+  /* ---------- 2. only tick a lesson when its command really worked ---------- */
+  var VERIFY = [
+    { re:/airmon-ng/,   ok:function(){ return !!ENV.monitor; },
+      fail:'Your Wi-Fi card is still in normal (managed) mode. Click <b>Run it for me</b> to try again.' },
+    { re:/airodump-ng/, ok:function(){ return !!ENV.monitor; },
+      fail:'airodump-ng needs the card in monitor mode first. Press <b>Back</b> and run <code>airmon-ng start wlan0</code>.' },
+    { re:/aireplay-ng/, ok:function(){ return !!ENV.handshake; },
+      fail:'No handshake was captured. The card must be in monitor mode: press <b>Back</b> to <i>Turn your card into a listener</i> first.' },
+    { re:/aircrack-ng/, ok:function(){ return !!ENV.handshake; },
+      fail:'There is no handshake to crack yet. Press <b>Back</b> to <i>The clever move: kick him off</i> and capture one first.' },
+    { re:/kismet-setup/, ok:function(){ return !!(ENV.lab4 && ENV.lab4.kismetInstalled); },
+      fail:'Kismet didn’t install. Click <b>Run it for me</b> to try again.' }
+  ];
+  function verifierFor(s){
+    for(var k=0;k<VERIFY.length;k++){ if(s && s.cmd && VERIFY[k].re.test(s.cmd)) return VERIFY[k]; }
+    return null;
+  }
+  function showFail(s, msg){
+    var interp=$q('#tutInterp');
+    if(interp){ interp.style.display='block'; interp.classList.add('bad'); interp.innerHTML='<b>That didn’t work yet.</b> '+msg; }
+    var lbl=$q('#tutTurn .tut-turn-lbl'); if(lbl) lbl.textContent='▶ Try again — it’s typed for you';
+    setTimeout(function(){ if(Term.input && s && s.cmd){ Term.input.value=s.cmd; } }, 150);
+    say('That command didn’t do its job yet — see the mentor card');
+    setTimeout(function(){ try{ Tutorial.position(s); }catch(e){} }, 60);
+  }
+  var _onc = Tutorial.onCommand;
+  Tutorial.onCommand = function(cmd){
+    if(!this.active || !this.awaiting || !this.awaiting.test(cmd)) return;
+    var self=this, idx=this.i, s=this.steps[idx]||{};
+    if(Term._modeAtSubmit==='zphisher' && s.event!=='phish' && s.event!=='social'){
+      return showFail(s, 'Your terminal was still inside <b>zphisher</b>, so that command never ran. Click <b>Run it for me</b> and it will run in the normal shell.');
+    }
+    var v=verifierFor(s);
+    if(!v) return _onc.call(this, cmd);
+    var t0=Date.now();
+    (function poll(){
+      if(!self.active || self.i!==idx) return;
+      var ok=false; try{ ok=v.ok(); }catch(e){}
+      if(ok){ var interp=$q('#tutInterp'); if(interp) interp.classList.remove('bad'); _onc.call(self, cmd); return; }
+      if(Date.now()-t0 < 3000) return setTimeout(poll, 150);
+      showFail(s, v.fail);
+    })();
+  };
+
+  /* ---------- 3. Back that behaves ---------- */
+  var _start = Tutorial.start;
+  Tutorial.start = function(){ this._reached=0; return _start.apply(this, arguments); };
+
+  var _go = Tutorial.go;
+  Tutorial.go = function(n){
+    var steps=this.steps||[], from=this.i||0;
+    if(typeof n!=='number' || isNaN(n)) n=0;
+    var to=Math.max(0, Math.min(n, steps.length-1)), forward=to>from;
+    var reached=Math.max(this._reached||0, from);
+    var s=steps[to];
+    // Moving on from the phishing lessons: take the fake page down so the terminal is a shell again.
+    if(forward && s && s.event!=='phish' && s.event!=='social' && zphOn() && window.ZPHISH && ZPHISH.stage==='listen'){
+      zStop('[-] zphisher stopped: you have his password, so the fake page comes down. (Real terminal: Ctrl+C.) You’re back in the normal shell.');
+    }
+    // Going back must not re-open the big Lab 4 worksheet on top of everything.
+    var held=null;
+    if(!forward && s && typeof s.open==='function' && /Lab4/.test(String(s.open))){ held=s.open; s.open=null; }
+    var interp=$q('#tutInterp'); if(interp) interp.classList.remove('bad');
+    try{ _go.call(this, n); } finally { if(held) s.open=held; }
+    this._reached=Math.max(reached, this.i);
+
+    var st=steps[this.i], next=$q('#tutNext'), sp=$q('.tut-nav .sp'), lbl=$q('#tutTurn .tut-turn-lbl');
+    var gated=st && ((st.cmd && st.match) || st.event);
+    var isDone=!!(this.done[this.i] || (this.eventDone && this.eventDone[this.i]));
+    if(gated && !isDone && this.i<reached && next){
+      next.disabled=false;
+      if(sp) sp.innerHTML='<span class="tut-skip">already done before — Next is open</span>';
+    }
+    if(gated && isDone && !forward && lbl && st.cmd){
+      lbl.textContent='✓ Done — press Enter in the terminal to run it again';
+    }
+  };
+
+  /* ---------- 4. Kismet lessons: no extra typing, every click listed ---------- */
+  var _build = Tutorial.build;
+  Tutorial.build = function(){
+    _build.apply(this, arguments);
+    (this.steps||[]).forEach(function(s){
+      var ph=s.phase||'';
+      if(/Sniff · kismet/.test(ph)){
+        s.body='<b>Kismet</b> is a wireless sniffer: it records every Wi-Fi frame in range into a <code>.pcapng</code> file. First, install it. The install command is already typed in the terminal — press <b>Enter</b> there, or click <b>Run it for me</b>.';
+        s.interp='Installed. Press <b>Next</b> and I’ll open Kismet for you — there’s nothing else to type.';
+      }
+      if(/Sniff · capture/.test(ph)){
+        s.body='Kismet is open. Do these four clicks in the Kismet window:<br>'+
+          '<b>1.</b> <b>Create &amp; sign in</b> (the login is filled in for you).<br>'+
+          '<b>2.</b> The <b>Data Sources</b> tab → <b>Add data source</b>. Your radio starts recording.<br>'+
+          '<b>3.</b> Choose channel <b>36</b> (the target, '+WIFI+') → <b>Lock</b>. Kismet stops hopping between channels, so it doesn’t miss his packets.<br>'+
+          '<b>4.</b> <b>Save capture → .pcapng</b>. That file is what Wireshark reads next.';
+      }
+    });
+  };
+
+  /* ---------- styles ---------- */
+  var css=''+
+    '.tut-interp.bad{background:#2a1416;border-left-color:#ef5350;color:#f3d3d3}.tut-interp.bad b{color:#ffb4b4}'+
+    '#tutRunFor{display:inline-block;margin-top:6px;padding:4px 11px;border-radius:6px;background:#1f6feb;color:#fff!important;text-decoration:none;font-weight:700;font-size:11.5px}'+
+    '#tutRunFor:hover{background:#2f7cf6}';
+  var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
+  var hint=$q('#tutHint');
+  if(hint){
+    hint.innerHTML='It’s already typed in the terminal — press <b>Enter</b> there, or:<br><a href="#" id="tutRunFor">▶ Run it for me</a>';
+    var rf=$q('#tutRunFor'); if(rf) rf.onclick=function(e){ e.preventDefault(); Tutorial.runFor(); };
+  }
+})();
 
 </script>
 </body>
