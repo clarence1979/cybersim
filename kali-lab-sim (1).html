@@ -5160,12 +5160,12 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       for(var ch=1;ch<=11;ch++){ var h=Math.round(12+counts[ch]/max*120); var hot=counts[ch]>=2;
         bars+='<div class="ks-bar"><div class="ks-barfill '+(hot?'hot':'')+'" style="height:'+h+'px"></div><div class="ks-barn">'+counts[ch]+'</div><div class="ks-barx">ch '+ch+'<br>'+chFreq(ch)+'</div></div>'; }
       var busy24=ENV.aps.filter(function(a){return a.ch<=11;}).length;
-      var leastCh=1,least=99; for(var k=1;k<=11;k++){ if(counts[k]<least){least=counts[k];leastCh=k;} }
+      
       v.innerHTML='<div class="ks-pad"><h4 class="ks-h">2.4 GHz occupancy</h4><div class="ks-chart">'+bars+'</div>'+
         '<div class="ks-stats"><div><b>'+busy24+'</b> networks in the 2.4 GHz band</div>'+
-        '<div>Busiest: channels with 2+ overlapping networks (red)</div>'+
-        '<div>Least used right now: <b>channel '+leastCh+'</b> ('+chFreq(leastCh)+' MHz)</div></div>'+
-        '<p class="ks-p ks-mut">2.4 GHz has only three non-overlapping channels (1, 6, 11), so congestion here is normal in a block of flats. Use this chart to answer the worksheet questions on congestion and least-used channel.</p></div>';
+        '<div>Red bar = two or more networks sharing one channel</div>'+
+        '<div>Channels that don\u2019t overlap: <b>1, 6 and 11</b></div></div>'+
+        '<p class="ks-p ks-mut">2.4 GHz has only three non-overlapping channels (1, 6, 11), so congestion here is normal in a block of flats. Use this chart to answer the worksheet question on congestion.</p></div>';
     },
     startCapture(src){
       if(!ENV.monitor){ toast('Enable monitor mode first (airmon-ng start wlan0)'); return; }
@@ -5467,9 +5467,9 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       {type:'written',q:'<b>Common frequencies &amp; channels.</b> From your survey, list three frequencies and three channels in use around you. Why do 2.4 GHz networks cluster on channels 1, 6 and 11?',
         ph:'Frequencies\u2026 channels\u2026 reason\u2026',
         model:'Typical answers: 2412 MHz (ch 1), 2437 MHz (ch 6), 2462 MHz (ch 11), plus 5 GHz entries like 5180 MHz (ch 36). Networks cluster on 1/6/11 because those are the only three <b>non-overlapping</b> channels in the 2.4 GHz band \u2014 each Wi-Fi channel is ~20 MHz wide but they\u2019re spaced only 5 MHz apart, so 1/6/11 are the widest-separated set that don\u2019t interfere.'},
-      {type:'mcq',q:'<b>Congestion.</b> Open Kismet \u2192 <b>Channels \u00b7 2.4 GHz</b>. Based on the occupancy chart, is the 2.4 GHz band congested, and which channel is least used?',
-        o:['Not congested; every channel is empty','Congested \u2014 several channels carry 2+ overlapping networks; the least-used channel is whichever bar is lowest (e.g. 3 or 9)','Congested, but only 5 GHz matters','You cannot tell congestion from channel occupancy'],a:1,
-        why:'The chart shows multiple networks stacked on 1/6/11 (red = 2+ overlapping), which is congestion; the least-used channel is the shortest bar. In a block of flats this is the normal picture and the reason 5 GHz (channel 36+) is preferred.'},
+      {type:'mcq',q:'<b>Congestion.</b> Open Kismet \u2192 <b>Channels \u00b7 2.4 GHz</b>. Only channels 1, 6 and 11 don\u2019t overlap each other. If you were setting up a new 2.4 GHz router in this block of flats, which channel would be the <b>worst</b> choice?',
+        o:['Channel 1','Channel 6','Channel 11','It makes no difference'],a:1,
+        why:'Channel 6 already carries two networks (the red bar: FlatB_2G and Linksys), and the networks on channels 3 and 9 overlap it too, so a new router there would compete with all four. Channels 1 and 11 carry one network each, so either is a better choice. Networks stick to 1, 6 and 11 because the in-between channels overlap their neighbours. In crowded buildings this is also why 5 GHz (channel 36 and up) is preferred.'},
       {type:'do',q:'<b>Save the capture.</b> In Kismet \u2192 Data Sources, click <b>save capture \u2192 .pcapng</b>. This is the <code>HomeNet_capture.pcapng</code> file Lab 4B analyses.',
         launch:[['kismet','Open Kismet']], confirm:'I saved HomeNet_capture.pcapng'}
     ];
@@ -5531,7 +5531,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
           '<div class="l4-obj"><div class="l4-objh">What you will accomplish</div><ol>'+
           '<li>Install and launch Kismet; put the adaptor into monitor mode and add a data source.</li>'+
           '<li>Survey the SSIDs around you: record frequency, channel and signal, and estimate distance with the log-distance model.</li>'+
-          '<li>Judge 2.4 GHz congestion and find the least-used channel.</li>'+
+          '<li>Judge 2.4 GHz congestion and choose the best channel for a new router.</li>'+
           '<li>Save the capture as a <code>.pcapng</code> file.</li>'+
           '<li>Stand up an unencrypted HTTP webmail server and confirm it from a second device.</li>'+
           '<li>Open the capture in Wireshark, filter <code>http</code>, and read cleartext credentials and an email body.</li>'+
