@@ -9516,6 +9516,147 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
   var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 })();
 
+/* ===================== Report + AI Mentor fixes =====================
+   Engagement report: students write each fix and rate each risk themselves, then compare
+   with the model; Sign waits until the report is written; draft is kept; download as .md.
+   AI Mentor: says why it fell back to the offline mentor; warns before remembering a key
+   on a shared computer; current default Claude model. */
+(function(){
+  if(typeof document==='undefined') return;
+  var E=(typeof esc==='function')?esc:function(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); };
+
+  /* ---------- engagement report ---------- */
+  try{
+    var R=window.Report; if(R && typeof openWindow==='function'){
+      var T=window.TARGET||{};
+      var KEY='kls_report_draft', MINFIX=20, MINSUM=40;
+      var FINDINGS=[
+        {id:'osint', title:'Public data exposure (OSINT)', found:'Work email + reused handle let us link the person across services.', fix:'Minimise the public footprint; keep personal and work identities separate.', risk:'Medium', why:'Easy to do and it fed every later step, but on its own it exposes no account.'},
+        {id:'phish', title:'Phishing / credential theft', found:'A look-alike login captured a valid password.', fix:'Phishing-resistant MFA (passkeys / FIDO2 security keys); train staff to check the address bar before signing in.', risk:'High', why:'One stolen password unlocked everything that followed.'},
+        {id:'social', title:'Account takeover & oversharing', found:'Posts leaked the home network name and devices.', fix:'Private profiles; never post network names, devices or travel plans.', risk:'Medium', why:'It pointed us at the next target, but only after the password was stolen.'},
+        {id:'wifi', title:'Weak Wi-Fi passphrase', found:(T.wifi?T.wifi+' used':'The home network used')+' a dictionary word, cracked offline in seconds.', fix:'A long random passphrase, or WPA3-SAE, which resists offline guessing.', risk:'High', why:'Once on the network, every device in the flat was reachable.'},
+        {id:'bt', title:'Bluetooth denial of service', found:'An unauthenticated flood dropped the speaker’s audio.', fix:'Keep firmware updated; turn off discoverable/pairing mode when not in use.', risk:'Low', why:'Annoying, but no data or accounts were exposed.'}
+      ];
+      var SUMMARY_MODEL='Starting from nothing but '+(T.name||'the client')+'’s name, we reached a work login, a social account, the home Wi-Fi and a device in the flat. The biggest risk is credential theft: one password captured by a look-alike login page unlocked everything that followed. First fix: phishing-resistant sign-in (passkeys or a security key), then a long random Wi-Fi passphrase.';
+      function loadD(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
+      function saveD(d){ try{ localStorage.setItem(KEY,JSON.stringify(d)); }catch(e){} }
+      function today(){ var d=new Date(); function p(n){ return (n<10?'0':'')+n; } return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
+      function len(s){ return String(s||'').replace(/\s+/g,' ').trim().length; }
+      function missing(d){ var out=[]; FINDINGS.forEach(function(f,i){ var x=d[f.id]||{}; if(len(x.fix)<MINFIX) out.push('fix for finding '+(i+1)); if(!x.risk) out.push('risk for finding '+(i+1)); }); if(len(d.summary)<MINSUM) out.push('summary'); return out; }
+      function written(d){ var n=0; FINDINGS.forEach(function(f){ var x=d[f.id]||{}; if(len(x.fix)>=MINFIX&&x.risk) n++; }); if(len(d.summary)>=MINSUM) n++; return n; }
+      function markdown(d){
+        var L=['# Penetration Test Report — '+(T.company||''),'','Prepared for '+(T.name||'')+' · authorised engagement · '+today(),'','## Summary','',(d.summary||'').trim()||'(not written)','','## Findings and fixes',''];
+        FINDINGS.forEach(function(f,i){ var x=d[f.id]||{}; L.push('### '+(i+1)+'. '+f.title); L.push(''); L.push('- **Found:** '+f.found); L.push('- **Risk:** '+(x.risk||'(not rated)')); L.push('- **Fix:** '+((x.fix||'').trim()||'(not written)')); L.push(''); });
+        return L.join('\n');
+      }
+      R.markdown=function(){ return markdown(loadD()); };
+      R.open=function(){
+        openWindow({id:'report',title:'Text Editor — engagement-report.md',icon:(typeof img==='function'?img('text-editor'):''),w:720,h:640,x:210,y:40,
+          mount:function(b){
+            var d=loadD();
+            var h='<div class="rep"><div class="rep-h">Penetration Test Report — '+E(T.company||'')+'</div>'+
+              '<div class="rep-sub">Prepared for '+E(T.name||'')+' · authorised engagement · '+E(today())+'</div>'+
+              '<div class="rep-intro"><b>This is the part the client pays for.</b> Write it for '+E(T.name?T.name.split(' ')[0]:'the client')+'’s manager, not for another tester: for each finding, rate how serious it is and say what to do about it in plain words. Then compare with the model.</div>';
+            FINDINGS.forEach(function(f,i){ var x=d[f.id]||{};
+              h+='<div class="rep-card" data-f="'+f.id+'"><div class="rep-t">'+(i+1)+'. '+E(f.title)+'</div><div class="rep-found"><b>What we found:</b> '+E(f.found)+'</div>'+
+                '<div class="rep-row"><label>Risk <select class="rep-risk" aria-label="Risk rating"><option value="">choose…</option>'+['High','Medium','Low'].map(function(r){ return '<option'+(x.risk===r?' selected':'')+'>'+r+'</option>'; }).join('')+'</select></label></div>'+
+                '<textarea class="rep-fix" placeholder="Your recommended fix, in plain words the client can act on…">'+E(x.fix||'')+'</textarea>'+
+                '<div class="rep-row"><button type="button" class="btn ghost sm rep-cmp">Compare with the model</button><span class="rep-gate"></span></div>'+
+                '<div class="rep-model" hidden><b>Model fix:</b> '+E(f.fix)+'<br><b>Model risk:</b> '+f.risk+' — '+E(f.why)+'</div></div>';
+            });
+            h+='<div class="rep-card" data-f="summary"><div class="rep-t">Summary for the client</div><div class="rep-found">Two or three sentences for someone non-technical: what you got into, the biggest risk, and the first fix to make.</div>'+
+              '<textarea class="rep-fix rep-sum" placeholder="Starting from only a name, we…">'+E(d.summary||'')+'</textarea>'+
+              '<div class="rep-row"><button type="button" class="btn ghost sm rep-cmp">Compare with the model</button><span class="rep-gate"></span></div>'+
+              '<div class="rep-model" hidden><b>Model summary:</b> '+E(SUMMARY_MODEL)+'</div></div>'+
+              '<div class="rep-foot"><span class="rep-prog"></span><div class="rep-btns"><button type="button" class="btn ghost sm" id="rep-dl">⬇ Download report (.md)</button> <button type="button" class="btn pri sm" id="rep-sign">✅ Sign &amp; close out engagement</button></div><div class="rep-msg" role="status"></div></div></div>';
+            b.innerHTML=h;
+            var root=b.querySelector('.rep');
+            function collect(){ var dd=loadD(); root.querySelectorAll('.rep-card').forEach(function(c){ var id=c.getAttribute('data-f'), ta=c.querySelector('textarea'); if(id==='summary'){ dd.summary=ta.value; return; } var x=dd[id]||{}; x.fix=ta.value; x.risk=c.querySelector('.rep-risk').value; dd[id]=x; }); saveD(dd); return dd; }
+            function refresh(){ var dd=loadD(), n=written(dd), miss=missing(dd);
+              root.querySelector('.rep-prog').textContent=n+' of '+(FINDINGS.length+1)+' sections written';
+              root.querySelector('#rep-sign').classList.toggle('rep-dim',miss.length>0);
+              root.querySelectorAll('.rep-card').forEach(function(c){ var ta=c.querySelector('textarea'), min=c.getAttribute('data-f')==='summary'?MINSUM:MINFIX, ok=len(ta.value)>=min; c.querySelector('.rep-cmp').classList.toggle('rep-dim',!ok); c.classList.toggle('rep-done',ok&&(c.getAttribute('data-f')==='summary'||!!c.querySelector('.rep-risk').value)); if(ok){ var g=c.querySelector('.rep-gate'); g.textContent=''; } });
+            }
+            root.addEventListener('input',function(){ collect(); refresh(); });
+            root.addEventListener('change',function(){ collect(); refresh(); });
+            root.querySelectorAll('.rep-cmp').forEach(function(btn){ btn.onclick=function(){ var c=btn.closest('.rep-card'), m=c.querySelector('.rep-model'), ta=c.querySelector('textarea'), min=c.getAttribute('data-f')==='summary'?MINSUM:MINFIX;
+              if(m.hidden && len(ta.value)<min){ var g=c.querySelector('.rep-gate'); g.textContent='Write your own version first — then compare.'; g.classList.remove('flash'); void g.offsetWidth; g.classList.add('flash'); return; }
+              m.hidden=!m.hidden; btn.textContent=m.hidden?'Compare with the model':'Hide the model'; }; });
+            root.querySelector('#rep-dl').onclick=function(){ collect(); try{ var blob=new Blob([markdown(loadD())],{type:'text/markdown'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='engagement-report.md'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500); }catch(e){} };
+            root.querySelector('#rep-sign').onclick=function(){ var dd=collect(), miss=missing(dd), msg=root.querySelector('.rep-msg');
+              if(miss.length){ msg.className='rep-msg warn'; msg.textContent='Not ready to sign — still missing: '+miss.join(', ')+'.'; return; }
+              msg.className='rep-msg good'; msg.textContent='✓ Signed. Download a copy if your teacher collects reports.';
+              try{ if(window.LabEvents) window.LabEvents.emit('report'); }catch(e){}
+              if(typeof toast==='function') toast('📝 Report signed — engagement closed. Well done.'); };
+            refresh();
+          }});
+        if(typeof focusWin==='function') focusWin('report');
+      };
+      var css='.rep{height:100%;overflow:auto;background:#0f141d;color:#dbe4f5;font:13px/1.55 system-ui,sans-serif;padding:18px 22px}'+
+        '.rep-h{color:#7de3ff;font-weight:700;font-size:16px}.rep-sub{color:#6b7488;margin:2px 0 12px;font-family:var(--mono,monospace);font-size:12px}'+
+        '.rep-intro{background:#13202f;border:1px solid #23406a;border-left:3px solid #39a0e0;border-radius:9px;padding:9px 12px;margin-bottom:12px}'+
+        '.rep-card{background:#121a27;border:1px solid #26324a;border-radius:10px;padding:11px 13px;margin-bottom:10px}.rep-card.rep-done{border-color:#22543c}'+
+        '.rep-t{font-weight:700;color:#ffb454;margin-bottom:3px}.rep-found{color:#c3ccdd;margin-bottom:6px}.rep-row{display:flex;gap:10px;align-items:center;margin:6px 0;flex-wrap:wrap}'+
+        '.rep-risk{background:#0b1220;color:#dbe4f5;border:1px solid #2a3a58;border-radius:6px;padding:3px 6px;margin-left:6px}'+
+        '.rep-fix{width:100%;min-height:58px;box-sizing:border-box;background:#0b1220;color:#e8eefb;border:1px solid #2a3a58;border-radius:8px;padding:8px 10px;font:13px/1.5 system-ui,sans-serif;resize:vertical}.rep-sum{min-height:80px}'+
+        '.rep-model{background:#0f2a1c;border:1px solid #2f7d55;border-radius:8px;padding:8px 10px;color:#c8f5dc}'+
+        '.rep-gate{color:#ffd79a;font-size:12.5px}.rep-gate.flash{animation:apwig .45s ease}.rep-dim{opacity:.55}'+
+        '.rep-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:6px;padding-top:10px;border-top:1px solid #1e2838}.rep-prog{color:#8fd0f0;font-weight:600;font-size:12.5px}'+
+        '.rep-msg{flex-basis:100%;font-size:13px}.rep-msg.warn{color:#f1dfa8}.rep-msg.good{color:#b6f0cf}'+
+        '@keyframes apwig{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}';
+      var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
+    }
+  }catch(e){ if(window.console) console.warn('report patch',e); }
+
+  /* ---------- AI Mentor ---------- */
+  try{
+    if(typeof AI!=='undefined' && AI && AI.send){
+      var NAMES={ollama:'Ollama',webllm:'WebLLM',openai:'OpenAI',anthropic:'Claude',gemini:'Gemini'};
+      if(AI.cfg && AI.cfg.models && AI.cfg.models.anthropic==='claude-haiku-4-5-20251001') AI.cfg.models.anthropic='claude-haiku-5-5';
+      AI.reason=function(pv,e){
+        var name=NAMES[pv]||pv, m=String((e&&e.message)||e||'');
+        if(m==='no key') return 'No API key entered for '+name+'.';
+        if(pv==='ollama' && /fetch|NetworkError|Load failed|ECONNREFUSED/i.test(m)) return 'No Ollama server is running on this computer (localhost:11434).';
+        if(pv==='webllm') return 'The in-browser model isn’t loaded'+(m&&m!=='WebLLM model not loaded'?' ('+m.slice(0,100)+')':'')+'.';
+        if(/Failed to fetch|NetworkError|Load failed/i.test(m)) return 'Couldn’t reach '+name+' — the network may be blocking it.';
+        if(m==='empty response') return name+' sent back an empty answer.';
+        return name+' returned an error: '+m.slice(0,140)+(m.length>140?'…':'')+'.';
+      };
+      AI.send=async function(){
+        var inp=document.querySelector('#ai-input'); if(this.body) inp=this.body.querySelector('#ai-input'); if(!inp) return;
+        var q=(inp.value||'').trim(); if(!q) return; inp.value='';
+        var sys=this.body&&this.body.querySelector('#ai-log .msg.sys'); if(sys) sys.remove();
+        this.addMsg('u',q); this.log.push({role:'user',content:q});
+        var t=this.addMsg('a','…'); if(t) t.classList.add('blink');
+        var ans='', pv=this.cfg.provider;
+        try{
+          if(pv==='ollama') ans=await this.callOllama();
+          else if(pv==='webllm') ans=await this.callWebLLM();
+          else if(pv==='openai') ans=await this.callOpenAI();
+          else if(pv==='anthropic') ans=await this.callAnthropic();
+          else if(pv==='gemini') ans=await this.callGemini();
+          if(!ans||!String(ans).trim()) throw new Error('empty response');
+          if(t){ t.classList.remove('blink'); t.textContent=ans; }
+        }catch(e){
+          ans=(typeof offlineMentor==='function')?offlineMentor(q):'';
+          if(t){ t.classList.remove('blink'); t.innerHTML='<span class="ai-why">'+E(this.reason(pv,e))+' This answer is from the built-in offline mentor.</span><br>'+E(ans).replace(/\n/g,'<br>'); }
+        }
+        this.log.push({role:'assistant',content:ans});
+      };
+      var _render=AI.render;
+      AI.render=function(){
+        _render.apply(this,arguments);
+        var pv=this.cfg.provider, b=this.body; if(!b) return;
+        if(pv==='openai'||pv==='anthropic'||pv==='gemini'){
+          var rem=b.querySelector('.remember'); if(rem && !b.querySelector('.ai-warn')){ var w=document.createElement('div'); w.className='note ai-warn'; w.textContent='On a shared school computer, leave this unticked — anyone who uses this browser afterwards could use your key.'; rem.parentNode.insertBefore(w,rem.nextSibling); }
+        }
+      };
+      var st2=document.createElement('style'); st2.textContent='.ai-why{display:block;color:#f1c98a;font-size:11px;margin-bottom:3px}.ai-warn{color:#f1c98a!important;margin-top:4px}';
+      document.head.appendChild(st2);
+    }
+  }catch(e){ if(window.console) console.warn('AI patch',e); }
+})();
+
 /* ===================== AP units: flow layer =====================
    Keeps a student's work when they move between sections (and when the window is
    closed and reopened), shows each section's steps at the top with ticks, adds
