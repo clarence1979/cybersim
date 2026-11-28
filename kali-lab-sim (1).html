@@ -5310,7 +5310,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       setTimeout(function(){
         ENV.lab4.webup=true;
         T('<span class="g">[\u2713] Insecure webmail is up on port 80 (HTTP, no TLS).</span>');
-        T('    Open it from another device at: <span class="b">http://'+ENV.lab4.kaliIP+'/login.php</span>');
+        T('    Open it from another device at: <span class="b">http://mail.northwind-lab.local/login.php</span>  (that name points to your IP, '+ENV.lab4.kaliIP+')');
         T('    Test creds already seeded: m.reed@northwind-trading.com / Spring2024!','dim');
       },520);
     }
@@ -5437,7 +5437,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       var t=tasks[+node.getAttribute('data-ti')]; if(!t||node._w)return; node._w=1;
       node.querySelectorAll('[data-open]').forEach(function(btn){ btn.onclick=function(){ try{ openTool(btn.getAttribute('data-open')); }catch(e){} }; });
       var rev=node.querySelector('.l4-reveal'); if(rev)rev.onclick=function(){ var m=node.querySelector('.l4-model'); var s=m.style.display==='none'; m.style.display=s?'block':'none'; rev.textContent=s?'Hide':(t.type==='num'?'Worked solution':t.type==='table'?'Show the maths':'Model answer'); };
-      var conf=node.querySelector('.l4-confirm'); if(conf)conf.onclick=function(){ conf.classList.add('done'); conf.textContent='\u2713 '+conf.textContent.replace(/^\u2713\s*/,''); var fb=node.querySelector('.l4-fb'); if(fb){fb.className='l4-fb good';fb.textContent='Done.';} };
+      var conf=node.querySelector('.l4-confirm'); if(conf)conf.onclick=function(){ var why=t.check&&t.check(); if(why){ var wf=node.querySelector('.l4-fb'); if(wf){wf.className='l4-fb warn';wf.innerHTML=why;} return; } conf.classList.add('done'); conf.textContent='\u2713 '+conf.textContent.replace(/^\u2713\s*/,''); var fb=node.querySelector('.l4-fb'); if(fb){fb.className='l4-fb good';fb.textContent='Done.';} };
       var chk=node.querySelector('.l4-check'); var fb=node.querySelector('.l4-fb');
       if(t.type==='mcq'&&chk)chk.onclick=function(){ var s=node.querySelector('input[name=l4q'+node.getAttribute('data-ti')+']:checked'); if(!s){fb.className='l4-fb warn';fb.textContent='Choose an option.';return;} var ok=+s.value===t.a; fb.className='l4-fb '+(ok?'good':'bad'); fb.innerHTML=(ok?'\u2713 ':'\u2717 ')+t.why; };
       if(t.type==='num'&&chk)chk.onclick=function(){ var ok=true,msgs=[]; node.querySelectorAll('.l4-in').forEach(function(inp,k){ var f=t.fields[k]; var v=num(inp.value); var good=!isNaN(v)&&Math.abs(v-f.ans)<=(f.tol||0.01); inp.classList.toggle('miss',!good); if(!good){ok=false;} }); fb.className='l4-fb '+(ok?'good':'bad'); fb.innerHTML=ok?('\u2713 '+(t.ok||'Correct.')):('\u2717 Not yet \u2014 check the highlighted fields against the model. '+(t.hint||'')); };
@@ -5450,10 +5450,10 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
     return [
       {type:'do',q:'<b>Install &amp; launch Kismet.</b> Kismet is the packet sniffer that will capture the air and save a <code>.pcapng</code> file for Wireshark to read.',
         steps:['Open the <b>Terminal</b>.','Run the setup script (one line): <code>sudo bash kismet-setup.sh</code>. You\u2019re encouraged to <code>cat kismet-setup.sh</code> first to see what a bash script does.','Launch it: <code>kismet</code> \u2014 the web UI opens at <code>http://localhost:2501</code>.','On first run, create a login (username <code>admin</code>, password <code>kismet</code>).'],
-        launch:[['__terminal','Open Terminal'],['kismet','Open Kismet']], confirm:'I\u2019ve launched Kismet'},
+        launch:[['__terminal','Open Terminal'],['kismet','Open Kismet']], confirm:'I\u2019ve launched Kismet', check:function(){ if(!ENV.lab4.kismetInstalled) return 'Not yet: Kismet isn\u2019t installed. Run <code>sudo bash kismet-setup.sh</code> in the terminal.'; if(!(window.Kismet&&Kismet.authed)) return 'Not yet: open Kismet and click <b>Create &amp; sign in</b>.'; return ''; }},
       {type:'do',q:'<b>Put the card in monitor mode and add a data source.</b> Kismet can only hear every network if the adaptor is listening promiscuously.',
         steps:['In the terminal: <code>airmon-ng start wlan0</code> (creates <code>wlan0mon</code>).','In Kismet \u2192 <b>Data Sources</b>, click <b>Add data source</b>.','Lock to your target\u2019s channel. HomeNet_5G is on <b>channel 36</b>; the flat\u2019s 2.4 GHz gear is on 1, 6 and 11 \u2014 pick the one your SSID uses so you don\u2019t hop away and miss packets.'],
-        launch:[['kismet','Open Kismet']], confirm:'Capture is running'},
+        launch:[['kismet','Open Kismet']], confirm:'Capture is running', check:function(){ if(!ENV.monitor) return 'Not yet: the card isn\u2019t in monitor mode. Run <code>airmon-ng start wlan0</code>.'; if(!ENV.lab4.kismetRunning) return 'Not yet: in Kismet \u2192 <b>Data Sources</b>, click <b>Add data source</b>.'; return ''; }},
       {type:'num',q:'<b>Signal &amp; distance.</b> Kismet reports each SSID\u2019s signal. Estimate how far away a network is using the <b>log-distance path-loss model</b>. Worked example: a printer at <b>\u221225 dBm</b> \u2192 <b>0.84 m</b>. Compute the distance for a network showing <b>\u221242 dBm</b> (HomeNet_5G).',
         fields:[{label:'Distance',ph:'e.g. 1.25',unit:'m',ans:3.78,tol:0.3}],
         ok:'HomeNet_5G is about 3.8 m away \u2014 the target is inside the flat, as expected.',
@@ -5470,24 +5470,24 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       {type:'mcq',q:'<b>Congestion.</b> Open Kismet \u2192 <b>Channels \u00b7 2.4 GHz</b>. Only channels 1, 6 and 11 don\u2019t overlap each other. If you were setting up a new 2.4 GHz router in this block of flats, which channel would be the <b>worst</b> choice?',
         o:['Channel 1','Channel 6','Channel 11','It makes no difference'],a:1,
         why:'Channel 6 already carries two networks (the red bar: FlatB_2G and Linksys), and the networks on channels 3 and 9 overlap it too, so a new router there would compete with all four. Channels 1 and 11 carry one network each, so either is a better choice. Networks stick to 1, 6 and 11 because the in-between channels overlap their neighbours. In crowded buildings this is also why 5 GHz (channel 36 and up) is preferred.'},
-      {type:'do',q:'<b>Save the capture.</b> In Kismet \u2192 Data Sources, click <b>save capture \u2192 .pcapng</b>. This is the <code>HomeNet_capture.pcapng</code> file Lab 4B analyses.',
-        launch:[['kismet','Open Kismet']], confirm:'I saved HomeNet_capture.pcapng'}
+      {type:'do',q:'<b>Save the capture.</b> In Kismet \u2192 Data Sources, click <b>Save capture \u2192 .pcapng</b>. This is the <code>HomeNet_capture.pcapng</code> file Lab 4B analyses.',
+        launch:[['kismet','Open Kismet']], confirm:'I saved HomeNet_capture.pcapng', check:function(){ return ENV.lab4.logged?'':'Not yet: in Kismet \u2192 <b>Data Sources</b>, click <b>Save capture \u2192 .pcapng</b>.'; }}
     ];
   }
   function sectionB(){
     return [
       {type:'do',q:'<b>Stand up an unencrypted web server.</b> To <i>see</i> why HTTP is unsafe we need a site that speaks plain HTTP. Start the lab webmail box.',
-        steps:['In the terminal, run (one line): <code>sudo bash http-lab.sh</code> \u2014 this launches an Apache + PHP webmail container on port 80 with <b>no TLS</b>.','Find this machine\u2019s address: <code>ifconfig</code> (or <code>myip</code>). Note the IPv4 address.','On the <b>victim device</b>, browse to <code>http://&lt;that-IP&gt;/login.php</code>. Seeing the login page confirms the server is up.'],
-        launch:[['__terminal','Open Terminal'],['__victim','Open Victim device']], confirm:'The insecure webmail is up'},
-      {type:'do',q:'<b>Start the HTTP capture in Wireshark.</b> Wireshark opens the Kismet <code>.pcapng</code> (or captures live) with the display filter set to <code>http</code> \u2014 so you only see unencrypted web traffic.',
-        steps:['Ensure the card is still in monitor mode (<code>wlan0mon</code>).','Run: <code>bash wireshark-http.sh</code> (opens Wireshark on the capture with filter <code>http</code>), or open Wireshark and type <code>http</code> in the filter bar.','On the victim device, log in to the webmail and send a short email. Watch the packets appear.'],
-        launch:[['wireshark','Open Wireshark'],['__victim','Open Victim device']], confirm:'Packets are appearing with filter http'},
-      {type:'do',q:'<b>Trigger the victim\u2019s traffic.</b> Have the victim browse and submit the login over HTTP so there is something to capture.',
-        steps:['Click <b>\u201cVictim logs in over HTTP\u201d</b> below \u2014 the victim device opens the insecure webmail and submits a username and password.','Return to Wireshark and look for <code>POST /login.php</code>.'],
-        launch:[['__l4victim','Victim logs in over HTTP'],['wireshark','Open Wireshark']], confirm:'I saw the POST /login.php packet'},
+        steps:['In the terminal, run (one line): <code>sudo bash http-lab.sh</code> \u2014 this launches an Apache + PHP webmail container on port 80 with <b>no TLS</b>.','Find this machine\u2019s address: <code>ifconfig</code> (or <code>myip</code>). Note the IPv4 address.','Click <b>Show the victim\u2019s browser</b>. It opens the lab webmail at <code>http://mail.northwind-lab.local/login.php</code> (that name points to your IP). The red <b>Not secure</b> label means plain HTTP.'],
+        launch:[['__terminal','Open Terminal'],['__l4web','Show the victim\u2019s browser']], confirm:'The insecure webmail is up', check:function(){ return ENV.lab4.webup?'':'Not yet: run <code>sudo bash http-lab.sh</code> in the terminal first.'; }},
+      {type:'do',q:'<b>Start a live capture in Wireshark.</b> Wireshark records the traffic on your network card as it happens. The display filter <code>http</code> hides everything except unencrypted web traffic.',
+        steps:['Make sure the card is still in monitor mode (<code>wlan0mon</code>).','Run <code>bash wireshark-http.sh</code>, or click <b>Start the capture in Wireshark</b>. Wireshark starts recording with the filter <code>http</code> already applied.','The packet list stays empty for now: nobody has used the webmail yet. Leave Wireshark open for the next step.'],
+        launch:[['__terminal','Open Terminal'],['__l4ws','Start the capture in Wireshark']], confirm:'Wireshark is capturing with filter http', check:function(){ return (typeof Wireshark!=='undefined'&&Wireshark.labMode&&Wireshark.wsLive&&Wireshark.body)?'':'Not yet: run <code>bash wireshark-http.sh</code>, or click <b>Start the capture in Wireshark</b>. The card must still be in monitor mode.'; }},
+      {type:'do',q:'<b>Watch the victim use the webmail.</b> Each thing Marcus does on his screen adds a line in Wireshark. Keep both windows in view.',
+        steps:['Click <b>Victim logs in over HTTP</b> below. On the Victim Screen, Marcus signs in, opens his inbox, then writes and sends an email.','In Wireshark, watch a new line appear for each step: <code>GET /login.php</code> (he opens the page) \u2192 <code>POST /login.php</code> (he signs in) \u2192 <code>GET /inbox.php</code> (his inbox) \u2192 <code>POST /send.php</code> (he sends the email).','Click the <code>POST /login.php</code> line to inspect it.'],
+        launch:[['__l4victim','Victim logs in over HTTP'],['__l4ws','Show Wireshark']], confirm:'I inspected the POST /login.php packet', check:function(){ if(ENV.lab4.postViewed) return ''; var has=typeof Wireshark!=='undefined'&&Wireshark.rows&&Wireshark.rows.some(function(r){return r.http==="post";}); return has?'Almost: click the <code>POST /login.php</code> line in Wireshark to inspect it.':'Not yet: click <b>Victim logs in over HTTP</b>, then click the <code>POST /login.php</code> line in Wireshark.'; }},
       {type:'mcq',q:'<b>Read the credentials.</b> In Wireshark, click the <code>POST /login.php</code> packet and expand the HTTP layer / follow the stream. What can you read?',
         o:['Nothing \u2014 the password is hashed','The username and password in clear text (application/x-www-form-urlencoded)','Only the username; the password is encrypted','Only the destination IP address'],a:1,
-        why:'Because the form was submitted over HTTP, the body <code>email=\u2026&password=Spring2024!</code> travels in plain text. The detail pane and the hex bytes both show it \u2014 exactly what the \u201chex converter\u201d reveals.'},
+        why:'Because the form was submitted over HTTP, the body <code>email=\u2026&password=Spring2024!</code> travels in plain text. You can read it in the detail pane, and the hex bytes underneath are the same letters stored as numbers.'},
       {type:'mcq',q:'<b>It\u2019s not just logins.</b> Click the <code>POST /send.php</code> packet. What is exposed?',
         o:['Nothing useful','The full email: recipient, subject and the entire message body in clear text','Only the email\u2019s subject line','An encrypted attachment'],a:1,
         why:'The whole email body \u2014 including the bank details Marcus typed \u2014 is readable. Any unencrypted service leaks its full contents to anyone on the network, which is the core lesson.'},
@@ -8939,6 +8939,266 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
     hint.innerHTML='It’s already typed in the terminal — press <b>Enter</b> there, or:<br><a href="#" id="tutRunFor">▶ Run it for me</a>';
     var rf=$q('#tutRunFor'); if(rf) rf.onclick=function(e){ e.preventDefault(); Tutorial.runFor(); };
   }
+})();
+
+/* ============================================================================
+   LAB 4 PART B FLOW FIX  (Nov 2026)
+   Students can now see cause and effect: each thing the victim does on his
+   screen (open the webmail, sign in, open the inbox, send an email) adds its
+   line in Wireshark at that moment. Wireshark captures live with filter http
+   and starts empty. A strip at the top of Part B shows how the steps connect
+   and ticks each one off. Going Back never wipes the capture or replays it.
+   ========================================================================== */
+(function(){
+  if(typeof Victim==='undefined' || typeof Wireshark==='undefined' || !window.Lab4) return;
+  var $q=function(s,r){ return (r||document).querySelector(s); };
+  var say=function(m){ try{ toast(m); }catch(e){} };
+  var VIP='10.10.14.42';
+  function KIP(){ return (ENV.lab4 && ENV.lab4.kaliIP) || '10.10.14.5'; }
+
+  /* ---------- the victim's HTTP traffic, step by step ---------- */
+  var PK={
+    open:function(){ return [
+      {src:VIP,dst:KIP(),proto:'TCP',info:'52144 → 80 [SYN] Seq=0'},
+      {src:KIP(),dst:VIP,proto:'TCP',info:'80 → 52144 [SYN, ACK]'},
+      {src:VIP,dst:KIP(),proto:'HTTP',info:'GET /login.php HTTP/1.1  (Host: mail.northwind-lab.local)',cls:'y',http:'get'},
+      {src:KIP(),dst:VIP,proto:'HTTP',info:'HTTP/1.1 200 OK  (text/html) — login form',http:'resp200'} ]; },
+    login:function(){ return [
+      {src:VIP,dst:KIP(),proto:'HTTP',info:'POST /login.php HTTP/1.1  (application/x-www-form-urlencoded)',cls:'y',http:'post'},
+      {src:KIP(),dst:VIP,proto:'HTTP',info:'HTTP/1.1 302 Found → /inbox.php  (Set-Cookie: PHPSESSID=…)',http:'resp302'} ]; },
+    inbox:function(){ return [ {src:VIP,dst:KIP(),proto:'HTTP',info:'GET /inbox.php HTTP/1.1',cls:'y',http:'inbox'} ]; },
+    send:function(){ return [ {src:VIP,dst:KIP(),proto:'HTTP',info:'POST /send.php HTTP/1.1  (compose mail)',cls:'y',http:'mail'} ]; }
+  };
+
+  /* ---------- Wireshark: a live capture that starts empty ---------- */
+  var W=Wireshark;
+  function wsLive(){ return !!(W.labMode && W.wsLive && W.body); }
+  function wsHasPost(){ return !!(W.labMode && W.rows && W.rows.some(function(r){ return r.http==='post'; })); }
+  function setDetail(t){ var d=W.body && $q('#ws-detail', W.body); if(d) d.textContent=t; }
+  var WAIT='Capturing live on wlan0mon · display filter: http\n\nOnly unencrypted web (HTTP) traffic shows here. Nothing yet: nobody has used the webmail.\n\n→ Next: have the victim sign in (Lab 4 worksheet: “Victim logs in over HTTP”).';
+
+  var _open=W.open;
+  W.open=function(){ if(!this.body){ this.labMode=false; this.wsLive=false; this._picked=false; } return _open.apply(this, arguments); };
+
+  W.loadCapture=function(name){
+    var self=this, fresh=!this.body || !this.labMode;
+    this.open(); try{ focusWin('wireshark'); }catch(e){}
+    if(!fresh) return;                       // already capturing: keep what's there (Back-safe)
+    this.labMode=true;                       // claim lab mode now so a second call can't wipe it
+    setTimeout(function(){
+      try{ self.stop(); }catch(e){}
+      self.labMode=true; self.wsLive=true; self._picked=false; self.t0=performance.now(); self.rows=[];
+      var tb=self.body && $q('#ws-tbl tbody', self.body); if(tb) tb.innerHTML='';
+      var g=self.body && $q('#ws-go', self.body); if(g) g.textContent='■ Stop';
+      var f=self.body && $q('#ws-filter', self.body); if(f) f.value='http';
+      ENV.lab4.captured=true;
+      setDetail(WAIT);
+      say('Wireshark is capturing live — filter: http');
+    }, 260);
+  };
+
+  var _toggle=W.toggle;
+  W.toggle=function(){
+    if(!this.labMode) return _toggle.apply(this, arguments);
+    this.wsLive=!this.wsLive;
+    var g=this.body && $q('#ws-go', this.body); if(g) g.textContent=this.wsLive?'■ Stop':'▶ Start';
+    if(!this._picked) setDetail(this.wsLive ? WAIT : 'Capture paused. Click ▶ Start to keep recording.');
+  };
+
+  function wsPush(list){
+    if(!wsLive()) return false;
+    list.forEach(function(p0, k){
+      setTimeout(function(){
+        if(!wsLive()) return;
+        var p={}; for(var key in p0) p[key]=p0[key];
+        p.t=(performance.now()-(W.t0||performance.now()))/1000;
+        W.rows.push(p); W.append(p);
+        var f=W.body && $q('#ws-filter', W.body); W.applyFilter(f ? f.value : 'http');
+        var tb=W.body && $q('#ws-tbl tbody', W.body), tr=tb && tb.lastElementChild;
+        if(tr){ tr.classList.add('ws-new'); setTimeout(function(){ tr.classList.remove('ws-new'); }, 2200); }
+        if(!W._picked && p.proto==='HTTP') setDetail('New HTTP traffic is arriving from '+VIP+' (the victim).\n\nClick a line to inspect it — start with POST /login.php when it appears.');
+      }, k*200);
+    });
+    return true;
+  }
+
+  var _det=W.detail.bind(W);
+  W.detail=function(pk){
+    this._picked=true;
+    if(pk && (pk.http==='resp200' || pk.http==='resp302')){
+      var n=this.rows.indexOf(pk)+1, x;
+      if(pk.http==='resp200') x='▸ Hypertext Transfer Protocol\n  HTTP/1.1 200 OK\n  Content-Type: text/html\n  (the login page itself)\n  ⓘ The server’s replies are plain text too: anyone on the network can read the pages he sees.';
+      else x='▸ Hypertext Transfer Protocol\n  HTTP/1.1 302 Found\n  Location: /inbox.php\n  Set-Cookie: PHPSESSID=8f2a1c9d4b7e...\n  ⚠ The login worked. This cookie now proves to the server that he is signed in — and it is visible in clear text.';
+      setDetail('Frame '+n+' · HTTP  (Follow HTTP stream)\n\n'+x);
+      return;
+    }
+    var r=_det(pk);
+    if(pk && pk.http==='post') ENV.lab4.postViewed=true;
+    return r;
+  };
+
+  /* ---------- the victim's screen: each page in turn ---------- */
+  function inWS(t){ return (wsLive()||wsHasPost()) ? t : '. (Wireshark isn’t capturing, so this wasn’t recorded.)'; }
+  var MAILBODY='Please update the account to BSB 063-000 ACC 1234 5678. Regards, Marcus';
+  function vpage(path, inner, cap){
+    var b=Victim.body; if(!b) return;
+    b.innerHTML='<div class="victim"><div class="v-taskbar"><span class="start"></span><span>CLIENT-42</span>'+
+      '<span class="wifi"><span style="color:#8fe6a6">▮▮▮ '+esc(Victim.ssid)+'</span> · '+nowClock()+'</span></div>'+
+      '<div class="v-browser"><div class="v-chrome"><span class="v-dots"><i style="background:#f0655b"></i><i style="background:#f5b73d"></i><i style="background:#3ecf6a"></i></span>'+
+      '<span class="v-url" style="color:#ff9a9a">⚠ Not secure  http://mail.northwind-lab.local'+path+'</span></div>'+
+      '<div class="v-page"><div class="v-bank vh-page" style="background:#12233d">'+inner+'</div>'+
+      (cap?'<div class="vh-cap">'+cap+'</div>':'')+'</div></div></div>';
+  }
+  var LOGIN_FIELDS='<h2>Northwind Webmail</h2>'+
+    '<div class="vf"><label>Email</label><input value="m.reed@northwind-trading.com" readonly></div>'+
+    '<div class="vf"><label>Password</label><input type="password" value="Spring2024!" readonly></div>';
+  var _vr=Victim.render;
+  Victim.render=function(){
+    var st=this.state||'';
+    if(!/^http/.test(st)) return _vr.apply(this, arguments);
+    if(st==='http'){
+      vpage('/login.php', LOGIN_FIELDS+'<button id="vh-signin">Sign in</button>',
+        '<b>1 · He opens the webmail.</b> The red <b>Not secure</b> label means plain HTTP.'+
+        (wsLive() ? ' Wireshark recorded it as <code>GET /login.php</code>. Next he signs in: click <b>Sign in</b> (or the worksheet’s <b>Victim logs in over HTTP</b>).'
+                  : ' Next: start the capture in Wireshark (worksheet step 2), then have him sign in.'));
+      var bt=Victim.body && $q('#vh-signin', Victim.body); if(bt) bt.onclick=function(){ Victim.browseHTTP(true); };
+    } else if(st==='http-signing'){
+      vpage('/login.php', LOGIN_FIELDS+'<button disabled>Signing in…</button>',
+        '<b>2 · He signs in.</b> His browser sends the email and password to the server as plain text'+inWS(': see <code>POST /login.php</code> in Wireshark.'));
+    } else if(st==='http-inbox'){
+      vpage('/inbox.php', '<h2>Inbox</h2><div class="vh-mail"><b>Acme Parts</b> — Invoice for Q3 parts</div><div class="vh-mail"><b>IT Support</b> — Password expiry reminder</div><div class="vh-mail"><b>Priya (Finance)</b> — Supplier bank details?</div>',
+        '<b>3 · His inbox opens.</b> The server gave his browser a session cookie, which it sends with every page'+inWS(': see <code>GET /inbox.php</code>.'));
+    } else if(st==='http-compose'){
+      vpage('/compose.php', '<h2>New message</h2><div class="vf"><label>To</label><input value="supplier@acme-parts.example" readonly></div>'+
+        '<div class="vf"><label>Subject</label><input value="Q3 payment details" readonly></div>'+
+        '<div class="vf"><label>Message</label><textarea readonly rows="3">'+MAILBODY+'</textarea></div><button disabled>Sending…</button>',
+        '<b>4 · He writes an email with bank details…</b>');
+    } else {
+      vpage('/sent.php', '<h2>✓ Message sent</h2><p style="color:#cfe0ff">To: supplier@acme-parts.example<br>Subject: Q3 payment details</p>',
+        '<b>5 · …and sends it.</b> Every word crossed the network unencrypted'+inWS(': see <code>POST /send.php</code> in Wireshark. Click the lines in Wireshark to read what each one carried.'));
+    }
+  };
+
+  // Put Wireshark and the victim side by side so both are visible.
+  function tile(){
+    var gap=10, top=56, wsw=Math.min(620, Math.round(window.innerWidth*0.46));
+    if(Windows.wireshark){ var we=Windows.wireshark.el; we.classList.remove('min'); we.style.left='16px'; we.style.top=top+'px'; we.style.width=wsw+'px'; we.style.height='430px'; try{ focusWin('wireshark'); }catch(e){} }
+    Victim.ensure();
+    if(Windows.victim){ var ve=Windows.victim.el; ve.style.left=(16+wsw+gap)+'px'; ve.style.top=top+'px'; ve.style.width='450px'; ve.style.height='380px'; try{ focusWin('victim'); }catch(e){} }
+  }
+
+  var SEQ=null, warned=false;
+  function step(st, pk){ Victim.state=st; Victim.ensure(); Victim.render(); if(pk && !wsPush(pk()) && !warned){ warned=true; say('Wireshark isn’t capturing, so this traffic wasn’t recorded. Start the capture, then have the victim sign in again.'); } }
+
+  Victim.showHTTPLogin=function(){
+    if(!ENV.lab4.webup){ say('Start the web server first: sudo bash http-lab.sh'); return false; }
+    this.ssid=(ENV.aps.find(function(a){return a.target;})||{}).ssid||'HomeNet_5G';
+    tile(); warned=true;                      // just looking: no "not capturing" warning
+    step('http', PK.open); warned=false;
+    return true;
+  };
+  Victim.browseHTTP=function(force){
+    this.ssid=(ENV.aps.find(function(a){return a.target;})||{}).ssid||'HomeNet_5G';
+    if(SEQ) return;                           // already playing
+    if(!force && ENV.lab4.httpDone && wsHasPost()){ Victim.state='http-sent'; Victim.ensure(); Victim.render(); return; }  // Back-safe: no replay
+    tile(); warned=false;
+    // He always (re)opens the page first, so every capture shows the whole conversation from GET /login.php.
+    var t=(Victim.state==='http') ? 200 : 700;
+    var plan=[
+      [t,      function(){ step('http', PK.open); }],
+      [t+1400, function(){ step('http-signing', PK.login); }],
+      [t+2600, function(){ step('http-inbox', PK.inbox); }],
+      [t+4200, function(){ step('http-compose'); }],
+      [t+6000, function(){ step('http-sent', PK.send); ENV.lab4.httpDone=true; SEQ=null; }]
+    ];
+    SEQ=plan.map(function(p){ return setTimeout(p[1], p[0]); });
+  };
+
+  /* ---------- worksheet buttons ---------- */
+  var _ot=window.openTool;
+  window.openTool=function(n){
+    if(n==='__l4web'){ Victim.showHTTPLogin(); return; }
+    if(n==='__l4ws'){ if(!ENV.monitor){ say('Turn on monitor mode first: airmon-ng start wlan0'); return; } W.loadCapture('live'); return; }
+    if(n==='__l4victim'){ Victim.browseHTTP(true); return; }
+    return _ot ? _ot.apply(this, arguments) : undefined;
+  };
+
+  /* ---------- "How the pieces connect" strip at the top of Part B ---------- */
+  var FLOW=[
+    ['Web server up','http-lab.sh · no TLS', function(){ return !!ENV.lab4.webup; }],
+    ['Wireshark capturing','filter: http', function(){ return wsLive() || wsHasPost(); }],
+    ['Victim signs in and sends an email','watch both windows', function(){ return !!ENV.lab4.httpDone && wsHasPost(); }],
+    ['You read the POST','click POST /login.php', function(){ return !!ENV.lab4.postViewed; }],
+    ['The fix: HTTPS','questions 6–9', function(){ return false; }]
+  ];
+  function drawFlow(box){
+    var now=-1;
+    box.innerHTML='<div class="l4-flowh">How the pieces connect</div><div class="l4-flowrow">'+FLOW.map(function(f,k){
+      var ok=false; try{ ok=f[2](); }catch(e){}
+      var cls=ok?'ok':(now<0?(now=k,'now'):'');
+      return (k?'<span class="l4-flowar">→</span>':'')+'<div class="l4-flowst '+cls+'"><span class="l4-flown">'+(ok?'✓':(k+1))+'</span><b>'+f[0]+'</b><small>'+f[1]+'</small></div>';
+    }).join('')+'</div>';
+  }
+  var _l4go=Lab4.go;
+  Lab4.go=function(id){
+    var r=_l4go.apply(this, arguments);
+    clearInterval(Lab4._flowT);
+    if(id==='B' && this._main){
+      var first=$q('.l4-task', this._main);
+      if(first){
+        var box=document.createElement('div'); box.className='l4-flow'; first.parentNode.insertBefore(box, first);
+        drawFlow(box);
+        Lab4._flowT=setInterval(function(){ if(!document.body.contains(box)){ clearInterval(Lab4._flowT); return; } drawFlow(box); }, 700);
+      }
+    }
+    return r;
+  };
+
+  /* ---------- guided training: only tick these steps when they really worked ---------- */
+  var EXTRA=[
+    { re:/http-?lab\.sh/, ok:function(){ return !!ENV.lab4.webup; },
+      fail:'The web server didn’t start. Click <b>Run it for me</b> to try again.' },
+    { re:/wireshark-http\.sh/, ok:function(){ return wsLive(); },
+      fail:'Wireshark didn’t start capturing. The card must be in monitor mode: run <code>airmon-ng start wlan0</code>, then try again.' }
+  ];
+  if(typeof Tutorial!=='undefined'){
+    var _onc=Tutorial.onCommand;
+    Tutorial.onCommand=function(cmd){
+      if(!this.active || !this.awaiting || !this.awaiting.test(cmd)) return;
+      var self=this, idx=this.i, s=this.steps[idx]||{}, v=null;
+      for(var k=0;k<EXTRA.length;k++){ if(s.cmd && EXTRA[k].re.test(s.cmd)){ v=EXTRA[k]; break; } }
+      if(!v) return _onc.call(this, cmd);
+      var t0=Date.now();
+      (function poll(){
+        if(!self.active || self.i!==idx) return;
+        var ok=false; try{ ok=v.ok(); }catch(e){}
+        if(ok) return _onc.call(self, cmd);
+        if(Date.now()-t0<3000) return setTimeout(poll, 150);
+        var interp=$q('#tutInterp'); if(interp){ interp.style.display='block'; interp.classList.add('bad'); interp.innerHTML='<b>That didn’t work yet.</b> '+v.fail; }
+        var lbl=$q('#tutTurn .tut-turn-lbl'); if(lbl) lbl.textContent='▶ Try again — it’s typed for you';
+        setTimeout(function(){ if(Term.input && s.cmd) Term.input.value=s.cmd; }, 150);
+      })();
+    };
+  }
+
+  /* ---------- styles ---------- */
+  var css=''+
+    '#ws-tbl tr.ws-new td{background:#3b3413!important}'+
+    '.vh-cap{margin:8px 10px 0;padding:7px 9px;border-radius:7px;background:#1b2740;border-left:3px solid #f6a723;color:#e6eefb;font-size:11.5px;line-height:1.45}'+
+    '.vh-cap code{background:#0c1622;padding:0 4px;border-radius:3px;color:#ffd48a}'+
+    '.vh-page textarea{width:100%;background:#0f1a2c;border:1px solid #2a3a5a;color:#dbe6f7;border-radius:5px;padding:5px;font:12px inherit;resize:none}'+
+    '.vh-page h2{color:#eaf2ff!important}.vh-page .vf label{color:#9fb3d8}'+
+    '.vh-mail{padding:6px 8px;border-bottom:1px solid #22324f;font-size:12px;color:#cfdcf0;text-align:left}'+
+    '.l4-flow{margin:4px 0 16px;padding:10px 12px;border:1px solid #2a3a5c;border-radius:10px;background:#101a2c}'+
+    '.l4-flowh{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8fb8e0;margin-bottom:8px}'+
+    '.l4-flowrow{display:flex;align-items:stretch;gap:4px;flex-wrap:wrap}'+
+    '.l4-flowst{flex:1 1 90px;min-width:86px;padding:7px 7px;border-radius:8px;background:#162238;border:1px solid #26385a;color:#9fb0cc;font-size:11.5px;line-height:1.3}'+
+    '.l4-flowst b{display:block;color:#dfe8f7;font-size:12px}.l4-flowst small{display:block;margin-top:2px;color:#8a9bb8}'+
+    '.l4-flowst.now{border-color:#f6a723;box-shadow:0 0 0 1px #f6a723 inset}.l4-flowst.ok{border-color:#2f8f5b;background:#123022}.l4-flowst.ok b{color:#9ff0c0}'+
+    '.l4-flown{display:inline-flex;width:18px;height:18px;border-radius:50%;align-items:center;justify-content:center;background:#2f4066;color:#cfe0ff;font:700 10px var(--mono);margin-bottom:4px}'+
+    '.l4-flowst.ok .l4-flown{background:#2f8f5b;color:#fff}.l4-flowst.now .l4-flown{background:#f6a723;color:#1a1200}'+
+    '.l4-flowar{align-self:center;color:#5d7399;font-size:14px}';
+  var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 })();
 
 </script>
