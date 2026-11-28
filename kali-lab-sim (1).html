@@ -3917,22 +3917,22 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
   var MCQ=[
    {q:"An employee receives a text saying a package could not be delivered and will be returned to sender unless redelivery is scheduled within two hours. Which tactic is primarily used?",o:["Elicitation","Urgency","Card cloning","Credential stuffing"],a:1,c:"1.1.B",why:"The two-hour deadline manufactures time pressure so the target acts before evaluating. Nothing threatens a consequence beyond the missed delivery, so it is urgency, not intimidation."},
    {q:"A student gets an email that is grammatically flawless, correctly names their school and teacher, and asks them to sign in to view a grade. Which conclusion is best supported?",o:["Legitimate because it has no language errors","Legitimate because it references accurate local details","Language quality is no longer a reliable indicator; check structural indicators","Must have come from an insider with database access"],a:2,c:"1.4.A",why:"Generative AI writes fluent text in any language, so fluency stopped being an indicator. Local details are obtainable through reconnaissance. Check the sender address and link destination."},
-   {q:"A login log shows fourteen failed attempts in ninety seconds from one unfamiliar IP, then an immediate success from that IP. Best conclusion?",o:["The holder forgot then recalled their password","An online password attack succeeded","A temporary service outage","The holder was travelling on a new device"],a:1,c:"1.2.A",why:"Compressed timing, volume of failures, and an unfamiliar origin together indicate automated guessing that then succeeded. A user recalling a password does not make 14 tries in 90 seconds."},
+   {q:"A login log shows fourteen failed attempts in ninety seconds from one unfamiliar IP, then an immediate success from that IP. Best conclusion?",o:["The holder forgot then recalled their password","An online password attack succeeded","A temporary service outage","The holder was traveling on a new device"],a:1,c:"1.2.A",why:"Compressed timing, volume of failures, and an unfamiliar origin together indicate automated guessing that then succeeded. A user recalling a password does not make 14 tries in 90 seconds."},
    {q:"Which practice contributes most to password strength?",o:["Substituting numerals for similar letters","Appending a special character to a familiar word","A long, randomly generated credential unique to each service","Changing one character per new account"],a:2,c:"1.2.C",why:"Length, randomness and uniqueness defeat dictionary generation. The other options are exactly the predictable human transformations attackers build candidate lists around."},
    {q:"An adversary sets up a wireless AP named Airport_Free_WiFi where the legitimate network is Airport Free WiFi. Which attack is this?",o:["Jamming","War driving","Evil twin","MAC flooding"],a:2,c:"1.3.B",why:"Impersonating a legitimate network by name to induce connections is an evil twin. Jamming denies availability; war driving is reconnaissance."},
    {q:"A victim connects to an evil twin and browses a banking site over HTTPS. Most likely outcome?",o:["Adversary reads banking credentials directly from traffic","Adversary cannot read encrypted content but may capture credentials via a fake captive portal","The session fails because encrypted traffic cannot cross a rogue AP","Adversary automatically obtains MFA codes"],a:1,c:"1.3.B",why:"Encryption protects the content from the AP operator. The reliable payoff of an evil twin is the fake portal, where the victim submits credentials to the attacker's own form."},
    {q:"An adversary buys a ready-made exploit kit and runs it against a documented vulnerability in an unpatched server, for the reputation it earns in a forum. Best classification?",o:["High-skilled, politics","Low-skilled, desire for recognition","High-skilled, greed","Low-skilled, revenge"],a:1,c:"1.3.A",why:"Using someone else's tool against a known vulnerability indicates low skill. The stated motivation is standing in a community — recognition. Skill and motivation are assessed separately."},
    {q:"A relative gets a call in a familiar voice (generated from public video) demanding an urgent transfer. Which control most directly addresses this?",o:["Anti-malware on the relative's phone","A VPN on the home network","A pre-agreed shared secret to verify identity on high-stakes calls","Longer passwords on the relative's accounts"],a:2,c:"1.4.B",why:"The attack defeats voice as an identity signal, so the control must verify identity through a separate channel. A shared secret does exactly that."},
-   {q:"Why do organisations use AI-powered tools for threat detection?",o:["They eliminate the need for human analysts","They guarantee nothing malicious goes undetected","Daily event volume exceeds what humans can examine, so tools triage for human review","They are cheaper than firewalls and replace them"],a:2,c:"1.5.B",why:"The argument is scale: millions of daily events can't be examined individually, so tools sort likely-malicious activity for human attention. A and B overstate capability."},
+   {q:"Why do organizations use AI-powered tools for threat detection?",o:["They eliminate the need for human analysts","They guarantee nothing malicious goes undetected","Daily event volume exceeds what humans can examine, so tools triage for human review","They are cheaper than firewalls and replace them"],a:2,c:"1.5.B",why:"The argument is scale: millions of daily events can't be examined individually, so tools sort likely-malicious activity for human attention. A and B overstate capability."},
    {q:"An AI tool reviews a firewall configuration and recommends changes. What should happen next?",o:["Apply immediately to reduce exposure","A knowledgeable security technician reviews before implementation","Discard because AI cannot assess configuration","Apply in a maintenance window without review"],a:1,c:"1.5.A",why:"Qualified human review before implementation recurs throughout the framework. The tool's value is speed of analysis, not authority to act."},
    {q:"A user discloses their pet's name, birth month, and childhood street in a friendly chat. Most significant risk?",o:["Sold for direct financial gain","Commonly answers account-recovery challenge questions","Allows remote malware install","Reveals the user's IP address"],a:1,c:"1.1.C",why:"This is exactly what account-recovery systems use to verify identity, making disclosure a path to account takeover."},
    {q:"An adversary publishes many sites with fabricated technical claims so they'll be absorbed into future model training data. This is called?",o:["Prompt injection","Data poisoning","Credential harvesting","Elicitation"],a:1,c:"1.4.A",why:"Corrupting what a model learns from is data poisoning. Prompt injection manipulates a model at the point of use, not at training time."},
    {q:"A team sets a rule that alerts on every authentication outside business hours. The org runs a 40-person night shift. Most likely consequence?",o:["Improved insider-threat detection","High volume of false positives leading to alert fatigue","False negatives during business hours","Automatic blocking of night-shift accounts"],a:1,c:"1.5.B",why:"Forty legitimate overnight logins generate benign alerts — false positives. Sustained low-value alerting degrades response, which is alert fatigue. The rule alerts, it does not block."},
-   {q:"An adversary floods a frequency range so devices cannot reach an access point. Which part of the CIA triad is targeted?",o:["Confidentiality","Integrity","Availability","Authentication"],a:2,c:"1.3.B",why:"Jamming neither reads nor alters data; it prevents authorised users reaching the resource — an availability attack and a form of denial of service."},
+   {q:"An adversary floods a frequency range so devices cannot reach an access point. Which part of the CIA triad is targeted?",o:["Confidentiality","Integrity","Availability","Authentication"],a:2,c:"1.3.B",why:"Jamming neither reads nor alters data; it prevents authorized users reaching the resource — an availability attack and a form of denial of service."},
    {q:"A user has MFA enabled but reads a one-time code aloud to a caller claiming to be bank fraud staff. What does this demonstrate?",o:["MFA provides no benefit","Technical controls can be bypassed by social-engineering the human","One-time passwords are cryptographically weak","The bank's system was compromised"],a:1,c:"1.2.C",why:"The control worked; the adversary persuaded the user to hand over the second factor. This links Unit 1's first and second topics."}
   ];
 
-  var GLOSS=[["Alert fatigue","Degraded response caused by too many low-value alerts."],["Automated response","Predefined corrective action taken by a system without human initiation."],["Baseline","The established normal pattern of activity that anomalies are measured against."],["Captive portal","The login page a network presents before granting internet access."],["Credential harvesting","Capturing usernames and passwords through a fake login page."],["Credential stuffing","Replaying username/password pairs stolen from one service against another."],["Data poisoning","Seeding false material into a training set so a model reproduces it."],["Deepfake","Synthetic audio or video engineered to convincingly depict a real person."],["Denial of service (DoS)","An attack that removes availability of a system or resource."],["Detection rule","A defined pattern that causes a monitoring system to raise an alert."],["Dictionary attack","Guessing from a curated word list rather than the full keyspace."],["Elicitation","Drawing sensitive information out of a target through conversation."],["Evil twin","A rogue access point impersonating a legitimate network by name."],["False negative","A malicious event the detection system failed to flag."],["False positive","A benign event incorrectly flagged as malicious."],["Human in the loop","Requiring qualified human review before an automated recommendation is applied."],["Indicator of compromise (IoC)","An observable artifact suggesting a system has been breached."],["Intimidation","Threatening a negative consequence to force compliance."],["Jamming","Flooding a frequency range to prevent legitimate wireless communication."],["Large language model (LLM)","A model trained on large text corpora to generate language."],["Malware","Software written to damage, disrupt, or gain unauthorized access to a system."],["Multifactor authentication (MFA)","Requiring more than one category of proof of identity."],["One-time password (OTP)","A short-lived code used as a second authentication factor."],["Online password attack","Submitting guessed credentials directly to a live login service."],["Open source intelligence (OSINT)","Intelligence assembled from freely available public sources."],["Passphrase","A long credential built from multiple words, favouring length over symbols."],["Password manager","Software that generates and stores strong, unique credentials."],["Phishing","Social engineering delivered by email at scale."],["Pig butchering","A long-run confidence scam that builds trust before extracting funds."],["Prompt injection","Crafting input to make a model behave against its intended constraints."],["Security posture","The overall state of an organization's defenses at a point in time."],["Service set identifier (SSID)","The broadcast name of a wireless network."],["Shared secret","A word or phrase known only to two parties, used to verify identity."],["Social engineering","Manipulating a person into taking an action that benefits the attacker."],["Triage","Sorting a large volume of events by likely severity so effort goes where it matters."],["Urgency","Manufacturing time pressure so the target acts before evaluating."],["Virtual private network (VPN)","An encrypted tunnel from a device to a provider's network."],["Voice cloning","Synthesising speech in a person's voice from sample recordings."],["War driving","Surveying an area to detect and map wireless networks."],["Zero day","A vulnerability with no available patch, unknown to the vendor."]];
+  var GLOSS=[["Alert fatigue","Degraded response caused by too many low-value alerts."],["Automated response","Predefined corrective action taken by a system without human initiation."],["Baseline","The established normal pattern of activity that anomalies are measured against."],["Captive portal","The login page a network presents before granting internet access."],["Credential harvesting","Capturing usernames and passwords through a fake login page."],["Credential stuffing","Replaying username/password pairs stolen from one service against another."],["Data poisoning","Seeding false material into a training set so a model reproduces it."],["Deepfake","Synthetic audio or video engineered to convincingly depict a real person."],["Denial of service (DoS)","An attack that removes availability of a system or resource."],["Detection rule","A defined pattern that causes a monitoring system to raise an alert."],["Dictionary attack","Guessing from a curated word list rather than the full keyspace."],["Elicitation","Drawing sensitive information out of a target through conversation."],["Evil twin","A rogue access point impersonating a legitimate network by name."],["False negative","A malicious event the detection system failed to flag."],["False positive","A benign event incorrectly flagged as malicious."],["Human in the loop","Requiring qualified human review before an automated recommendation is applied."],["Indicator of compromise (IoC)","An observable artifact suggesting a system has been breached."],["Intimidation","Threatening a negative consequence to force compliance."],["Jamming","Flooding a frequency range to prevent legitimate wireless communication."],["Large language model (LLM)","A model trained on large text corpora to generate language."],["Malware","Software written to damage, disrupt, or gain unauthorized access to a system."],["Multifactor authentication (MFA)","Requiring more than one category of proof of identity."],["One-time password (OTP)","A short-lived code used as a second authentication factor."],["Online password attack","Submitting guessed credentials directly to a live login service."],["Open source intelligence (OSINT)","Intelligence assembled from freely available public sources."],["Passphrase","A long credential built from multiple words, favoring length over symbols."],["Password manager","Software that generates and stores strong, unique credentials."],["Phishing","Social engineering delivered by email at scale."],["Pig butchering","A long-run confidence scam that builds trust before extracting funds."],["Prompt injection","Crafting input to make a model behave against its intended constraints."],["Security posture","The overall state of an organization's defenses at a point in time."],["Service set identifier (SSID)","The broadcast name of a wireless network."],["Shared secret","A word or phrase known only to two parties, used to verify identity."],["Social engineering","Manipulating a person into taking an action that benefits the attacker."],["Triage","Sorting a large volume of events by likely severity so effort goes where it matters."],["Urgency","Manufacturing time pressure so the target acts before evaluating."],["Virtual private network (VPN)","An encrypted tunnel from a device to a provider's network."],["Voice cloning","Synthesising speech in a person's voice from sample recordings."],["War driving","Surveying an area to detect and map wireless networks."],["Zero day","A vulnerability with no available patch, unknown to the vendor."]];
 
   var TICKETS=[
    {t:"Topic 1.1",p:["Quote one sentence from any phishing message you have seen and name the tactic it uses.","Name one indicator that used to work and no longer does. Explain why.","A friend says they gave away only their pet's name. Explain in two sentences why that matters."]},
@@ -4128,7 +4128,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
      '<div class="ap1-task"><div class="ap1-q"><b>4.</b> Design a family verification protocol — then run the drill.</div>'+
        '<div class="ap1-drill"><div class="ap1-phone"><div class="ap1-phscreen"><div class="ap1-phcaller">Incoming call — \u201cYou\u201d</div><div class="ap1-phline" id="ap1-phline">\u201cGran, it\u2019s me, I\u2019m in real trouble, please send the money now\u2026\u201d</div></div>'+
        '<div class="ap1-row"><button class="ap1-btn ap1-ask">Ask for the family safe word</button> <button class="ap1-btn ghost ap1-send">Send the money</button></div><div class="ap1-fb ap1-drillfb"></div></div></div>'+
-       '<div class="ap1-row"><button class="ap1-btn ghost ap1-reveal2">Show a model protocol</button></div><div class="ap1-model ap1-model2" style="display:none"><b>What:</b> a shared safe word/phrase. <b>Who holds it:</b> close family only, memorised, never stored in a phone or posted. <b>When used:</b> any high-stakes call — money, emergencies, \u201ccome get me.\u201d <b>A failure it doesn\u2019t cover:</b> if the word ever leaks (overheard, texted) it\u2019s worthless — so agree to rotate it, and fall back to \u201chang up and call back on the known number.\u201d</div></div>'+
+       '<div class="ap1-row"><button class="ap1-btn ghost ap1-reveal2">Show a model protocol</button></div><div class="ap1-model ap1-model2" style="display:none"><b>What:</b> a shared safe word/phrase. <b>Who holds it:</b> close family only, memorized, never stored in a phone or posted. <b>When used:</b> any high-stakes call — money, emergencies, \u201ccome get me.\u201d <b>A failure it doesn\u2019t cover:</b> if the word ever leaks (overheard, texted) it\u2019s worthless — so agree to rotate it, and fall back to \u201chang up and call back on the known number.\u201d</div></div>'+
      written.slice(1).map(function(t,i){return taskHTML(t,i+10);}).join('');
     // order
     var od=document.createElement('div'); od.innerHTML=taskHTML(order,920); main.querySelector('#ap1-ordD').outerHTML=taskHTML(order,920);
@@ -4150,7 +4150,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       {label:"Close six inbound firewall ports it assesses as unused",ans:"Security technician"},
       {label:"Eleven places where user input reaches a database query without validation",ans:"Programmer / developer"},
       {label:"New rule: alert on any authentication outside 06:00\u201322:00",ans:"Detection engineer"}
-    ],model:"The technician confirms the ports are truly unused (no service quietly depends on them). The developer confirms each input path is a real SQL-injection risk and fixes it with parameterised queries. The detection engineer checks the rule against real traffic — e.g. the night shift — before it ships."};
+    ],model:"The technician confirms the ports are truly unused (no service quietly depends on them). The developer confirms each input path is a real SQL-injection risk and fixes it with parameterized queries. The detection engineer checks the rule against real traffic — e.g. the night shift — before it ships."};
     var mcq={type:'mcq',q:"2. The 06:00\u201322:00 rule fires on every legitimate overnight login by the 40-person night shift. Name the consequence — and how it eventually helps an adversary.",o:["False negatives; attacks slip through at night","False positives \u2192 alert fatigue \u2192 real intrusions get dismissed as noise","It blocks the night shift, improving security","Nothing — more alerts is always safer"],a:1,c:"1.5.B",why:"Forty benign overnight logins are false positives. A flood of low-value alerts causes alert fatigue, and a genuine intrusion then gets waved off as \u2018just the night shift again\u2019."};
     var written=[
       {type:'written',q:"3. Explain the volume argument: why is machine triage + human review better than human review alone, given 4,000,000 events/day and 3 analysts?",model:"Three people cannot read four million events, so \u2018human review alone\u2019 really means <i>no review of almost everything</i>. The realistic choice is machine triage (sort likely-malicious from routine noise) plus human review of the survivors, versus most events never being looked at. AI raises throughput; it doesn\u2019t replace the human decision."},
@@ -4187,7 +4187,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
     var rows=[[1,"Thu Sep 12","18:22","Phone","24.19.207.44","Success"],[2,"Fri Sep 13","19:05","Phone","24.19.207.44","Success"],[3,"Sun Sep 15","14:30","Phone","24.19.207.44","Success"],[4,"Sun Sep 15","14:36","Desktop","196.52.43.118","Success"],[5,"Sun Sep 15","14:41","Desktop","196.52.43.118","Success"],[6,"Sun Sep 15","14:52","Desktop","196.52.43.118","Success"],[7,"Mon Sep 16","18:47","Phone","24.19.207.44","Failed"],[8,"Mon Sep 16","18:48","Phone","24.19.207.44","Failed"]];
     var parts=[
       {q:"(A) Identify the initial access method and cite two specific elements of the message that show it wasn\u2019t legitimate — with what each reveals. [3]",model:"Phishing / credential harvesting via a fraudulent link. Two of: the manufactured <b>12-hour deadline</b> (urgency); an <b>unsolicited security warning</b> that routes around normal process; a request to <b>authenticate through an embedded link</b>. \u201cIt looked suspicious\u201d earns nothing."},
-      {q:"(B) Identify the entries showing unauthorised access. State the baseline first, then the field-level departures. [4]",model:"<b>Baseline (1 pt):</b> weekday evenings, <b>Phone</b>, IP <b>24.19.207.44</b> (Portland). <b>Departures (3 pts):</b> entries <b>4, 5, 6</b> — unfamiliar <b>Desktop</b>, unfamiliar IP <b>196.52.43.118</b>, and timing <b>~6 minutes after</b> Maya submitted credentials on Sunday afternoon."},
+      {q:"(B) Identify the entries showing unauthorized access. State the baseline first, then the field-level departures. [4]",model:"<b>Baseline (1 pt):</b> weekday evenings, <b>Phone</b>, IP <b>24.19.207.44</b> (Portland). <b>Departures (3 pts):</b> entries <b>4, 5, 6</b> — unfamiliar <b>Desktop</b>, unfamiliar IP <b>196.52.43.118</b>, and timing <b>~6 minutes after</b> Maya submitted credentials on Sunday afternoon."},
       {q:"(C) What do entries 7 and 8 most likely indicate about what the adversary did? [2]",model:"Maya\u2019s own later logins now <b>fail</b> \u2014 the adversary changed the password to establish persistence and lock her out. (1 pt observation, 1 pt inference.)"},
       {q:"(D) Maya reused these credentials on two other services. Explain the added risk and name the technique. [2]",model:"One disclosure now compromises <b>three</b> services; the technique is <b>credential stuffing</b>. Both halves required."},
       {q:"(E) Recommend two controls that would have prevented or limited this. Classify each (preventative/detective) and give the mechanism. [4]",model:"<b>MFA</b> (preventative) \u2014 a captured password alone no longer authenticates. <b>Unique credentials via a password manager</b> (preventative) \u2014 contains the blast radius to one service. Or <b>login alerting on new device/location</b> (detective) \u2014 surfaces entry 4 within minutes. A control with no mechanism scores zero."}
@@ -9507,6 +9507,444 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
     '.l6-flowst.ok .l6-flown{background:#2f8f5b;color:#fff}.l6-flowst.now .l6-flown{background:#f6a723;color:#1a1200}'+
     '.l6-flowar{align-self:center;color:#7d6a52;font-size:14px}';
   var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
+})();
+
+/* ===================== AP units: flow layer =====================
+   Keeps a student's work when they move between sections (and when the window is
+   closed and reopened), shows each section's steps at the top with ticks, adds
+   Back / Next at the bottom, makes "show model answer" wait for an attempt, and
+   holds per-unit fixes. Engine first, then one config per unit. */
+(function(){
+  if(typeof document==='undefined') return;
+  var MIN=25;
+  function tl(el){ return String((el&&el.value)||'').replace(/\s+/g,' ').trim().length; }
+  function mk(tag,cls,html){ var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e; }
+  function btn(cls,html){ var b=mk('button',cls,html); b.type='button'; return b; }
+  function copyText(s,done){
+    function fb(){ try{ var t=document.createElement('textarea'); t.value=s; t.style.position='fixed'; t.style.opacity='0'; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(true); }catch(e){ done(false); } }
+    try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(s).then(function(){done(true);},fb); return; } }catch(e){}
+    fb();
+  }
+  /* wrap the first occurrence of `text` inside el in a new element */
+  function wrapText(el,text,node){
+    if(!el) return null;
+    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null), n;
+    while((n=w.nextNode())){
+      var i=n.nodeValue.indexOf(text); if(i<0) continue;
+      var after=n.splitText(i); after.splitText(text.length);
+      node.textContent=text; after.parentNode.replaceChild(node,after); return node;
+    }
+    return null;
+  }
+
+  var APFlow={ wrapText:wrapText, mk:mk, btn:btn, tl:tl, MIN:MIN };
+
+  APFlow.enhance=function(U,cfg){
+    if(!U||U.__apflow) return; U.__apflow=1;
+    var origGo=U.go, origMount=U.mount;
+    var P=U._apPanes=U._apPanes||{}; U._apHist=U._apHist||[];
+    cfg.flow=cfg.flow||[]; cfg.ref=cfg.ref||[]; cfg.home=cfg.home||'home';
+    var FLOW=cfg.flow;
+
+    function M(){ return U._apMain; }
+    function navBtn(id){ var m=M(); return m&&m.parentNode?m.parentNode.querySelector('.ap1-navb[data-go="'+id+'"]'):null; }
+    function label(id){ if(id===cfg.home) return 'Overview'; var nb=navBtn(id); return nb?(nb.getAttribute('data-label')||nb.textContent):id; }
+    function minFor(id){ return (cfg.minLen&&cfg.minLen[id])||MIN; }
+    function isAttempt(id){ return (cfg.attempt||[]).indexOf(id)>=0; }
+
+    function topTasks(pane){
+      return [].filter.call(pane.querySelectorAll('.ap1-task'),function(t){
+        var p=t.parentElement; while(p&&p!==pane){ if(p.classList.contains('ap1-task')) return false; p=p.parentElement; } return true; });
+    }
+    function stepsOf(pane,id){ var sel=cfg.stepSel&&cfg.stepSel[id]; return sel?[].slice.call(pane.querySelectorAll(sel)):topTasks(pane); }
+    function fbOk(fb,attempt){ return !!fb && (fb.classList.contains('good') || (!!attempt && fb.classList.contains('bad'))); }
+
+    function stepDone(n,id){
+      if(n.classList.contains('ap-locked')) return false;
+      if(cfg.done&&cfg.done[id]){ var r=cfg.done[id](n); if(r!==undefined) return r; }
+      var hots=n.querySelectorAll('.ap1-hot[data-h]');
+      if(hots.length) return n.querySelectorAll('.ap1-hot.hit[data-h]').length>=hots.length;
+      if(n.querySelector('.ap1-wifi')) return n.getAttribute('data-netok')==='1';
+      if(n.querySelector('.ap1-lrow') && !fbOk(n.querySelector('.ap1-logfb'))) return false;
+      if(n.querySelector('.ap1-drill') && !fbOk(n.querySelector('.ap1-drillfb'))) return false;
+      var cks=n.querySelectorAll('.ap1-check'), i;
+      for(i=0;i<cks.length;i++){ var t=cks[i].closest('.ap1-task'); if(!fbOk(t&&t.querySelector('.ap1-fb'),isAttempt(id))) return false; }
+      var tas=n.querySelectorAll('textarea'), min=minFor(id);
+      for(i=0;i<tas.length;i++) if(tl(tas[i])<min) return false;
+      if(tas.length && n.querySelector('.ap1-reveal,.ap1-reveal2') && n.getAttribute('data-seen')!=='1') return false;
+      var sc=n.querySelectorAll('.ap-scoresel'); for(i=0;i<sc.length;i++) if(sc[i].value==='') return false;
+      return true;
+    }
+    function status(id){
+      var p=P[id];
+      if(p){ var st=stepsOf(p,id), d=0; st.forEach(function(n){ if(stepDone(n,id)) d++; }); return {done:d,total:st.length}; }
+      return {done:0,total:(cfg.steps&&cfg.steps[id]?cfg.steps[id].length:0)};
+    }
+    function stepLabel(id,i){ var a=cfg.steps&&cfg.steps[id]; return (a&&a[i])||('Step '+(i+1)); }
+    function openList(pane,id){ var out=[]; stepsOf(pane,id).forEach(function(n,i){ if(!stepDone(n,id)) out.push((cfg.compact&&cfg.compact[id])?('Q'+(i+1)):stepLabel(id,i)); }); return out.slice(0,6).join(', ')+(out.length>6?' …':''); }
+    function firstOpen(){ for(var i=0;i<FLOW.length;i++){ var s=status(FLOW[i]); if(!s.total||s.done<s.total) return FLOW[i]; } return FLOW[0]; }
+    function backTarget(id){
+      if(cfg.ref.indexOf(id)>=0){ for(var i=U._apHist.length-1;i>=0;i--){ if(U._apHist[i]!==id && cfg.ref.indexOf(U._apHist[i])<0) return U._apHist[i]; } return cfg.home; }
+      var fi=FLOW.indexOf(id); return fi>0?FLOW[fi-1]:cfg.home;
+    }
+    function nextTarget(id){ var fi=FLOW.indexOf(id); return (fi>=0&&fi<FLOW.length-1)?FLOW[fi+1]:cfg.home; }
+
+    function lock(n,msg){ if(n.classList.contains('ap-locked')) return; n.classList.add('ap-locked'); var m=mk('div','ap-lockmsg','<span aria-hidden="true">🔒</span><span>'+msg+'</span>'); n.insertBefore(m,n.firstChild);
+      n.querySelectorAll('textarea,input,select,button').forEach(function(c){ if(c.closest('.ap-lockmsg'))return; c.setAttribute('data-aplk','1'); c.tabIndex=-1; }); }
+    function unlock(n){ if(!n.classList.contains('ap-locked')) return; n.classList.remove('ap-locked'); var m=n.querySelector('.ap-lockmsg'); if(m) m.remove();
+      n.querySelectorAll('[data-aplk]').forEach(function(c){ c.removeAttribute('tabindex'); c.removeAttribute('data-aplk'); }); }
+    var api={ lock:lock, unlock:unlock, mk:mk, btn:btn, tl:tl, wrapText:wrapText, U:U, refresh:function(){ refresh(); } };
+
+    function gateReason(rv){
+      var task=rv.closest('.ap1-task'); if(!task) return '';
+      var model=rv.classList.contains('ap1-reveal2')?task.querySelector('.ap1-model2'):task.querySelector('.ap1-model');
+      if(model && model.style.display!=='none') return '';
+      var tas=task.querySelectorAll('textarea'), min=MIN;
+      for(var i=0;i<tas.length;i++) if(tl(tas[i])<min) return 'Write your own answer first (at least a full sentence) — then open the model and compare.';
+      if(!tas.length && task.querySelector('.ap1-check')){ var fb=task.querySelector('.ap1-fb'); if(!fb||!fb.textContent.trim()) return 'Make your choices and press Check first — then read the reasoning.'; }
+      return '';
+    }
+    function showGate(rv,msg){
+      var row=rv.parentNode, g=row.querySelector('.ap-gatemsg');
+      if(!g){ g=mk('span','ap-gatemsg'); g.setAttribute('role','status'); row.appendChild(g); }
+      g.textContent=msg; g.classList.remove('flash'); void g.offsetWidth; g.classList.add('flash');
+    }
+    function markRows(task){
+      var key=cfg.keys&&cfg.keys[task.getAttribute('data-ti')]; if(!key) return;
+      var fb=task.querySelector('.ap1-fb'); if(!fb||fb.classList.contains('warn')) return;
+      var rows, val;
+      if(key.type==='tags'){ rows=task.querySelectorAll('.ap1-tagrow'); val=function(r){ return r.getAttribute('data-chosen'); }; }
+      else if(key.type==='order'){ rows=task.querySelectorAll('.ap1-ordrow'); val=function(r){ return r.getAttribute('data-id'); }; }
+      else if(key.type==='match'){ rows=task.querySelectorAll('.ap1-matchrow'); val=function(r){ var s=r.querySelector('select'); return s&&s.value; }; }
+      if(!rows) return;
+      [].forEach.call(rows,function(r,k){ r.classList.remove('ap-rok','ap-rbad'); var v=val(r); if(!v) return; r.classList.add(v===key.k[k]?'ap-rok':'ap-rbad'); });
+    }
+
+    function buildWhy(pane,id){
+      var w=cfg.why&&cfg.why[id]; if(!w) return; var h=pane.querySelector('h2'); if(!h) return;
+      var d=mk('div','ap-why','<b>Why this matters:</b> '+w); h.parentNode.insertBefore(d,h.nextSibling);
+    }
+    function buildStrip(pane,id){
+      var st=stepsOf(pane,id); if(!st.length) return;
+      st.forEach(function(n,i){ n.classList.add('ap-step'); n.setAttribute('data-step',i); });
+      var f=mk('div','ap-flow');
+      f.innerHTML='<div class="ap-flowh"><span>'+((cfg.stripTitle&&cfg.stripTitle[id])||'Your path through this section')+'</span><span class="ap-flowc"></span></div><div class="ap-chips"></div><div class="ap-flowdone"></div>';
+      var chips=f.querySelector('.ap-chips'), compact=cfg.compact&&cfg.compact[id];
+      st.forEach(function(n,i){
+        if(i&&!compact) chips.appendChild(mk('span','ap-arr','›'));
+        var c=btn('ap-chip'+(compact?' sm':''),'<i>'+(i+1)+'</i>'+(compact?'':'<span>'+stepLabel(id,i)+'</span>'));
+        c.setAttribute('data-s',i); c.title=compact?('Question '+(i+1)):stepLabel(id,i);
+        c.onclick=function(){ var t=pane.querySelectorAll('.ap-step')[i]; if(!t) return; t.scrollIntoView({behavior:'smooth',block:'start'}); t.classList.remove('ap-flash'); void t.offsetWidth; t.classList.add('ap-flash'); };
+        chips.appendChild(c);
+      });
+      var anchor=pane.querySelector('.ap1-story')||pane.querySelector('.ap-why')||pane.querySelector('h2');
+      if(anchor) anchor.parentNode.insertBefore(f,anchor.nextSibling); else pane.insertBefore(f,pane.firstChild);
+    }
+    function buildBottom(pane,id){
+      var b=mk('div','ap-bnav');
+      var back=btn('ap-navbtn ap-back',''), next=btn('ap-navbtn ap-next',''), reset=btn('ap-reset','Start this section again');
+      var mid=mk('span','ap-bmid'); var warn=mk('div','ap-warnline'); warn.setAttribute('role','status');
+      if(cfg.ref.indexOf(id)<0) mid.appendChild(reset);
+      b.appendChild(back); b.appendChild(mid); if(cfg.ref.indexOf(id)<0) b.appendChild(next); b.appendChild(warn);
+      pane.appendChild(b);
+      back.onclick=function(){ U.go(backTarget(id)); };
+      next.onclick=function(){
+        var s=status(id);
+        if(s.total && s.done<s.total && warn.getAttribute('data-armed')!=='1'){
+          warn.setAttribute('data-armed','1'); warn.className='ap-warnline on';
+          warn.innerHTML='Still open here: <b>'+openList(pane,id)+'</b>. Press <b>Next</b> again to move on anyway — your work here is kept.'; return; }
+        warn.removeAttribute('data-armed'); warn.className='ap-warnline'; warn.innerHTML=''; U.go(nextTarget(id));
+      };
+      reset.onclick=function(){
+        warn.removeAttribute('data-armed'); warn.className='ap-warnline on';
+        warn.innerHTML='Clear every answer in this section and start it fresh? ';
+        var y=btn('ap-navbtn ap-yes','Clear it'), n=btn('ap-navbtn ap-no','Keep my work'); warn.appendChild(y); warn.appendChild(document.createTextNode(' ')); warn.appendChild(n);
+        y.onclick=function(){ delete P[id]; pane.remove(); U._apCur=null; U.go(id); };
+        n.onclick=function(){ warn.className='ap-warnline'; warn.innerHTML=''; };
+      };
+    }
+    function buildCopy(pane,id){
+      var spec=cfg.copy&&cfg.copy[id]; if(!spec) return;
+      var row=mk('div','ap1-row ap-copyrow'); var b=btn('ap1-btn ghost ap-copy','Copy my answers'); var s=mk('span','ap-copymsg'); row.appendChild(b); row.appendChild(s);
+      var bn=pane.querySelector('.ap-bnav'); pane.insertBefore(row,bn);
+      b.onclick=function(){ copyText(spec(pane),function(ok){ s.textContent=ok?'✓ Copied — paste it wherever your teacher collects work.':'Copy was blocked by the browser — select your answers and copy them by hand.'; }); };
+    }
+    function a11y(pane){
+      pane.querySelectorAll('.ap1-hot,.ap1-lrow').forEach(function(e){ e.tabIndex=0; e.setAttribute('role','button'); });
+      pane.querySelectorAll('.ap1-up').forEach(function(e){ e.setAttribute('aria-label','Move up'); e.type='button'; });
+      pane.querySelectorAll('.ap1-down').forEach(function(e){ e.setAttribute('aria-label','Move down'); e.type='button'; });
+      pane.querySelectorAll('button').forEach(function(e){ if(!e.getAttribute('type')) e.type='button'; });
+    }
+
+    function decorate(pane,id){
+      pane.addEventListener('click',function(e){
+        var lk=e.target.closest('.ap-locked');
+        if(lk && pane.contains(lk)){ e.preventDefault(); e.stopPropagation(); var m=lk.querySelector('.ap-lockmsg'); if(m){ m.classList.remove('flash'); void m.offsetWidth; m.classList.add('flash'); } return; }
+        var rv=e.target.closest('.ap1-reveal,.ap1-reveal2');
+        if(rv && pane.contains(rv)){ var why=gateReason(rv); if(why){ e.preventDefault(); e.stopPropagation(); showGate(rv,why); return; }
+          var t=rv.closest('.ap1-task'); if(t){ t.setAttribute('data-seen','1'); var tt=t; while((tt=tt.parentElement&&tt.parentElement.closest('.ap1-task'))) tt.setAttribute('data-seen','1'); }
+          var g=rv.parentNode.querySelector('.ap-gatemsg'); if(g) g.remove(); }
+      },true);
+      pane.addEventListener('click',function(e){
+        var ck=e.target.closest('.ap1-check'); if(ck){ var task=ck.closest('.ap1-task'); if(task) markRows(task); }
+        var ch=e.target.closest('.ap1-tag'); if(ch){ var r=ch.closest('.ap1-tagrow'); if(r) r.classList.remove('ap-rok','ap-rbad'); }
+        if(e.target.closest('.ap1-up,.ap1-down')){ var tk=e.target.closest('.ap1-task'); if(tk) tk.querySelectorAll('.ap1-ordrow').forEach(function(r){ r.classList.remove('ap-rok','ap-rbad'); }); }
+        setTimeout(refresh,0);
+      });
+      pane.addEventListener('change',function(e){ var s=e.target.closest('.ap1-sel'); if(s){ var r=s.closest('.ap1-matchrow'); if(r) r.classList.remove('ap-rok','ap-rbad'); } refresh(); });
+      pane.addEventListener('input',function(){ refresh(); });
+      pane.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ') && e.target.matches && e.target.matches('.ap1-hot,.ap1-lrow')){ e.preventDefault(); e.target.click(); } });
+      if(id===cfg.home){ decorateHome(pane); a11y(pane); return; }
+      if(cfg.fix&&cfg.fix[id]) { try{ cfg.fix[id](pane,api); }catch(err){ if(window.console) console.warn('APFlow fix '+id,err); } }
+      buildWhy(pane,id);
+      if(cfg.ref.indexOf(id)<0) buildStrip(pane,id);
+      buildBottom(pane,id);
+      buildCopy(pane,id);
+      a11y(pane);
+    }
+
+    function decorateHome(pane){
+      var cards=pane.querySelector('.ap1-cards'); if(!cards) return;
+      if(cfg.howto){ var how=mk('div','ap-howto',cfg.howto); var cont=btn('ap-navbtn ap-next ap-continue',''); cont.onclick=function(){ U.go(firstOpen()); }; how.appendChild(cont); cards.parentNode.insertBefore(how,cards); }
+      cards.querySelectorAll('.ap1-card').forEach(function(c){ c.appendChild(mk('div','ap-cprog','<b></b>')); c.appendChild(mk('div','ap-cstat')); });
+    }
+    function refreshHome(pane){
+      var any=false, all=true;
+      pane.querySelectorAll('.ap1-card').forEach(function(c){
+        var id=c.getAttribute('data-go'), bar=c.querySelector('.ap-cprog b'), st=c.querySelector('.ap-cstat'); if(!st) return;
+        if(cfg.ref.indexOf(id)>=0 || FLOW.indexOf(id)<0){ st.textContent='Reference — open any time'; c.querySelector('.ap-cprog').style.visibility='hidden'; return; }
+        var s=status(id), pct=s.total?Math.round(100*s.done/s.total):0; bar.style.width=pct+'%';
+        if(s.done) any=true; if(!s.total||s.done<s.total) all=false;
+        c.classList.toggle('ap-cdone',!!s.total&&s.done>=s.total);
+        st.textContent=(s.total&&s.done>=s.total)?'✓ Complete':(s.done?(s.done+' of '+s.total+' steps done'):('Not started · '+s.total+' steps'));
+      });
+      var cont=pane.querySelector('.ap-continue');
+      if(cont){ var fo=firstOpen(); cont.textContent= all?'✓ Unit complete — review '+label(FLOW[0])+' ▶':((any?'Continue: ':'Start: ')+label(fo)+' ▶'); }
+    }
+
+    var rq=0;
+    function refresh(){
+      if(rq) return; rq=1;
+      (window.requestAnimationFrame||setTimeout)(function(){ rq=0; doRefresh(); });
+    }
+    function doRefresh(){
+      var m=M(); if(!m) return; var host=m.parentNode;
+      if(host) host.querySelectorAll('.ap1-navb').forEach(function(nb){
+        var id=nb.getAttribute('data-go'); if(!nb.hasAttribute('data-label')) nb.setAttribute('data-label',nb.textContent);
+        if(FLOW.indexOf(id)<0) return; var s=status(id); var bd=nb.querySelector('.ap-badge'); if(!bd){ bd=mk('span','ap-badge'); nb.appendChild(bd); }
+        var full=s.total&&s.done>=s.total; bd.className='ap-badge'+(full?' done':(s.done?' part':''));
+        bd.textContent=full?'✓':(s.done+'/'+s.total); bd.title=s.done+' of '+s.total+' steps done';
+      });
+      var id=U._apCur, pane=P[id]; if(!pane) return;
+      if(id===cfg.home){ refreshHome(pane); return; }
+      if(cfg.unlock&&cfg.unlock[id]) cfg.unlock[id](pane,api);
+      pane.querySelectorAll('.ap1-reveal,.ap1-reveal2').forEach(function(rv){ rv.classList.toggle('ap-dim',!!gateReason(rv)); });
+      pane.querySelectorAll('.ap-score').forEach(function(s){ var t=s.closest('.ap1-task'); s.style.display=(t&&t.getAttribute('data-seen')==='1')?'':'none'; });
+      var st=stepsOf(pane,id), d=0, curSet=false;
+      var chips=pane.querySelectorAll('.ap-chip');
+      st.forEach(function(n,i){ var ok=stepDone(n,id); if(ok) d++; n.classList.toggle('ap-stepdone',ok); var c=chips[i]; if(!c) return;
+        c.classList.toggle('done',ok); c.classList.toggle('lock',n.classList.contains('ap-locked'));
+        var cur=!ok&&!curSet&&!n.classList.contains('ap-locked'); if(cur) curSet=true; c.classList.toggle('cur',cur);
+        c.querySelector('i').textContent=ok?'✓':String(i+1); });
+      var fc=pane.querySelector('.ap-flowc');
+      if(fc){ var extra=cfg.counter&&cfg.counter[id]?cfg.counter[id](pane):''; fc.textContent=extra||(d+' of '+st.length+' done'); }
+      var fd=pane.querySelector('.ap-flowdone');
+      if(fd){ var full=st.length&&d>=st.length, tgt=nextTarget(id);
+        if(full && !fd.firstChild){ fd.innerHTML='<span>✓ Section complete.</span> '; var nb=btn('ap-navbtn ap-next sm','Next: '+label(tgt)+' ▶'); nb.onclick=function(){ U.go(tgt); }; fd.appendChild(nb); }
+        if(!full && fd.firstChild) fd.innerHTML=''; }
+      var back=pane.querySelector('.ap-back'), next=pane.querySelector('.ap-next:not(.sm)');
+      if(back) back.textContent='◀ Back: '+label(backTarget(id));
+      if(next){ var nt=nextTarget(id); next.textContent=(nt===cfg.home?'Finish: Overview':'Next: '+label(nt))+' ▶'; }
+    }
+
+    U.go=function(id){
+      var m=this._main; if(!m) return;
+      if(!m.classList.contains('ap-pane')) U._apMain=m; m=U._apMain;
+      var cur=U._apCur;
+      if(cur && P[cur] && P[cur].parentNode===m) P[cur].setAttribute('data-st',m.scrollTop);
+      if(cur && cur!==id){ U._apHist.push(cur); if(U._apHist.length>40) U._apHist.shift(); }
+      var fresh=(id===cfg.home)||(cfg.fresh||[]).indexOf(id)>=0;
+      var pane=P[id];
+      if(!pane||fresh){
+        if(pane) pane.remove();
+        pane=mk('form','ap-pane'); pane.setAttribute('novalidate',''); pane.setAttribute('data-sec',id);
+        pane.addEventListener('submit',function(e){ e.preventDefault(); });
+        m.appendChild(pane); P[id]=pane;
+        U._main=pane; try{ origGo.call(U,id); } finally { U._main=m; }
+        decorate(pane,id);
+      } else if(pane.parentNode!==m){ m.appendChild(pane); }
+      [].forEach.call(m.children,function(c){ if(c.classList&&c.classList.contains('ap-pane')) c.style.display=(c===pane)?'':'none'; });
+      U._apCur=id;
+      m.scrollTop=fresh?0:(+pane.getAttribute('data-st')||0);
+      var host=m.parentNode; if(host) host.querySelectorAll('.ap1-navb').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-go')===id); });
+      doRefresh();
+    };
+    U.mount=function(b){ U._apCur=null; U._apMain=null; return origMount.call(U,b); };
+    U.__apStatus=status; U.__apPanes=P;
+  };
+
+  var css=''+
+  '.ap-pane{display:block;margin:0}'+
+  '.ap-pane .ap1-hot{border-bottom:0;border-radius:3px;transition:background .15s}.ap-pane .ap1-hot:hover,.ap-pane .ap1-hot:focus{background:#1d2a44;outline:none}'+
+  '.ap-pane .ap1-hot.hit{border-bottom:0;box-shadow:inset 0 -2px 0 #e6962d}'+
+  '.ap-pane .ap1-hot.ap-miss{background:#1a1f29;color:#8c97ab;text-decoration:line-through;text-decoration-color:#7d3540}'+
+  '.ap-findings-miss{color:#c9a0a8}.ap-findings-miss b{color:#f4c2c9}.ap-fa{color:#e9a2ad;font-weight:600}'+
+  '.ap-flow{position:sticky;top:-22px;z-index:6;margin:12px -28px 10px;padding:9px 28px 10px;background:#0d1117;border-top:1px solid #1e2838;border-bottom:1px solid #1e2838;box-shadow:0 6px 12px -8px rgba(0,0,0,.8)}'+
+  '.ap-flowh{display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 10.5px system-ui;letter-spacing:.6px;text-transform:uppercase;color:#6b7a93;margin-bottom:7px;max-width:900px}.ap-flowc{color:#8fd0f0}'+
+  '.ap-chips{display:flex;gap:5px;flex-wrap:wrap;align-items:center;max-width:960px}.ap-arr{color:#3a4a66;font-weight:700}'+
+  '.ap-chip{display:inline-flex;align-items:center;gap:7px;background:#111826;border:1px solid #26324a;color:#9fb0d0;border-radius:999px;padding:4px 11px 4px 4px;font:600 12px system-ui;cursor:pointer}'+
+  '.ap-chip.sm{padding:3px}.ap-chip:hover{border-color:#3a597f;color:#dbe4f5}'+
+  '.ap-chip i{font-style:normal;display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;background:#1b2740;color:#bcd0ee;font-size:11px}'+
+  '.ap-chip.done{border-color:#2f7d55;color:#b6f0cf}.ap-chip.done i{background:#2f7d55;color:#fff}'+
+  '.ap-chip.cur{border-color:#2f7bff;color:#fff;box-shadow:0 0 0 2px rgba(47,123,255,.22)}.ap-chip.cur i{background:#2f7bff;color:#fff}.ap-chip.lock{opacity:.5}'+
+  '.ap-flowdone:empty{display:none}.ap-flowdone{margin-top:8px;color:#b6f0cf;font:600 12.5px system-ui;display:flex;gap:10px;align-items:center}'+
+  '.ap-step{scroll-margin-top:96px}.ap-flash{animation:apflash 1.1s ease}@keyframes apflash{0%{box-shadow:0 0 0 3px rgba(47,123,255,.7)}100%{box-shadow:0 0 0 0 rgba(47,123,255,0)}}'+
+  '.ap1-task.ap-stepdone{border-color:#22543c}'+
+  '.ap-why{max-width:900px;background:#0f1726;border:1px solid #23406a;border-left:3px solid #39a0e0;border-radius:10px;padding:9px 13px;color:#cfe0f5;font-size:13px;margin:8px 0 6px}.ap-why b{color:#8fd0f0}'+
+  '.ap-hint{background:#0c1622;border:1px dashed #2a3a58;border-radius:8px;padding:7px 10px;margin:-2px 0 10px;color:#b6c4de;font-size:12.5px}'+
+  '.ap-sub{color:#cfe0f5;margin:10px 0 6px;font-size:13px}'+
+  '.ap-cont{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);color:#e8eefb}'+
+  '.ap-bnav{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:900px;margin:24px 0 10px;padding-top:14px;border-top:1px solid #1e2838;flex-wrap:wrap}'+
+  '.ap-bmid{flex:1;text-align:center}'+
+  '.ap-navbtn{background:#1b2740;color:#dbe4f5;border:1px solid #2a3a58;border-radius:9px;padding:9px 16px;font:600 13px system-ui;cursor:pointer}.ap-navbtn:hover{filter:brightness(1.12)}'+
+  '.ap-navbtn.ap-next{background:#2f7bff;border-color:#2f7bff;color:#fff}.ap-navbtn.sm{padding:5px 11px;font-size:12px}'+
+  '.ap-reset{background:none;border:0;color:#7f8ba2;text-decoration:underline;cursor:pointer;font:12px system-ui}'+
+  '.ap-warnline{flex-basis:100%;display:none}.ap-warnline.on{display:block;background:#2a2410;border:1px solid #7a6420;color:#f1dfa8;border-radius:8px;padding:9px 12px;font-size:13px}'+
+  '.ap-dim{opacity:.55}.ap-gatemsg{color:#ffd79a;font-size:12.5px}.ap-gatemsg.flash,.ap-lockmsg.flash{animation:apwig .45s ease}@keyframes apwig{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}'+
+  '.ap-locked{cursor:not-allowed}.ap-locked>:not(.ap-lockmsg){opacity:.35;filter:grayscale(.6);pointer-events:none}'+
+  '.ap-lockmsg{display:flex;gap:8px;align-items:center;background:#161b26;border:1px dashed #3a4a66;color:#cfe0f5;border-radius:8px;padding:8px 11px;margin-bottom:10px;font-size:13px}'+
+  '.ap-rok{border-color:#2f7d55!important;background:#0f2a1c!important}.ap-rbad{border-color:#7d3540!important;background:#2c1418!important}'+
+  '.ap-flowroot .ap1-navb,.ap1-root .ap1-navb{display:flex;align-items:center;justify-content:space-between;gap:6px}'+
+  '.ap-badge{flex:none;font:700 10.5px system-ui;color:#6b7a93;background:#111826;border:1px solid #232f44;border-radius:999px;padding:0 7px;line-height:17px;margin-top:1px}'+
+  '.ap-badge.part{color:#8fd0f0;border-color:#2a4a6e}.ap-badge.done{color:#fff;background:#2f7d55;border-color:#2f7d55}'+
+  '.ap-howto{max-width:900px;background:#0f1726;border:1px solid #23406a;border-radius:12px;padding:12px 16px;margin:12px 0 4px;color:#cfe0f5;font-size:13.5px}.ap-howto ol{margin:6px 0 8px;padding-left:20px}.ap-howto li{margin:3px 0}.ap-howto p{margin:6px 0 10px;color:#9fb0d0}'+
+  '.ap-cprog{height:4px;background:#1b2740;border-radius:3px;margin-top:10px;overflow:hidden}.ap-cprog b{display:block;height:100%;width:0;background:#2f7d55;transition:width .3s}'+
+  '.ap-cstat{font:600 11px system-ui;color:#7f8ba2;margin-top:5px}.ap1-card.ap-cdone{border-color:#2f7d55}.ap1-card.ap-cdone .ap-cstat{color:#8fe0b5}'+
+  '.ap-score{margin-top:10px;background:#0c1622;border:1px solid #26324a;border-radius:8px;padding:8px 11px;color:#cfe0f5;font-size:13px}.ap-score select{background:#0b1220;color:#dbe4f5;border:1px solid #2a3a58;border-radius:6px;padding:3px 6px;margin:0 4px}'+
+  '.ap-copymsg{color:#b6f0cf;font-size:12.5px}';
+  var stE=document.createElement('style'); stE.textContent=css; document.head.appendChild(stE);
+  window.APFlow=APFlow;
+})();
+
+/* ---------- Unit 1 configuration ---------- */
+(function(){
+  var F=window.APFlow, U=window.APUnit1; if(!F||!U) return;
+  var mk=F.mk, btn=F.btn;
+  function decoy(why){ var s=document.createElement('span'); s.className='ap1-hot ap-decoy'; s.setAttribute('data-why',why); return s; }
+  function hintAfterQ(task,html){ if(!task) return; var q=task.querySelector('.ap1-q'); var h=mk('div','ap-hint',html); if(q&&q.textContent.trim()) q.parentNode.insertBefore(h,q.nextSibling); else task.insertBefore(h,task.firstChild); }
+  var TAGHINT='<b>Remember:</b> <b>Urgency</b> = a deadline (act now). <b>Intimidation</b> = a threatened consequence (or else). <b>Neither</b> = background detail or the cover story.';
+
+  F.enhance(U,{
+    flow:['sa','sb','sc','sd','se','mcq','er','tickets'],
+    ref:['gloss'],
+    steps:{
+      sa:['Spot the clues','Tag the levers','Predict the damage','Warn the staff'],
+      sb:['Write the baseline','Flag odd logins','Read the pattern','Why it was guessed','Close the paths'],
+      sc:['Pick a network','Name the attack','The one check','Judge the VPN claim','Open device risk'],
+      sd:['Rebuild the attack','Spot the setup','Tag the pressure','Protocol + drill','Explain it to Gran'],
+      se:['Who reviews what','Alert fatigue','The volume argument','Object to auto-apply','Compare D and E'],
+      mcq:['','','','','','','','','','','','','','',''],
+      er:['A · Access','B · Baseline','C · Lockout','D · Reuse','E · Controls'],
+      tickets:['1.1','1.2','1.3','1.4','1.5']
+    },
+    stripTitle:{ mcq:'Questions — click a number to jump', er:'Parts — 15 points in all', tickets:'One ticket per topic' },
+    compact:{ mcq:true },
+    attempt:['mcq'],
+    stepSel:{ tickets:'.ap1-ticket' },
+    minLen:{ tickets:3 },
+    done:{ tickets:function(n){ var t=n.querySelectorAll('textarea'); for(var i=0;i<t.length;i++) if(F.tl(t[i])<3) return false; return true; } },
+    keys:{
+      900:{type:'tags',k:['Intimidation','Urgency','Neither']},
+      921:{type:'tags',k:['Intimidation','Urgency','Neither']},
+      920:{type:'order',k:['a','b','c','d','e']},
+      930:{type:'match',k:['Security technician','Programmer / developer','Detection engineer']}
+    },
+    why:{
+      sa:'Real break-ins usually start with a person being tricked, not with clever code. Office staff, teachers and students are the first line of defense — this is the check they make every day.',
+      sb:'Game, school and bank accounts are taken over every day. Security teams catch it the way you will here: know what normal looks like, then spot what doesn’t fit.',
+      sc:'Cafés, airports and hotels are where people join networks they can’t verify. One character in a network name can decide whether your password stays yours.',
+      sd:'A few seconds of public video is now enough to clone a voice. Families and businesses use call-backs and safe words because hearing a voice no longer proves who is talking.',
+      se:'No team can read millions of events by hand, so analysts use AI to sort them. Knowing when a person must check the machine’s work is a core skill in a security job.'
+    },
+    counter:{
+      mcq:function(p){ var a=0,c=0; p.querySelectorAll('.ap1-task .ap1-fb').forEach(function(f){ if(f.classList.contains('good')){a++;c++;} else if(f.classList.contains('bad')) a++; }); return 'Answered '+a+' of 15 · '+c+' correct'; },
+      er:function(p){ var s=0,n=0,parts=0; p.querySelectorAll('.ap-scoresel').forEach(function(x){ parts++; if(x.value!==''){ s+=+x.value; n++; } }); return n?('Self-score '+s+' / 15 · '+n+' of '+parts+' parts marked'):'Write, compare, then mark each part'; }
+    },
+    copy:{
+      er:function(p){ var out=['AP Cybersecurity Unit 1 — Extended Response: Account Compromise Analysis','']; p.querySelectorAll('.ap1-task').forEach(function(t,i){ var q=t.querySelector('.ap1-q'), a=t.querySelector('textarea'), s=t.querySelector('.ap-scoresel'); out.push((q?q.textContent:'Part '+(i+1))); out.push((a&&a.value.trim())||'(no answer)'); if(s&&s.value!=='') out.push('Self-score: '+s.value+' / '+t.getAttribute('data-pts')); out.push(''); }); return out.join('\n'); },
+      tickets:function(p){ var out=['AP Cybersecurity Unit 1 — Exit Tickets','']; p.querySelectorAll('.ap1-ticket').forEach(function(tk){ var h=tk.querySelector('h3'); out.push(h?h.textContent:''); tk.querySelectorAll('.ap1-tq').forEach(function(q){ var ta=q.nextElementSibling; out.push(q.textContent); out.push('   '+((ta&&ta.value.trim())||'(no answer)')); }); out.push(''); }); return out.join('\n'); }
+    },
+    howto:'<b>How to work through this lab</b><ol>'+
+      '<li>Do Scenarios <b>A → E</b> in order. Each one lists its steps at the top, ticks them off as you finish, and has <b>Back</b> and <b>Next</b> at the bottom.</li>'+
+      '<li>Then the <b>Practice</b> questions, the <b>Extended Response</b> (you mark yourself against the scoring guide) and the <b>Exit Tickets</b>.</li>'+
+      '<li>Written answers: write yours first, then open the model answer and compare.</li></ol>'+
+      '<p>Your work stays put when you switch sections or close this window. It clears only when the page is reloaded. The <b>Glossary</b> is there whenever you need a term.</p>',
+    fix:{
+      sa:function(pane){
+        var split=pane.querySelector('.ap1-split'), t1=split&&split.closest('.ap1-task');
+        if(t1){ t1.querySelector('.ap1-q').innerHTML='<b>1.</b> Find every part of this email that gives it away. <b>Click the suspicious parts</b> — each real clue is explained on the right. Careful: not every part is a clue, and clicking a normal part counts as a false alarm.'; }
+        var mail=pane.querySelector('.ap1-mail'); if(!mail) return;
+        var hs=mail.querySelectorAll('.ap1-mailh');
+        F.wrapText(hs[1],'arowe@northgate.k12.us',decoy('That really is Ms. Rowe’s address. Real staff addresses are easy to find on school websites, so a correct “To” line proves nothing either way.'));
+        F.wrapText(mail.querySelector('.ap1-mailbody'),'Our records show your mailbox has exceeded its storage allocation.',decoy('Real IT teams do send storage warnings — this is the cover story, not the giveaway. Judge it by the details around it: sender, link and pressure.'));
+        F.wrapText(mail.querySelector('.ap1-maildim'),'Northgate Unified District Technology Services',decoy('Anyone can type a real-sounding signature, so it proves nothing on its own. The sender’s actual address is what counts.'));
+        var alias=document.createElement('span'); alias.className='ap1-hot ap-alias';
+        F.wrapText(hs[2],'mailbox will be deactivated in 24 hours',alias);
+        var count=pane.querySelector('.ap1-count'), list=pane.querySelector('.ap1-findings'), fa=0;
+        var faEl=mk('span','ap-fa',''); if(count) count.appendChild(faEl);
+        pane.querySelectorAll('.ap-decoy').forEach(function(d){ d.addEventListener('click',function(){ if(d.classList.contains('ap-miss')) return; d.classList.add('ap-miss'); fa++; faEl.textContent=' · False alarms: '+fa; var li=mk('li','ap-findings-miss','<b>Not a clue:</b> '+d.getAttribute('data-why')); list.appendChild(li); }); });
+        alias.addEventListener('click',function(){ var h=pane.querySelector('.ap1-hot[data-h="2"]'); var wasHit=h&&h.classList.contains('hit'); if(h&&!wasHit) h.click(); if(!alias.classList.contains('hit')){ alias.classList.add('hit'); var li=mk('li','','<i>The subject line repeats the same deadline</i> so you feel it before you have read a word of the message.'); list.appendChild(li); } });
+        var tagT=pane.querySelector('#ap1-tagsA'); hintAfterQ(tagT&&tagT.closest('.ap1-task'),TAGHINT);
+      },
+      sb:function(pane,api){
+        var log=pane.querySelector('.ap1-log'), logTask=log&&log.closest('.ap1-task'); if(!logTask) return;
+        var base=mk('div','ap1-task ap-added');
+        base.innerHTML='<div class="ap1-q"><b>1.</b> State your <b>baseline</b> in one sentence: <b>when</b> do you normally log in, on <b>which devices</b>, and from <b>where</b>? Use the story above and the rows that look like you.</div>'+
+          '<textarea class="ap1-ta" placeholder="Normally I log in on … using my … from …"></textarea>'+
+          '<div class="ap1-row"><button type="button" class="ap1-btn ghost ap1-reveal">Show model answer</button></div>'+
+          '<div class="ap1-model" style="display:none">Normal for you = <b>weeknight evenings or weekend afternoons</b>, on your <b>laptop or phone</b>, from your home connection <b>73.14.88.201</b>. A login that breaks one of these deserves a look; one that breaks all three at once is a red flag.</div>';
+        logTask.parentNode.insertBefore(base,logTask);
+        var rv=base.querySelector('.ap1-reveal'), md=base.querySelector('.ap1-model');
+        rv.onclick=function(){ var show=md.style.display==='none'; md.style.display=show?'block':'none'; rv.textContent=show?'Hide':'Show model answer'; };
+        logTask.querySelector('.ap1-q').innerHTML='<b>2.</b> Now <b>click every row that breaks your baseline</b> to flag it, then press <b>Check my flags</b>. Click a row again to unflag it.';
+        var rb=logTask.querySelector('.ap1-revbase'); if(rb&&rb.parentNode) rb.parentNode.remove();
+        var bm=logTask.querySelector('.ap1-base'); if(bm) bm.remove();
+        api.lock(logTask,'Write your baseline in step 1 first — you can’t spot an odd login until you’ve said what normal looks like.');
+      },
+      sc:function(pane,api){
+        var story=pane.querySelector('.ap1-story');
+        if(story) story.innerHTML=story.innerHTML.replace(/\s*Your device shows four networks\.\s*<b>Tap the one you would join\.<\/b>/,'');
+        var wifi=pane.querySelector('.ap1-wifi'), out=pane.querySelector('#ap1-outcome'); if(!wifi) return;
+        var t=mk('div','ap1-task ap-added','<div class="ap1-q"><b>1.</b> Your device shows four networks. <b>Tap the one you would join.</b></div>');
+        wifi.parentNode.insertBefore(t,wifi); t.appendChild(wifi); if(out) t.appendChild(out);
+        wifi.querySelectorAll('.ap1-net').forEach(function(b){ b.addEventListener('click',function(){
+          var k=+b.getAttribute('data-k');
+          if(k===0&&out) out.insertAdjacentHTML('beforeend','<div class="ap-cont"><b>Meanwhile…</b> your friend Sam, at the next table, joins <b>Bellwether_Guest</b> because it shows the strongest signal. A page pops up: “Sign in with your existing account.” Sam does. Forty minutes later Sam is signed out and the password no longer works.<br><b>Answer questions 2–5 as if you were Sam.</b></div>');
+          if(k===0||k===1) t.setAttribute('data-netok','1');
+        }); });
+        var after=false;
+        [].forEach.call(pane.querySelectorAll('.ap1-task'),function(n){ if(n===t){ after=true; return; } if(after && n.parentElement && !n.parentElement.closest('.ap1-task')) api.lock(n,'Choose a network in step 1 first — these questions are about what happens after joining.'); });
+      },
+      sd:function(pane){
+        var drill=pane.querySelector('.ap1-drill'); if(drill){
+          var a=mk('div','ap-sub','<b>a)</b> Write your protocol: <b>what</b> it is, <b>who</b> holds it, <b>when</b> it’s used, and <b>one failure</b> it doesn’t cover.');
+          var ta=document.createElement('textarea'); ta.className='ap1-ta'; ta.placeholder='What: …   Who: …   When: …   A failure it doesn’t cover: …';
+          var b=mk('div','ap-sub','<b>b)</b> Now test it. Your gran’s phone rings — what should she do?');
+          drill.parentNode.insertBefore(a,drill); drill.parentNode.insertBefore(ta,drill); drill.parentNode.insertBefore(b,drill);
+        }
+        hintAfterQ(pane.querySelector('.ap1-task[data-ti="921"]'),TAGHINT);
+      },
+      er:function(pane){
+        pane.querySelectorAll('.ap1-task').forEach(function(t){ var q=t.querySelector('.ap1-q'); var m=q&&q.textContent.match(/\[(\d+)\]\s*$/); if(!m) return; var n=+m[1], o='<option value="">points…</option>';
+          for(var i=0;i<=n;i++) o+='<option value="'+i+'">'+i+'</option>';
+          var d=mk('div','ap-score','Mark yourself against the scoring guide: <select class="ap-scoresel" aria-label="Points earned">'+o+'</select> / '+n); d.style.display='none'; t.appendChild(d); t.setAttribute('data-pts',n); });
+      }
+    },
+    unlock:{
+      sb:function(pane,api){ var base=pane.querySelector('.ap-added'), lt=pane.querySelector('.ap1-log'); lt=lt&&lt.closest('.ap1-task'); if(base&&lt&&lt.classList.contains('ap-locked')&&F.tl(base.querySelector('textarea'))>=F.MIN) api.unlock(lt); },
+      sc:function(pane,api){ var t=pane.querySelector('.ap1-task.ap-added'); if(t&&t.getAttribute('data-netok')==='1') pane.querySelectorAll('.ap-locked').forEach(function(n){ api.unlock(n); }); }
+    }
+  });
 })();
 
 </script>
