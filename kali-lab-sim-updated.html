@@ -5427,10 +5427,10 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       body='<textarea class="l4-ta" placeholder="'+esc(t.ph||'Type your answer\u2026')+'"></textarea><div class="l4-row"><button class="l4-btn ghost l4-reveal">Model answer</button></div><div class="l4-model" style="display:none">'+t.model+'</div>';
     } else if(t.type==='table'){
       body='<table class="l4-tbl"><thead><tr>'+t.cols.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>'+
-        t.rows.map(function(r,ri){return '<tr>'+t.cols.map(function(c,ci){return ci===0?('<td>'+esc(r)+'</td>'):('<td><input class="l4-in sm" data-r="'+ri+'" data-c="'+ci+'"></td>');}).join('')+'</tr>';}).join('')+
+        t.rows.map(function(r,ri){return '<tr>'+t.cols.map(function(c,ci){return ci===0?('<td>'+esc(r)+'</td>'):((t.given&&ci<t.cols.length-1)?('<td class="l4-given">'+esc(t.given[ri]||'')+'</td>'):('<td><input class="l4-in sm" data-r="'+ri+'" data-c="'+ci+'"></td>'));}).join('')+'</tr>';}).join('')+
         '</tbody></table><div class="l4-row"><button class="l4-btn l4-check">Check distances</button> <button class="l4-btn ghost l4-reveal">Show the maths</button></div><div class="l4-fb"></div><div class="l4-model" style="display:none">'+t.model+'</div>';
     }
-    return '<div class="l4-task" data-ti="'+i+'"><div class="l4-q"><span class="l4-no">'+(i+1)+'</span>'+t.q+'</div>'+body+'</div>';
+    return '<div class="l4-task" data-ti="'+i+'"><div class="l4-q"><span class="l4-no">'+(i+1)+'</span><span class="l4-qt">'+t.q+'</span></div>'+body+'</div>';
   }
   function wire(root,tasks){
     root.querySelectorAll('.l4-task').forEach(function(node){
@@ -5454,16 +5454,16 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       {type:'do',q:'<b>Put the card in monitor mode and add a data source.</b> Kismet can only hear every network if the adaptor is listening promiscuously.',
         steps:['In the terminal: <code>airmon-ng start wlan0</code> (creates <code>wlan0mon</code>).','In Kismet \u2192 <b>Data Sources</b>, click <b>Add data source</b>.','Lock to your target\u2019s channel. HomeNet_5G is on <b>channel 36</b>; the flat\u2019s 2.4 GHz gear is on 1, 6 and 11 \u2014 pick the one your SSID uses so you don\u2019t hop away and miss packets.'],
         launch:[['kismet','Open Kismet']], confirm:'Capture is running'},
-      {type:'num',q:'<b>Signal &amp; distance.</b> Kismet reports each SSID\u2019s signal. Estimate how far away a network is using the <b>log-distance path-loss model</b>. Worked example: a printer at <b>\u221225 dBm</b> \u2192 <b>0.56 m</b>. Compute the distance for a network showing <b>\u221242 dBm</b> (HomeNet_5G).',
-        fields:[{label:'Distance',ph:'e.g. 3.5',unit:'m',ans:3.24,tol:0.6}],
-        ok:'HomeNet_5G is roughly 3\u20133.5 m away \u2014 the target is inside the flat, as expected.',
+      {type:'num',q:'<b>Signal &amp; distance.</b> Kismet reports each SSID\u2019s signal. Estimate how far away a network is using the <b>log-distance path-loss model</b>. Worked example: a printer at <b>\u221225 dBm</b> \u2192 <b>0.84 m</b>. Compute the distance for a network showing <b>\u221242 dBm</b> (HomeNet_5G).',
+        fields:[{label:'Distance',ph:'e.g. 1.25',unit:'m',ans:3.78,tol:0.3}],
+        ok:'HomeNet_5G is about 3.8 m away \u2014 the target is inside the flat, as expected.',
         hint:'d = 10^((|RSSI| \u2212 A) / (10\u00b7n)), with A\u224827 dB (1 m reference) and n\u22482.6 indoors.',
-        model:'<b>Log-distance path-loss model:</b> d = 10^((|RSSI| \u2212 A)/(10\u00b7n)).<br>Using A = 27 dB (signal at 1 m) and n = 2.6 (indoor):<br>d = 10^((42 \u2212 27)/(10\u00d72.6)) = 10^(15/26) = 10^0.577 \u2248 <b>3.24 m</b>.<br>(The printer example uses the same formula: 10^((25\u221227)/(26)) \u2248 0.84 m with these constants; your teacher\u2019s constants may differ slightly \u2014 what matters is applying the model consistently.)'},
+        model:'<b>Log-distance path-loss model:</b> d = 10^((|RSSI| \u2212 A)/(10\u00b7n)).<br>Using A = 27 dB (signal at 1 m) and n = 2.6 (indoor):<br>d = 10^((42 \u2212 27)/(10\u00d72.6)) = 10^(15/26) = 10^0.577 \u2248 <b>3.78 m</b>.<br>Check it against the worked example: 10^((25\u221227)/26) = 10^(\u22120.077) \u2248 0.84 m.'},
       {type:'table',q:'<b>Survey table.</b> From the Kismet <b>Devices / SSIDs</b> list, record at least three networks and estimate each one\u2019s distance with the same formula. (Kismet also shows an estimated distance column \u2014 use it to check yourself.)',
         cols:['SSID','Signal (dBm) \u2014 given','Your distance (m)'],
-        rows:['CoffeeShop_Free (\u221258)','OfficeWiFi (\u221263)','Linksys (\u221267)'],
-        ans:{0:9.9,1:14.4,2:19.3}, tol:5, min:3,
-        model:'d = 10^((|RSSI|\u221227)/26). \u221258 \u2192 \u224810 m; \u221263 \u2192 \u224814 m; \u221267 \u2192 \u224819 m. Weaker signal \u2192 exponentially greater distance, which is why the model is logarithmic.'},
+        rows:['CoffeeShop_Free','OfficeWiFi','Linksys'], given:['\u221258 dBm','\u221263 dBm','\u221267 dBm'],
+        ans:{0:15.6,1:24.2,2:34.5}, tol:2, min:3,
+        model:'d = 10^((|RSSI|\u221227)/26)<br>\u221258 dBm \u2192 10^(31/26) \u2248 <b>15.6 m</b><br>\u221263 dBm \u2192 10^(36/26) \u2248 <b>24.2 m</b><br>\u221267 dBm \u2192 10^(40/26) \u2248 <b>34.5 m</b><br>Every 5 dB weaker multiplies the distance by about 1.56, so distance grows exponentially as the signal drops. That is why the model is logarithmic.'},
       {type:'written',q:'<b>Common frequencies &amp; channels.</b> From your survey, list three frequencies and three channels in use around you. Why do 2.4 GHz networks cluster on channels 1, 6 and 11?',
         ph:'Frequencies\u2026 channels\u2026 reason\u2026',
         model:'Typical answers: 2412 MHz (ch 1), 2437 MHz (ch 6), 2462 MHz (ch 11), plus 5 GHz entries like 5180 MHz (ch 36). Networks cluster on 1/6/11 because those are the only three <b>non-overlapping</b> channels in the 2.4 GHz band \u2014 each Wi-Fi channel is ~20 MHz wide but they\u2019re spaced only 5 MHz apart, so 1/6/11 are the widest-separated set that don\u2019t interfere.'},
