@@ -4310,13 +4310,13 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
     [6,'2.1','Quantitative and qualitative ratings. Scenario A, part 1: build a risk register.','2.1.D','sa','Scenario A'],
     [7,'2.1','Managing risk: avoid, transfer, mitigate, accept. Residual risk. Scenario A, part 2.','2.1.E','sa','Scenario A'],
     [8,'2.1','CIA triad, control types and functions, defense in depth. Exit ticket 1.','2.1.F, 2.1.G','drills','Control classifier + Exit ticket'],
-    [9,'2.2','The physical attack catalogue. Social engineering as the entry method.','2.2.A','t22','Topic 2.2 notes'],
+    [9,'2.2','The physical attack catalog. Social engineering as the entry method.','2.2.A','t22','Topic 2.2 notes'],
     [10,'2.2','Piggybacking versus tailgating drill. Card cloning, shoulder surfing, dumpster diving.','2.2.A','drills','Piggybacking vs tailgating drill'],
     [11,'2.2','How physical access defeats technical controls. Power, ports, theft, natural disaster.','2.2.B','t22','Topic 2.2 notes'],
     [12,'2.2','Scenario B, part 1: walk the facility and identify vulnerabilities.','2.2.B','sb','Scenario B'],
     [13,'2.2','Scenario B, part 2: rate and document each risk. Exit ticket 2.','2.2.C','sb','Scenario B'],
     [14,'2.3','Managerial controls. Security awareness training and workstation security policy.','2.3.A','t23','Topic 2.3 notes'],
-    [15,'2.3','The physical control catalogue: perimeter, locks, readers, vestibules, power.','2.3.B','t23','Topic 2.3 notes'],
+    [15,'2.3','The physical control catalog: perimeter, locks, readers, vestibules, power.','2.3.B','t23','Topic 2.3 notes'],
     [16,'2.3','Scenario C: select controls against a fixed budget. Justify every line.','2.3.B','sc','Scenario C'],
     [17,'2.3','Prioritizing by severity and cost. Cost-effectiveness argued explicitly. Exit ticket 3.','2.3.B','sc','Scenario C'],
     [18,'2.4','Detection controls: cameras, guards, motion sensors, and the people already in the room.','2.4.A','t24','Topic 2.4 notes'],
@@ -4351,7 +4351,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       los:['2.2.A Identify common physical attacks.','2.2.B Explain how threats can exploit common physical vulnerabilities to cause loss, damage, disruption, or destruction to assets.','2.2.C Assess and document risks from physical vulnerabilities.'],
       idea:'An adversary standing next to a machine has already bypassed most of what protects it. Physical security is the first layer because everything else assumes it held.',
       sections:[
-        ['The catalogue, and the distinction that gets tested','<b>Piggybacking</b> and <b>tailgating</b> both get an unauthorized person through a controlled door, and students confuse them constantly. In piggybacking the authorized person knowingly lets them in, having been socially engineered into it: someone carrying a large box, someone claiming to have forgotten their badge, someone in a high-visibility vest saying they are here to inspect something. In tailgating the authorized person does not know it happened; the adversary simply follows closely through the door. <b>Consent is the discriminator.</b> <b>Shoulder surfing</b> is observing a user access sensitive information, sometimes with a camera for later review. <b>Dumpster diving</b> is going through discarded material for anything useful. <b>Card cloning</b> copies an authorized badge, giving the adversary every door that badge opens.'],
+        ['The catalog, and the distinction that gets tested','<b>Piggybacking</b> and <b>tailgating</b> both get an unauthorized person through a controlled door, and students confuse them constantly. In piggybacking the authorized person knowingly lets them in, having been socially engineered into it: someone carrying a large box, someone claiming to have forgotten their badge, someone in a high-visibility vest saying they are here to inspect something. In tailgating the authorized person does not know it happened; the adversary simply follows closely through the door. <b>Consent is the discriminator.</b> <b>Shoulder surfing</b> is observing a user access sensitive information, sometimes with a camera for later review. <b>Dumpster diving</b> is going through discarded material for anything useful. <b>Card cloning</b> copies an authorized badge, giving the adversary every door that badge opens.'],
         ['Why physical access is so decisive','Once an adversary reaches a device and its ports they can attach a keylogger or a drive carrying malware, and from there potentially take control. They can also simply destroy the machine, which takes out the device, the data on it, and every service it provided. Reaching an area with sensitive material means they can read it, photograph it, or take it. Cutting power removes availability without touching anything digital: damaging breakers, pulling or cutting cabling, or attacking distribution equipment further upstream. Threats are not only human, either. Natural disasters damage and destroy equipment and disrupt the services it delivers, and belong in the same assessment.'],
         ['Rating physical risk','Three bands with a clear discriminator for each. <b>High risk</b> is sensitive systems or information sitting in a space where access is neither restricted nor monitored, such as a server holding customer records in an unlocked room off an unwatched corridor. <b>Moderate risk</b> is a non-critical part of the organization left exposed in a way that gives an adversary a foothold toward something that matters: a reception machine on the internal wireless network with open USB ports. <b>Low risk</b> is a low-value asset with a vulnerability unlikely to be exploited, such as unsecured laptops holding nothing sensitive in a badge-controlled office. Students who can articulate why a case is moderate rather than high are doing the actual work of the topic.'],
         ['Documenting so that someone can act on it','A finding that says a door is unlocked is not a risk assessment. The write-up needs the asset and what it is worth, the threat that would plausibly come for it, the specific vulnerability and the mechanism by which it would be exploited, the severity if it succeeded, the likelihood, and a rating. Scenario B gives a fixed register template and requires every column. This is the single highest transfer activity in the unit, because it is the exact structure the extended response wants.'],
@@ -4369,7 +4369,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       idea:'Choosing a control is an argument, not a shopping list. The answer has to connect a specific vulnerability to a specific mechanism, at a cost the organization would actually accept.',
       sections:[
         ['Managerial controls come first','Students reach for hardware immediately. Push them back to policy. <b>Security awareness training</b> teaches staff to spot social engineering, to not badge other people into restricted areas, and to protect devices from theft, which addresses the human layer that hardware cannot. A <b>workstation security policy</b> sets out what protects a physical work area, and can be tiered by how sensitive the data handled there is. Typical requirements: lock the device before walking away, clear sensitive documents from the desk before leaving it unattended (a <b>clean desk policy</b>), use a privacy screen filter where screens are visible to others, and connect equipment to surge protectors or an uninterruptible power supply. These cost almost nothing and they are frequently the correct answer.'],
-        ['The physical catalogue, matched to mechanisms','<b>Perimeter controls</b> such as fencing, gates, and bollards deter an adversary from approaching or driving at the building at all. <b>Locks</b> on doors, server cabinets, and individual machines prevent access and theft. <b>Card readers</b> both deny unauthorized badges and record which badge opened which door and when, which makes them preventative and detective at once, and worth pointing out for that reason. <b>Access control vestibules</b> and <b>turnstiles</b> stop one authorized person admitting a second person, deliberately or accidentally, which is the direct answer to piggybacking and tailgating. <b>Disabling USB ports</b> stops an external drive from loading malware onto a machine. An <b>uninterruptible power supply</b> keeps a device running through an outage, and a generator does the same at building scale.'],
+        ['The physical catalog, matched to mechanisms','<b>Perimeter controls</b> such as fencing, gates, and bollards deter an adversary from approaching or driving at the building at all. <b>Locks</b> on doors, server cabinets, and individual machines prevent access and theft. <b>Card readers</b> both deny unauthorized badges and record which badge opened which door and when, which makes them preventative and detective at once, and worth pointing out for that reason. <b>Access control vestibules</b> and <b>turnstiles</b> stop one authorized person admitting a second person, deliberately or accidentally, which is the direct answer to piggybacking and tailgating. <b>Disabling USB ports</b> stops an external drive from loading malware onto a machine. An <b>uninterruptible power supply</b> keeps a device running through an outage, and a generator does the same at building scale.'],
         ['Cost-effectiveness is part of the answer','The framework is explicit that organizations favor solutions that are cost effective and practical to install and maintain, meaning the control costs less over its life than the loss it is expected to prevent. Mitigations are prioritized by the severity of the risk against the cost of the fix. This is why Scenario C is written with a fixed budget: it forces you to leave something unfunded and to justify that decision, which is a far better exercise than listing every control you can remember.'],
         ['The sentence frame that earns credit','Require this shape every time: <i>this vulnerability, addressed by this control, which works by this mechanism, at a cost proportional to this severity.</i> A student who writes \u201cinstall cameras\u201d has said nothing. A student who writes \u201cinstall a card reader on the server room door, which denies unauthorized badges and creates an entry log that would surface repeated after-hours access\u201d has answered the question.'],
         ['Connecting back to 2.1','Every control chosen here should be classifiable on both axes from Cyber Foundations. A bollard is physical and preventative, security awareness training is managerial and preventative, a card reader log is physical and detective. Students who keep the two frameworks joined handle the extended response far more comfortably.']
@@ -4698,7 +4698,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       AREAS.map(function(a,ai){ return '<div class="ap2-area"><div class="ap2-areah">'+esc(a.name)+'</div>'+a.lines.map(function(l,li){ return '<div class="ap2-line" data-a="'+ai+'" data-l="'+li+'">'+esc(l.t)+'</div>'; }).join('')+'</div>'; }).join('')+
       '</div><div class="ap1-right"><div class="ap1-count">Found <b class="ap2-found">0</b> / '+total+'</div><div class="ap2-findings"></div></div></div></div>';
     var found={}, fe=main.querySelector('.ap2-found'), fl=main.querySelector('.ap2-findings');
-    main.querySelectorAll('.ap2-line').forEach(function(el){ el.onclick=function(){ var k=el.getAttribute('data-a')+'-'+el.getAttribute('data-l'); if(found[k])return; found[k]=1; el.classList.add('hit'); fe.textContent=Object.keys(found).length; var a=AREAS[+el.getAttribute('data-a')], l=a.lines[+el.getAttribute('data-l')]; var grp=fl.querySelector('[data-g="'+a.name+'"]'); if(!grp){ grp=document.createElement('div'); grp.className='ap2-fgroup'; grp.setAttribute('data-g',a.name); grp.innerHTML='<div class="ap2-fgh">'+esc(a.name)+'</div>'; fl.appendChild(grp); } var d=document.createElement('div'); d.className='ap2-find'; d.innerHTML=l.v; grp.appendChild(d); if(Object.keys(found).length===total){ var ok=document.createElement('div'); ok.className='ap1-fb good'; ok.innerHTML='\u2713 All '+total+' found. Every line in a walkthrough is a finding \u2014 even the badge-controlled door, because a control with no vestibule is still a vulnerability to a second person. Now convert observations into assessments below.'; fl.appendChild(ok); } }; });
+    main.querySelectorAll('.ap2-line').forEach(function(el){ el.onclick=function(){ var k=el.getAttribute('data-a')+'-'+el.getAttribute('data-l'); if(found[k])return; found[k]=1; el.classList.add('hit'); fe.textContent=Object.keys(found).length; var a=AREAS[+el.getAttribute('data-a')], l=a.lines[+el.getAttribute('data-l')]; var grp=fl.querySelector('[data-g="'+a.name+'"]'); if(!grp){ grp=document.createElement('div'); grp.className='ap2-fgroup'; grp.setAttribute('data-g',a.name); grp.innerHTML='<div class="ap2-fgh">'+esc(a.name)+'</div>'; fl.appendChild(grp); } var d=document.createElement('div'); d.className='ap2-find'; d.innerHTML=l.v; grp.appendChild(d); if(Object.keys(found).length===total){ var ok=document.createElement('div'); ok.className='ap1-fb good'; ok.innerHTML='\u2713 All '+total+' found. Notice that even the badge-controlled door counts, because a control with no vestibule is still a vulnerability to a second person. Now convert observations into assessments below.'; fl.appendChild(ok); } }; });
     var tasks=[
       {type:'match',n:2,q:'For four of them, name the specific physical attack that would exploit it. Where piggybacking or tailgating applies, decide which one \u2014 and justify it in the box after.',options:['Dumpster diving','Shoulder surfing','Keylogger / malware via USB','Piggybacking','Tailgating','Card cloning','Pretexting (fake visitor)','Power cut'],rows:[
         {label:'Unlocked skips holding printed manifests',ans:'Dumpster diving'},
@@ -4752,7 +4752,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       BUDGET_ITEMS.map(function(it){ return '<tr data-id="'+it.id+'"><td><input type="checkbox" class="ap2-pick"></td><td>'+esc(it.n)+'</td><td class="ap2-cost">$'+it.c.toLocaleString()+(it.per?'<span class="ap2-per">/unit</span>':'')+'</td><td>'+(it.per?'<input type="number" class="ap2-qty" value="1" min="1" max="6">':'1')+'</td><td><input class="ap2-in ap2-fix" placeholder="which Scenario B finding?"></td><td>'+sel(TYPES,'ap2-type')+'</td><td>'+sel(FUNCS,'ap2-func')+'</td></tr>'; }).join('')+
       '</table><div class="ap2-total">Total: <b class="ap2-sum">$0</b> of $12,000 <span class="ap2-left"></span></div>'+
       '<div class="ap1-row"><button class="ap1-btn ap2-checkplan">Check my plan</button> <button class="ap1-btn ghost ap1-revplan">Show a model plan</button></div><div class="ap1-fb ap2-planfb"></div>'+
-      '<div class="ap1-model ap2-planmodel" style="display:none"><b>One defensible plan ($10,110):</b> cabinet locks \u00d72 ($360) \u2014 comms cabinet + distribution board; disable USB ports ($0) \u2014 reception PC; awareness training ($1,100) \u2014 piggybacking, wedged door, badge sharing; shredder + disposal policy ($600) \u2014 manifests in skips; alarm contact on fire door ($350) \u2014 wedged door; photo ID badge process ($1,900) \u2014 generic badge tray; card reader \u00d72 ($2,800) \u2014 dispatch office (replaces the labelled keypad) and the alcove; skip enclosure ($2,200) \u2014 dumpster diving; UPS ($800) \u2014 power cut. <b>Unfunded:</b> the vestibule ($9,500) and the fence ($14,000). The vestibule is deferred because training + the fire-door alarm + logged card readers address the same door-holding risk at a fraction of the cost; the fence cannot be afforded at all. Any plan that stays under budget, matches each control to a named finding, and classifies correctly is creditable.</div></div>';
+      '<div class="ap1-model ap2-planmodel" style="display:none"><b>One defensible plan ($10,110):</b> cabinet locks \u00d72 ($360) \u2014 comms cabinet + distribution board; disable USB ports ($0) \u2014 reception PC; awareness training ($1,100) \u2014 piggybacking, wedged door, badge sharing; shredder + disposal policy ($600) \u2014 manifests in skips; alarm contact on fire door ($350) \u2014 wedged door; photo ID badge process ($1,900) \u2014 generic badge tray; card reader \u00d72 ($2,800) \u2014 dispatch office (replaces the labeled keypad) and the alcove; skip enclosure ($2,200) \u2014 dumpster diving; UPS ($800) \u2014 power cut. <b>Unfunded:</b> the vestibule ($9,500) and the fence ($14,000). The vestibule is deferred because training + the fire-door alarm + logged card readers address the same door-holding risk at a fraction of the cost; the fence cannot be afforded at all. Any plan that stays under budget, matches each control to a named finding, and classifies correctly is creditable.</div></div>';
     var sum=main.querySelector('.ap2-sum'), left=main.querySelector('.ap2-left');
     function recalc(){ var t=0; main.querySelectorAll('.ap2-budget tr[data-id]').forEach(function(tr){ var it=BUDGET_ITEMS.filter(function(x){return x.id===tr.getAttribute('data-id');})[0]; if(tr.querySelector('.ap2-pick').checked){ var q=tr.querySelector('.ap2-qty'); t+=it.c*(q?Math.max(1,+q.value||1):1); tr.classList.add('sel'); } else tr.classList.remove('sel'); }); sum.textContent='$'+t.toLocaleString(); var over=t>12000; sum.className='ap2-sum '+(over?'over':''); left.textContent=over?('\u2014 OVER by $'+(t-12000).toLocaleString()):('\u2014 $'+(12000-t).toLocaleString()+' remaining'); return t; }
     main.querySelectorAll('.ap2-pick,.ap2-qty').forEach(function(el){ el.onchange=recalc; el.oninput=recalc; });
@@ -4775,7 +4775,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       ]},
       {type:'written',q:'Explain why cost-effectiveness makes those two the strongest entries in any plan.',ph:'Severity versus cost\u2026',model:'Cost-effectiveness means the control costs less over its life than the loss it prevents, and mitigations are prioritized by severity against cost. Disabling USB ports costs nothing and removes the malware/keylogger path into a networked machine; two cabinet locks cost $360 and remove both a site-wide outage (breakers) and a network tap (switch/router). The ratio of severity prevented to dollars spent is unbeatable \u2014 every plan should start with them, and a plan that omits them has misread the framework\u2019s priority rule.'},
       {type:'written',n:5,q:'The operations manager argues the vestibule should be the first purchase because it is the most impressive control on the list. Write your response. Argue from severity, cost-effectiveness, and what the remaining budget would then be unable to cover.',ph:'Dear operations manager\u2026',
-        model:'<b>Severity:</b> the vestibule addresses one door. The highest-rated findings are elsewhere \u2014 the labelled keypad code, the unlocked alcove, the wedged fire door \u2014 and an adversary who uses the wedged fire door never meets the vestibule at all. <b>Cost-effectiveness:</b> at $9,500 it consumes 79% of the budget on a single risk that training ($1,100), an alarmed fire door ($350) and logged card readers ($1,400) reduce substantially for far less. <b>What $2,500 could not then cover:</b> the badge process, skip enclosure, readers and UPS would all be unfunded; the alcove and dispatch office would stay open. \u201cMost impressive\u201d is not a framework criterion; proportionality to severity is. Recommend the vestibule as a documented next-budget item.'}
+        model:'<b>Severity:</b> the vestibule addresses one door. The highest-rated findings are elsewhere \u2014 the labeled keypad code, the unlocked alcove, the wedged fire door \u2014 and an adversary who uses the wedged fire door never meets the vestibule at all. <b>Cost-effectiveness:</b> at $9,500 it consumes 79% of the budget on a single risk that training ($1,100), an alarmed fire door ($350) and logged card readers ($1,400) reduce substantially for far less. <b>What $2,500 could not then cover:</b> the badge process, skip enclosure, readers and UPS would all be unfunded; the alcove and dispatch office would stay open. \u201cMost impressive\u201d is not a framework criterion; proportionality to severity is. Recommend the vestibule as a documented next-budget item.'}
     ];
     mount(main,tasks);
   }
@@ -4836,11 +4836,11 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
         {text:'5. Copying member records toward an external destination',ans:'Taking action',why:'The objective: moving data out.'},
         {text:'6. DLP blocks the transfer; adversary tries to clear the logs',ans:'Evading detection',why:'Clearing logs is cleanup \u2014 evading detection, embedded after the defender\u2019s block.'}
       ],why:'One phase does not appear as its own numbered step: <b>evading detection</b> is embedded in step 6, after the DLP block. Step 6 is really two events \u2014 the defender\u2019s detection and the adversary\u2019s cleanup.'},
-      {type:'written',q:'One phase in the framework does not appear as its own numbered step. Identify it and explain where it is embedded.',ph:'Which phase, and where is it hiding?',model:'<b>Evading detection.</b> Steps 1\u20135 each map to one phase. Step 6 bundles two things: the DLP system blocking the transfer (a defender action) and the adversary attempting to clear application logs \u2014 that second half is evading detection, tucked into the same numbered step as the defence that triggered it.'},
+      {type:'written',q:'One phase in the framework does not appear as its own numbered step. Identify it and explain where it is embedded.',ph:'Which phase, and where is it hiding?',model:'<b>Evading detection.</b> Steps 1\u20135 each map to one phase. Step 6 bundles two things: the DLP system blocking the transfer (a defender action) and the adversary attempting to clear application logs \u2014 that second half is evading detection, tucked into the same numbered step as the defense that triggered it.'},
       {type:'multi',n:2,q:'Two social engineering tactics appear in step 2. Select both, then explain the mechanism of each below.',labels:['Pretexting','Authority','Consensus','Scarcity','Familiarity','Intimidation','Urgency'],items:[
         {text:'\u201cA caller claiming to relay instructions from the absent branch manager persuades a new teller to open an emailed attachment described as an urgent audit form.\u201d',ans:['Authority','Urgency'],why:'Authority: claiming to pass on the absent manager\u2019s instructions. Urgency: the form is \u201curgent\u201d. (The audit story is also a pretext \u2014 creditable if named as a third.)'}
       ]},
-      {type:'written',q:'Explain the mechanism of each tactic you named.',ph:'Name \u2192 mechanism\u2026',model:'<b>Authority:</b> the caller borrows the branch manager\u2019s power by claiming to relay her instructions; a new teller is unlikely to challenge a request that appears to come from the boss \u2014 and reconnaissance supplied the holiday dates so the manager could not be asked. <b>Urgency:</b> labelling the attachment an urgent audit form manufactures time pressure so the teller acts before evaluating. <b>Pretexting</b> is arguably present too: the audit itself is the invented reason for making contact.'},
+      {type:'written',q:'Explain the mechanism of each tactic you named.',ph:'Name \u2192 mechanism\u2026',model:'<b>Authority:</b> the caller borrows the branch manager\u2019s power by claiming to relay her instructions; a new teller is unlikely to challenge a request that appears to come from the boss \u2014 and reconnaissance supplied the holiday dates so the manager could not be asked. <b>Urgency:</b> labeling the attachment an urgent audit form manufactures time pressure so the teller acts before evaluating. <b>Pretexting</b> is arguably present too: the audit itself is the invented reason for making contact.'},
       {type:'written',n:3,q:'Classify the adversary. Address skill and motivation separately, and state what evidence in the report supports each judgment.',ph:'Skill: \u2026 Motivation: \u2026 Evidence: \u2026',
         model:'<b>Skill: high.</b> Evidence: six weeks of patient reconnaissance, a targeted pretext timed to the manager\u2019s absence, custom malware with a C2 channel (persistence), lateral movement to a higher-privilege account, and an attempt to clear logs. Script kiddies do none of that. <b>Motivation: financial.</b> Evidence: the objective was bulk member records \u2014 resalable personal and financial data \u2014 with no message, no cause and no disruption. That combination points to a <b>transnational criminal organization</b> (or a professional criminal crew). Not an insider (no legitimate credentials; access was earned through the teller), not a hacktivist (nothing published, no cause).'},
       {type:'match',n:4,q:'The credit union\u2019s defense in depth is what limited this. For each layer, decide whether it failed or held in this sequence.',options:['Failed','Held','Not tested'],rows:[
@@ -4886,7 +4886,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       {q:'(D) Recommend three mitigations. For each, classify the control by type and by function, and state the specific mechanism by which it addresses the vulnerability you identified. A control named without a mechanism earns no credit. <b>[6 points]</b>',axis:true,model:'<b>Scoring (6):</b> two points per mitigation: one for correct dual classification, one for the mechanism. Strong answers: a card reader or keyed lock on the archive door (physical, preventative and detective); a password and screen lock on the workstation (technical, preventative); a cross-cut shredder and disposal policy (managerial plus physical, preventative, addressing dumpster diving of donor drafts); a camera covering the archive door (physical, detective). Award zero for the mechanism half where the control is only named.'},
       {q:'(E) The library cannot afford a guard or a monitored camera system. Name the risk management strategy it is therefore applying to after-hours intrusion, and describe the residual risk it accepts. <b>[2 points]</b>',model:'<b>Scoring (2):</b> acceptance. One point for naming it, one for describing the residual risk: after-hours entry through the car-park window or the unmonitored room would go undetected until the next working day, with permanent loss of unique documents the likely outcome. Accept partial transference via insurance only if the student also notes it does not restore the documents.'}
     ];
-    main.innerHTML=crumb('Extended Response 1 \u00b7 20 points','Physical Security Risk Assessment','Modelled on the device analysis free-response format: interpret evidence, then justify recommendations. <b>Ardenne Community Library</b> is planning to open a local history archive containing irreplaceable donated documents, several of which are the only surviving copies. The archive will occupy a ground-floor room with a window onto the staff car park. Access to the room will be through the main reading area, which is open to the public during opening hours.')+
+    main.innerHTML=crumb('Extended Response 1 \u00b7 20 points','Physical Security Risk Assessment','Modeled on the device analysis free-response format: interpret evidence, then justify recommendations. <b>Ardenne Community Library</b> is planning to open a local history archive containing irreplaceable donated documents, several of which are the only surviving copies. The archive will occupy a ground-floor room with a window onto the staff car park. Access to the room will be through the main reading area, which is open to the public during opening hours.')+
       '<div class="ap2-notes">'+['The archive room door will have a standard handle lock. Keys are held by four staff.','A digitization workstation in the archive room will hold scanned copies. It has no password on the local account and is connected to the library\u2019s internal network.','There is one camera, in the main entrance lobby, recorded but not monitored.','The library has no security guard and closes at 18:00.','Donor records, including names and home addresses, are printed for the annual report and the drafts are discarded in the staff room bin.','The library\u2019s operating grant is renewed annually and depends on its public standing.'].map(function(n){return '<div class="ap2-note">\u2022 '+esc(n)+'</div>';}).join('')+'</div>';
     var tasks=parts.map(function(p){ if(p.reg) return {type:'register',q:p.q,n:2,labels:['Highest','Second'],model:p.model}; if(p.axis) return {type:'twoaxis',q:p.q+'<br><span class="ap2-dim">Name each control and its mechanism in the box after; classify here.</span>',rows:[{label:'Mitigation 1: <input class="ap2-in ap2-inl" placeholder="control">',types:TYPES,funcs:FUNCS},{label:'Mitigation 2: <input class="ap2-in ap2-inl" placeholder="control">',types:TYPES,funcs:FUNCS},{label:'Mitigation 3: <input class="ap2-in ap2-inl" placeholder="control">',types:TYPES,funcs:FUNCS}],model:p.model}; return {type:'written',q:p.q,model:p.model}; });
     tasks.splice(4,0,{type:'written',q:'(D, continued) State the specific mechanism by which each of your three controls addresses the vulnerability.',ph:'Control 1 works by\u2026 Control 2 works by\u2026 Control 3 works by\u2026',model:parts[3].model});
@@ -4902,7 +4902,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       {q:'(D) The warehouse manager proposes motion sensors throughout the main warehouse floor. Evaluate this proposal using the placement principles for motion sensors, and state the consequence if it were implemented as described. <b>[4 points]</b>',model:'<b>Scoring (4):</b> two points for the principle, two for the consequence. Motion sensors belong where movement is unexpected; the main warehouse floor has continuous legitimate traffic, so the sensors would alarm constantly. The consequence is alert fatigue: staff stop responding, and a genuine event is dismissed as noise, which leaves the organization worse off than having no sensor there at all.'},
       {q:'(E) Security awareness training was delivered once at induction. Classify this control by type and function, and explain why its current delivery schedule limits its effectiveness against the situation described. <b>[3 points]</b>',model:'<b>Scoring (3):</b> managerial and preventative. One point for each half of the classification, one for the limitation: a single induction session does not refresh, does not reach staff hired before it was introduced, and does not address the specific behaviors relevant here, such as challenging an unfamiliar person in a restricted area or not sharing badges. Accept any answer that identifies decay or non-coverage over time.'}
     ];
-    main.innerHTML=crumb('Extended Response 2 \u00b7 20 points','Detection Placement and Evidence','Modelled on the device analysis free-response format: interpret evidence, then justify recommendations. <b>Brightmoor Pharmaceuticals</b> stores controlled substances in a secure store within its warehouse. Access is by badge. Over three months, stock counts have shown small, repeated shortfalls that internal audit cannot reconcile against dispatch records. No forced entry has been found. The current controls are:')+
+    main.innerHTML=crumb('Extended Response 2 \u00b7 20 points','Detection Placement and Evidence','Modeled on the device analysis free-response format: interpret evidence, then justify recommendations. <b>Brightmoor Pharmaceuticals</b> stores controlled substances in a secure store within its warehouse. Access is by badge. Over three months, stock counts have shown small, repeated shortfalls that internal audit cannot reconcile against dispatch records. No forced entry has been found. The current controls are:')+
       '<div class="ap2-notes">'+['Badge reader on the secure store door, logging badge ID and timestamp only.','One camera at the warehouse goods-in door, recorded and reviewed only after an incident.','A patrolling guard covering the exterior perimeter between 20:00 and 06:00.','Staff security awareness training delivered once, at induction.'].map(function(n){return '<div class="ap2-note">\u2022 '+esc(n)+'</div>';}).join('')+'</div>';
     mount(main,parts.map(function(p){return {type:'written',q:p.q,model:p.model};}));
     appendHTML(main,'<div class="ap1-fb warn" style="display:block;max-width:900px">Self-marking: 20 points total (A 3, B 4, C 6, D 4, E 3). Open each scoring guide after you write, not before.</div>');
@@ -9538,6 +9538,30 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
   }
 
   var APFlow={ wrapText:wrapText, mk:mk, btn:btn, tl:tl, MIN:MIN };
+  /* self-score select after each part's scoring guide; re finds the points in the question */
+  APFlow.addScores=function(pane,re){
+    pane.querySelectorAll('.ap1-task').forEach(function(t){ if(t.parentElement&&t.parentElement.closest('.ap1-task')) return; var q=t.querySelector('.ap1-q'); var m=q&&q.textContent.match(re); if(!m) return; var n=+m[1], o='<option value="">points\u2026</option>';
+      for(var i=0;i<=n;i++) o+='<option value="'+i+'">'+i+'</option>';
+      var d=mk('div','ap-score','Mark yourself against the scoring guide: <select class="ap-scoresel" aria-label="Points earned">'+o+'</select> / '+n); d.style.display='none'; t.appendChild(d); t.setAttribute('data-pts',n); });
+  };
+  APFlow.scoreCounter=function(total){ return function(p){ var s=0,n=0,parts=0; p.querySelectorAll('.ap-scoresel').forEach(function(x){ parts++; if(x.value!==''){ s+=+x.value; n++; } }); return n?('Self-score '+s+' / '+total+' \u00b7 '+n+' of '+parts+' parts marked'):'Write, compare, then mark each part'; }; };
+  /* plain-text copy of every answer in a section, for handing in */
+  APFlow.collect=function(title,sel){ return function(pane){
+    var out=[title,''];
+    [].forEach.call(pane.querySelectorAll(sel||'.ap1-task'),function(t){
+      if(!sel && t.parentElement && t.parentElement.closest('.ap1-task')) return;
+      var q=t.querySelector('.ap1-q,h3'); out.push(q?q.textContent.replace(/\s+/g,' ').trim():'');
+      t.querySelectorAll('.ap1-tq,textarea,input.ap2-in,select.ap1-sel,.ap1-tagrow').forEach(function(f){
+        if(f.classList.contains('ap1-tq')){ out.push(f.textContent.trim()); return; }
+        if(f.classList.contains('ap1-tagrow')){ var on=[].map.call(f.querySelectorAll('.ap1-tag.on'),function(b){return b.textContent;}); out.push('   '+f.querySelector('.ap1-tagtext').textContent.trim()+' -> '+(on.join(', ')||'(none)')); return; }
+        var lab=f.closest('label'), name=lab&&lab.querySelector('span')?lab.querySelector('span').textContent+': ':'';
+        var v=(f.value||'').trim(); if(f.tagName==='TEXTAREA'||v) out.push('   '+name+(v||'(no answer)'));
+      });
+      var sc=t.querySelector('.ap-scoresel'); if(sc&&sc.value!=='') out.push('   Self-score: '+sc.value+' / '+t.getAttribute('data-pts'));
+      out.push('');
+    });
+    return out.join('\n');
+  }; };
 
   APFlow.enhance=function(U,cfg){
     if(!U||U.__apflow) return; U.__apflow=1;
@@ -9545,6 +9569,10 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
     var P=U._apPanes=U._apPanes||{}; U._apHist=U._apHist||[];
     cfg.flow=cfg.flow||[]; cfg.ref=cfg.ref||[]; cfg.home=cfg.home||'home';
     var FLOW=cfg.flow;
+    var RSEL=cfg.revealSel||'.ap1-reveal,.ap1-reveal2';
+    var FROM=U._apFrom=U._apFrom||{}; var NAVMODE=null;
+    function goMode(mode,id){ NAVMODE=mode; U.go(id); }
+    function rerender(id){ var p=P[id]; if(p) p.remove(); delete P[id]; U._apCur=null; NAVMODE='back'; U.go(id); }
 
     function M(){ return U._apMain; }
     function navBtn(id){ var m=M(); return m&&m.parentNode?m.parentNode.querySelector('.ap1-navb[data-go="'+id+'"]'):null; }
@@ -9561,17 +9589,18 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
 
     function stepDone(n,id){
       if(n.classList.contains('ap-locked')) return false;
+      if(cfg.doneAny){ var r0=cfg.doneAny(n,id); if(r0!==undefined) return r0; }
       if(cfg.done&&cfg.done[id]){ var r=cfg.done[id](n); if(r!==undefined) return r; }
       var hots=n.querySelectorAll('.ap1-hot[data-h]');
       if(hots.length) return n.querySelectorAll('.ap1-hot.hit[data-h]').length>=hots.length;
       if(n.querySelector('.ap1-wifi')) return n.getAttribute('data-netok')==='1';
-      if(n.querySelector('.ap1-lrow') && !fbOk(n.querySelector('.ap1-logfb'))) return false;
+      if(n.querySelector('.ap1-lrow') && !fbOk(n.querySelector('.ap1-logfb,.ap2-logfb'))) return false;
       if(n.querySelector('.ap1-drill') && !fbOk(n.querySelector('.ap1-drillfb'))) return false;
       var cks=n.querySelectorAll('.ap1-check'), i;
       for(i=0;i<cks.length;i++){ var t=cks[i].closest('.ap1-task'); if(!fbOk(t&&t.querySelector('.ap1-fb'),isAttempt(id))) return false; }
       var tas=n.querySelectorAll('textarea'), min=minFor(id);
       for(i=0;i<tas.length;i++) if(tl(tas[i])<min) return false;
-      if(tas.length && n.querySelector('.ap1-reveal,.ap1-reveal2') && n.getAttribute('data-seen')!=='1') return false;
+      if(tas.length && n.querySelector(RSEL) && n.getAttribute('data-seen')!=='1') return false;
       var sc=n.querySelectorAll('.ap-scoresel'); for(i=0;i<sc.length;i++) if(sc[i].value==='') return false;
       return true;
     }
@@ -9584,6 +9613,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
     function openList(pane,id){ var out=[]; stepsOf(pane,id).forEach(function(n,i){ if(!stepDone(n,id)) out.push((cfg.compact&&cfg.compact[id])?('Q'+(i+1)):stepLabel(id,i)); }); return out.slice(0,6).join(', ')+(out.length>6?' …':''); }
     function firstOpen(){ for(var i=0;i<FLOW.length;i++){ var s=status(FLOW[i]); if(!s.total||s.done<s.total) return FLOW[i]; } return FLOW[0]; }
     function backTarget(id){
+      if(FROM[id] && FROM[id]!==id && (P[FROM[id]]||FROM[id]===cfg.home||navBtn(FROM[id]))) return FROM[id];
       if(cfg.ref.indexOf(id)>=0){ for(var i=U._apHist.length-1;i>=0;i--){ if(U._apHist[i]!==id && cfg.ref.indexOf(U._apHist[i])<0) return U._apHist[i]; } return cfg.home; }
       var fi=FLOW.indexOf(id); return fi>0?FLOW[fi-1]:cfg.home;
     }
@@ -9593,10 +9623,12 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       n.querySelectorAll('textarea,input,select,button').forEach(function(c){ if(c.closest('.ap-lockmsg'))return; c.setAttribute('data-aplk','1'); c.tabIndex=-1; }); }
     function unlock(n){ if(!n.classList.contains('ap-locked')) return; n.classList.remove('ap-locked'); var m=n.querySelector('.ap-lockmsg'); if(m) m.remove();
       n.querySelectorAll('[data-aplk]').forEach(function(c){ c.removeAttribute('tabindex'); c.removeAttribute('data-aplk'); }); }
-    var api={ lock:lock, unlock:unlock, mk:mk, btn:btn, tl:tl, wrapText:wrapText, U:U, refresh:function(){ refresh(); } };
+    var api={ lock:lock, unlock:unlock, mk:mk, btn:btn, tl:tl, wrapText:wrapText, U:U, refresh:function(){ refresh(); }, rerender:rerender };
 
     function gateReason(rv){
-      var task=rv.closest('.ap1-task'); if(!task) return '';
+      var task=rv.closest('.ap1-task');
+      if(cfg.gate){ var gg=cfg.gate(rv,task); if(gg!==undefined) return gg; }
+      if(!task) return '';
       var model=rv.classList.contains('ap1-reveal2')?task.querySelector('.ap1-model2'):task.querySelector('.ap1-model');
       if(model && model.style.display!=='none') return '';
       var tas=task.querySelectorAll('textarea'), min=MIN;
@@ -9647,19 +9679,19 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       if(cfg.ref.indexOf(id)<0) mid.appendChild(reset);
       b.appendChild(back); b.appendChild(mid); if(cfg.ref.indexOf(id)<0) b.appendChild(next); b.appendChild(warn);
       pane.appendChild(b);
-      back.onclick=function(){ U.go(backTarget(id)); };
+      back.onclick=function(){ goMode('back',backTarget(id)); };
       next.onclick=function(){
         var s=status(id);
         if(s.total && s.done<s.total && warn.getAttribute('data-armed')!=='1'){
           warn.setAttribute('data-armed','1'); warn.className='ap-warnline on';
           warn.innerHTML='Still open here: <b>'+openList(pane,id)+'</b>. Press <b>Next</b> again to move on anyway — your work here is kept.'; return; }
-        warn.removeAttribute('data-armed'); warn.className='ap-warnline'; warn.innerHTML=''; U.go(nextTarget(id));
+        warn.removeAttribute('data-armed'); warn.className='ap-warnline'; warn.innerHTML=''; goMode('flow',nextTarget(id));
       };
       reset.onclick=function(){
         warn.removeAttribute('data-armed'); warn.className='ap-warnline on';
         warn.innerHTML='Clear every answer in this section and start it fresh? ';
         var y=btn('ap-navbtn ap-yes','Clear it'), n=btn('ap-navbtn ap-no','Keep my work'); warn.appendChild(y); warn.appendChild(document.createTextNode(' ')); warn.appendChild(n);
-        y.onclick=function(){ delete P[id]; pane.remove(); U._apCur=null; U.go(id); };
+        y.onclick=function(){ rerender(id); };
         n.onclick=function(){ warn.className='ap-warnline'; warn.innerHTML=''; };
       };
     }
@@ -9680,7 +9712,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       pane.addEventListener('click',function(e){
         var lk=e.target.closest('.ap-locked');
         if(lk && pane.contains(lk)){ e.preventDefault(); e.stopPropagation(); var m=lk.querySelector('.ap-lockmsg'); if(m){ m.classList.remove('flash'); void m.offsetWidth; m.classList.add('flash'); } return; }
-        var rv=e.target.closest('.ap1-reveal,.ap1-reveal2');
+        var rv=e.target.closest(RSEL);
         if(rv && pane.contains(rv)){ var why=gateReason(rv); if(why){ e.preventDefault(); e.stopPropagation(); showGate(rv,why); return; }
           var t=rv.closest('.ap1-task'); if(t){ t.setAttribute('data-seen','1'); var tt=t; while((tt=tt.parentElement&&tt.parentElement.closest('.ap1-task'))) tt.setAttribute('data-seen','1'); }
           var g=rv.parentNode.querySelector('.ap-gatemsg'); if(g) g.remove(); }
@@ -9695,9 +9727,10 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       pane.addEventListener('input',function(){ refresh(); });
       pane.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ') && e.target.matches && e.target.matches('.ap1-hot,.ap1-lrow')){ e.preventDefault(); e.target.click(); } });
       if(id===cfg.home){ decorateHome(pane); a11y(pane); return; }
+      if(cfg.fixAll) { try{ cfg.fixAll(pane,id,api); }catch(err){ if(window.console) console.warn('APFlow fixAll '+id,err); } }
       if(cfg.fix&&cfg.fix[id]) { try{ cfg.fix[id](pane,api); }catch(err){ if(window.console) console.warn('APFlow fix '+id,err); } }
       buildWhy(pane,id);
-      if(cfg.ref.indexOf(id)<0) buildStrip(pane,id);
+      if(cfg.ref.indexOf(id)<0 && (cfg.noStrip||[]).indexOf(id)<0) buildStrip(pane,id);
       buildBottom(pane,id);
       buildCopy(pane,id);
       a11y(pane);
@@ -9705,7 +9738,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
 
     function decorateHome(pane){
       var cards=pane.querySelector('.ap1-cards'); if(!cards) return;
-      if(cfg.howto){ var how=mk('div','ap-howto',cfg.howto); var cont=btn('ap-navbtn ap-next ap-continue',''); cont.onclick=function(){ U.go(firstOpen()); }; how.appendChild(cont); cards.parentNode.insertBefore(how,cards); }
+      if(cfg.howto){ var how=mk('div','ap-howto',cfg.howto); var cont=btn('ap-navbtn ap-next ap-continue',''); cont.onclick=function(){ goMode('flow',firstOpen()); }; how.appendChild(cont); cards.parentNode.insertBefore(how,cards); }
       cards.querySelectorAll('.ap1-card').forEach(function(c){ c.appendChild(mk('div','ap-cprog','<b></b>')); c.appendChild(mk('div','ap-cstat')); });
     }
     function refreshHome(pane){
@@ -9716,7 +9749,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
         var s=status(id), pct=s.total?Math.round(100*s.done/s.total):0; bar.style.width=pct+'%';
         if(s.done) any=true; if(!s.total||s.done<s.total) all=false;
         c.classList.toggle('ap-cdone',!!s.total&&s.done>=s.total);
-        st.textContent=(s.total&&s.done>=s.total)?'✓ Complete':(s.done?(s.done+' of '+s.total+' steps done'):('Not started · '+s.total+' steps'));
+        st.textContent=(s.total&&s.done>=s.total)?'✓ Complete':(s.done?(s.done+' of '+s.total+' steps done'):('Not started · '+s.total+(s.total===1?' step':' steps')));
       });
       var cont=pane.querySelector('.ap-continue');
       if(cont){ var fo=firstOpen(); cont.textContent= all?'✓ Unit complete — review '+label(FLOW[0])+' ▶':((any?'Continue: ':'Start: ')+label(fo)+' ▶'); }
@@ -9729,6 +9762,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
     }
     function doRefresh(){
       var m=M(); if(!m) return; var host=m.parentNode;
+      if(host && !host.getAttribute('data-apnav')){ host.setAttribute('data-apnav','1'); var aside=host.querySelector('.ap1-nav'); if(aside) aside.addEventListener('click',function(e){ if(e.target.closest('.ap1-navb')) NAVMODE='side'; },true); }
       if(host) host.querySelectorAll('.ap1-navb').forEach(function(nb){
         var id=nb.getAttribute('data-go'); if(!nb.hasAttribute('data-label')) nb.setAttribute('data-label',nb.textContent);
         if(FLOW.indexOf(id)<0) return; var s=status(id); var bd=nb.querySelector('.ap-badge'); if(!bd){ bd=mk('span','ap-badge'); nb.appendChild(bd); }
@@ -9738,7 +9772,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       var id=U._apCur, pane=P[id]; if(!pane) return;
       if(id===cfg.home){ refreshHome(pane); return; }
       if(cfg.unlock&&cfg.unlock[id]) cfg.unlock[id](pane,api);
-      pane.querySelectorAll('.ap1-reveal,.ap1-reveal2').forEach(function(rv){ rv.classList.toggle('ap-dim',!!gateReason(rv)); });
+      pane.querySelectorAll(RSEL).forEach(function(rv){ rv.classList.toggle('ap-dim',!!gateReason(rv)); });
       pane.querySelectorAll('.ap-score').forEach(function(s){ var t=s.closest('.ap1-task'); s.style.display=(t&&t.getAttribute('data-seen')==='1')?'':'none'; });
       var st=stepsOf(pane,id), d=0, curSet=false;
       var chips=pane.querySelectorAll('.ap-chip');
@@ -9750,7 +9784,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       if(fc){ var extra=cfg.counter&&cfg.counter[id]?cfg.counter[id](pane):''; fc.textContent=extra||(d+' of '+st.length+' done'); }
       var fd=pane.querySelector('.ap-flowdone');
       if(fd){ var full=st.length&&d>=st.length, tgt=nextTarget(id);
-        if(full && !fd.firstChild){ fd.innerHTML='<span>✓ Section complete.</span> '; var nb=btn('ap-navbtn ap-next sm','Next: '+label(tgt)+' ▶'); nb.onclick=function(){ U.go(tgt); }; fd.appendChild(nb); }
+        if(full && !fd.firstChild){ fd.innerHTML='<span>✓ Section complete.</span> '; var nb=btn('ap-navbtn ap-next sm','Next: '+label(tgt)+' ▶'); nb.onclick=function(){ goMode('flow',tgt); }; fd.appendChild(nb); }
         if(!full && fd.firstChild) fd.innerHTML=''; }
       var back=pane.querySelector('.ap-back'), next=pane.querySelector('.ap-next:not(.sm)');
       if(back) back.textContent='◀ Back: '+label(backTarget(id));
@@ -9760,8 +9794,9 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
     U.go=function(id){
       var m=this._main; if(!m) return;
       if(!m.classList.contains('ap-pane')) U._apMain=m; m=U._apMain;
-      var cur=U._apCur;
+      var cur=U._apCur, mode=NAVMODE||'link'; NAVMODE=null;
       if(cur && P[cur] && P[cur].parentNode===m) P[cur].setAttribute('data-st',m.scrollTop);
+      if(cur && cur!==id){ if(mode==='link') FROM[id]=cur; else if(mode!=='back') delete FROM[id]; }
       if(cur && cur!==id){ U._apHist.push(cur); if(U._apHist.length>40) U._apHist.shift(); }
       var fresh=(id===cfg.home)||(cfg.fresh||[]).indexOf(id)>=0;
       var pane=P[id];
@@ -9821,7 +9856,10 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
   '.ap-cprog{height:4px;background:#1b2740;border-radius:3px;margin-top:10px;overflow:hidden}.ap-cprog b{display:block;height:100%;width:0;background:#2f7d55;transition:width .3s}'+
   '.ap-cstat{font:600 11px system-ui;color:#7f8ba2;margin-top:5px}.ap1-card.ap-cdone{border-color:#2f7d55}.ap1-card.ap-cdone .ap-cstat{color:#8fe0b5}'+
   '.ap-score{margin-top:10px;background:#0c1622;border:1px solid #26324a;border-radius:8px;padding:8px 11px;color:#cfe0f5;font-size:13px}.ap-score select{background:#0b1220;color:#dbe4f5;border:1px solid #2a3a58;border-radius:6px;padding:3px 6px;margin:0 4px}'+
-  '.ap-copymsg{color:#b6f0cf;font-size:12.5px}';
+  '.ap-copymsg{color:#b6f0cf;font-size:12.5px}'+
+  '.ap2-line.ap-miss{background:#1a1f29;color:#8c97ab;text-decoration:line-through;text-decoration-color:#7d3540;border-color:#3a2a30}'+
+  '.ap-hintd{background:#0c1622;border:1px dashed #2a3a58;border-radius:8px;padding:6px 10px;margin:-2px 0 10px;color:#b6c4de;font-size:12.5px}.ap-hintd summary{cursor:pointer;color:#8fd0f0;font-weight:600}.ap-hintd[open] summary{margin-bottom:5px}'+
+  '.ap-readtask .ap-readbtn{margin-top:4px}';
   var stE=document.createElement('style'); stE.textContent=css; document.head.appendChild(stE);
   window.APFlow=APFlow;
 })();
@@ -9943,6 +9981,118 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
     unlock:{
       sb:function(pane,api){ var base=pane.querySelector('.ap-added'), lt=pane.querySelector('.ap1-log'); lt=lt&&lt.closest('.ap1-task'); if(base&&lt&&lt.classList.contains('ap-locked')&&F.tl(base.querySelector('textarea'))>=F.MIN) api.unlock(lt); },
       sc:function(pane,api){ var t=pane.querySelector('.ap1-task.ap-added'); if(t&&t.getAttribute('data-netok')==='1') pane.querySelectorAll('.ap-locked').forEach(function(n){ api.unlock(n); }); }
+    }
+  });
+})();
+
+/* ---------- Unit 2 configuration (Securing Spaces) ---------- */
+(function(){
+  var F=window.APFlow, U=window.APUnit2; if(!F||!U) return;
+  var mk=F.mk, btn=F.btn;
+  function vis(m){ return !!m && m.style.display!=='none'; }
+  function hint(task,summary,html){ if(!task||task.querySelector('.ap-hintd')) return; var q=task.querySelector('.ap1-q'); var d=mk('details','ap-hintd','<summary>'+summary+'</summary>'+html); if(q) q.parentNode.insertBefore(d,q.nextSibling); else task.insertBefore(d,task.firstChild); }
+  var TACT='<b>Pretexting</b> = an invented reason for the contact · <b>Authority</b> = someone with power over you, or their “instructions” · <b>Consensus</b> = “everyone else already has” · <b>Scarcity</b> = “only a few left” · <b>Familiarity</b> = posing as someone you know or a mutual friend · <b>Intimidation</b> = a threatened consequence · <b>Urgency</b> = a deadline.';
+  var PHASE='<b>Reconnaissance</b> = gathering information · <b>Initial access</b> = the first foothold · <b>Persistence</b> = keeping access without re-earning it · <b>Lateral movement</b> = reaching accounts or machines with more access · <b>Taking action</b> = the goal itself · <b>Evading detection</b> = covering tracks.';
+  var AXES='<b>Type</b> = where it acts: physical space, digital (technical), or rules and policy (managerial). <b>Function</b> = when it acts: before the attack (preventative), during it (detective), or after it (corrective).';
+  function readTask(pane,code){
+    var t=mk('div','ap1-task ap-readtask','<div class="ap1-q">Finished Topic '+code+'?</div><p class="ap1-story" style="margin:0 0 8px">Before you tick this off, check you could explain the <b>misconceptions</b> and the <b>exam trap</b> above to a classmate in your own words. The “Do it in the lab” buttons take you to the activities for this topic.</p>');
+    var b=btn('ap1-btn ap-readbtn','✓ I’ve read Topic '+code);
+    b.onclick=function(){ var on=t.getAttribute('data-read')!=='1'; t.setAttribute('data-read',on?'1':'0'); b.textContent=on?'✓ Marked as read — click to undo':'✓ I’ve read Topic '+code; b.classList.toggle('ghost',on); };
+    t.appendChild(b); pane.appendChild(t);
+  }
+  function blanks(n){ var a=[]; for(var i=0;i<n;i++) a.push(''); return a; }
+  var mcqCounter=function(total){ return function(p){ var a=0,c=0; p.querySelectorAll('.ap1-task .ap1-fb').forEach(function(f){ if(f.classList.contains('good')){a++;c++;} else if(f.classList.contains('bad')) a++; }); return 'Answered '+a+' of '+total+' · '+c+' correct'; }; };
+
+  F.enhance(U,{
+    flow:['t21','t22','t23','t24','drills','sa','sb','sc','sd','se','mcq','er1','er2','tickets','check'],
+    ref:['pacing','gloss','align'],
+    noStrip:['t21','t22','t23','t24'],
+    revealSel:'.ap1-reveal,.ap1-reveal2,.ap2-revbase,.ap1-revplan,.ap2-tkrev',
+    steps:{
+      t21:['Read the notes'],t22:['Read the notes'],t23:['Read the notes'],t24:['Read the notes'],
+      drills:['Tactic stack','Attack chain','Control classifier','Piggyback or tailgate','Risk bands','Strategy picker','Placement'],
+      sa:['Find the assets','Build the register','Activist & likelihood','Pick strategies','Defend the choice','Insurance gap'],
+      sb:['Walk the facility','Name the attacks','Piggyback vs tailgate','CIA in the alcove','Explain the alcove','Risk register','Spot the low risk','Defend the low rating'],
+      sc:['Build the plan','The unfunded fence','Cheapest wins','Why cost-effective','Answer the manager'],
+      sd:['Baseline + flags','Name the attack','Log vs sensor','Pick detectors','Place them','Aisle sensor?','Write the evaluation'],
+      se:['Map the phases','The hidden phase','Spot the tactics','Explain the tactics','Classify the adversary','Which layers held','Why layering','Fix each layer','State mechanisms'],
+      mcq:blanks(25),
+      er1:['A · Assets','B · Two risks','C · Irreplaceable','D · Classify','D · Mechanisms','E · Strategy'],
+      er2:['A · Adversary','B · Log limits','C · Placements','D · Aisle sensors','E · Training'],
+      tickets:['2.1','2.2','2.3','2.4'],
+      check:blanks(10)
+    },
+    stripTitle:{ mcq:'Questions — click a number to jump', check:'Mixed set — click a number to jump', er1:'Parts — 20 points in all', er2:'Parts — 20 points in all', tickets:'One ticket per topic', drills:'Seven drills' },
+    compact:{ mcq:true, check:true },
+    attempt:['mcq','check'],
+    stepSel:{ tickets:'.ap1-ticket' },
+    doneAny:function(n){
+      if(n.classList.contains('ap-readtask')) return n.getAttribute('data-read')==='1';
+      var lines=n.querySelectorAll('.ap2-line[data-a]'); if(lines.length) return n.querySelectorAll('.ap2-line.hit[data-a]').length>=lines.length;
+      var pf=n.querySelector('.ap2-planfb'); if(pf) return pf.classList.contains('good');
+      if(n.classList.contains('ap1-ticket')){
+        var t=n.querySelectorAll('textarea'); for(var i=0;i<t.length;i++) if(F.tl(t[i])<3) return false;
+        var rg=n.querySelector('.ap2-reg'); if(rg){ var fb=rg.closest('.ap1-task').querySelector('.ap1-fb'); if(!fb||!fb.classList.contains('good')) return false; }
+        return true;
+      }
+      return undefined;
+    },
+    gate:function(rv,task){
+      if(rv.classList.contains('ap2-revbase')){ if(vis(task.querySelector('.ap2-base'))) return ''; var ta=task.querySelector('textarea'); if(ta&&F.tl(ta)<F.MIN) return 'Write your baseline sentence first, then flag the rows and press Check my flags.'; var fb=task.querySelector('.ap2-logfb'); if(!fb||!fb.textContent.trim()) return 'Flag the rows you think are anomalous and press Check my flags first.'; return ''; }
+      if(rv.classList.contains('ap1-revplan')){ if(vis(task.querySelector('.ap2-planmodel'))) return ''; var pf=task.querySelector('.ap2-planfb'); if(!pf||!pf.textContent.trim()) return 'Build your plan and press Check my plan first — then compare it with a model plan.'; return ''; }
+      if(rv.classList.contains('ap2-tkrev')){ var m=rv.parentNode.nextElementSibling; if(vis(m)) return ''; var t2=rv.parentNode.previousElementSibling; if(t2&&t2.tagName==='TEXTAREA'&&F.tl(t2)<3) return 'Write your answer first — then check it against the model.'; return ''; }
+      if(task && rv.classList.contains('ap1-reveal') && task.querySelector('.ap2-reg')){ if(vis(task.querySelector('.ap1-model'))) return ''; var fb2=task.querySelector('.ap1-fb'); if(!fb2||!fb2.classList.contains('good')) return 'Fill in every field, then press Check completeness — the model register opens once yours is complete.'; return ''; }
+      return undefined;
+    },
+    why:{
+      drills:'Exam questions test whether you can put the right label on a situation quickly. These drills build that habit one skill at a time.',
+      sa:'Every security budget starts with a risk register. Analysts, auditors and insurers all ask what you answer here: what could go wrong, how likely is it, and how bad would it be?',
+      sb:'Plenty of break-ins start with a propped door or an unlocked cabinet, not a keyboard. Walking a site and writing up what you see is a routine part of real security audits.',
+      sc:'Real security teams never get money for everything. Choosing what to fund, and defending what you leave out, is what managers rely on them for.',
+      sd:'Logs only help if someone reads them against normal. Investigators use exactly this kind of door data to work out who was where, and when.',
+      se:'Attackers often get past more than one defense. This case shows why organizations stack layers: when three fail, a fourth can still protect the data.'
+    },
+    counter:{ mcq:mcqCounter(25), check:mcqCounter(10), er1:F.scoreCounter(20), er2:F.scoreCounter(20) },
+    copy:{
+      er1:F.collect('AP Cybersecurity Unit 2 — Extended Response 1: Ardenne Community Library'),
+      er2:F.collect('AP Cybersecurity Unit 2 — Extended Response 2: Brightmoor Pharmaceuticals'),
+      tickets:F.collect('AP Cybersecurity Unit 2 — Exit Tickets','.ap1-ticket')
+    },
+    howto:'<b>How to work through this lab</b><ol>'+
+      '<li>Read the <b>topic notes</b> (2.1 → 2.4), then do the <b>Drills</b>.</li>'+
+      '<li>Work through Scenarios <b>A → E</b>. Each section lists its steps at the top and ticks them off as you go; <b>Back</b> and <b>Next</b> sit at the bottom.</li>'+
+      '<li>Finish with the <b>Practice</b> bank, both <b>Extended Responses</b> (mark yourself against the scoring guide), the <b>Exit Tickets</b> and the <b>Unit 2 Check</b>.</li>'+
+      '<li>Written answers: write yours first, then open the model and compare.</li></ol>'+
+      '<p>Teachers: the <b>Pacing guide</b> links each day of the 21-period plan to its activity. Student work stays put when they switch sections or close this window; it clears only when the page is reloaded.</p>',
+    fixAll:function(pane){
+      pane.querySelectorAll('.ap1-task').forEach(function(t){
+        if(t.querySelector('.ap1-tag[data-v="Pretexting"]')) hint(t,'Need a reminder of the seven tactics?',TACT);
+        else if(t.querySelector('.ap1-tag[data-v="Reconnaissance"]')) hint(t,'Need a reminder of the six phases?',PHASE);
+        else if(t.querySelector('.ap2-type')) hint(t,'Need a reminder of type vs function?',AXES);
+      });
+    },
+    fix:{
+      t21:function(p){ readTask(p,'2.1'); }, t22:function(p){ readTask(p,'2.2'); }, t23:function(p){ readTask(p,'2.3'); }, t24:function(p){ readTask(p,'2.4'); },
+      sa:function(pane){ var q=pane.querySelector('.ap1-task[data-ti="0"] .ap1-q'); if(q) q.insertAdjacentHTML('beforeend',' Select <b>every</b> kind that applies to each note.'); },
+      sb:function(pane){
+        var task=pane.querySelector('.ap2-line'); task=task&&task.closest('.ap1-task'); if(!task) return;
+        task.querySelector('.ap1-q').insertAdjacentHTML('beforeend',' <span style="font-weight:400;color:#b6c4de">Careful: some lines describe controls that are working — clicking those counts as a false alarm.</span>');
+        var D=[[0,1,'Loading bay roller doors are closed and padlocked whenever no truck is docked.','A shut, padlocked roller door is a control doing its job. Not every line of a walkthrough is a finding.'],
+               [1,2,'A fire extinguisher and an evacuation map are mounted beside the reception desk.','Safety equipment, not a security weakness. Note it and move on.'],
+               [2,3,'Forklift keys are kept in a locked key safe in the supervisor’s office.','A locked key safe is a working control.']];
+        var areas=task.querySelectorAll('.ap2-area'), fl=task.querySelector('.ap2-findings'), count=task.querySelector('.ap1-count'), fa=0, faEl=mk('span','ap-fa','');
+        if(count) count.appendChild(faEl);
+        D.forEach(function(d){ var a=areas[d[0]]; if(!a) return; var lines=a.querySelectorAll('.ap2-line'); var el=mk('div','ap2-line ap-decoy2'); el.textContent=d[2]; el.setAttribute('data-why',d[3]);
+          var ref=lines[d[1]]||null; a.insertBefore(el,ref);
+          el.addEventListener('click',function(){ if(el.classList.contains('ap-miss')) return; el.classList.add('ap-miss'); fa++; faEl.textContent=' · False alarms: '+fa;
+            var g=fl.querySelector('.ap-notweak'); if(!g){ g=mk('div','ap2-fgroup ap-notweak','<div class="ap2-fgh" style="color:#e9a2ad">Not weaknesses</div>'); fl.appendChild(g); }
+            g.appendChild(mk('div','ap-findings-miss','<b>False alarm:</b> '+d[3])); }); });
+        task.querySelectorAll('.ap2-line').forEach(function(e){ e.tabIndex=0; e.setAttribute('role','button'); });
+        task.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('ap2-line')){ e.preventDefault(); e.target.click(); } });
+      },
+      er1:function(pane){ F.addScores(pane,/\[(\d+) points?\]/); },
+      er2:function(pane){ F.addScores(pane,/\[(\d+) points?\]/); },
+      check:function(pane,api){ var r=pane.querySelector('.ap2-redraw'); if(r) r.onclick=function(){ api.rerender('check'); }; }
     }
   });
 })();
