@@ -5637,7 +5637,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
     tor:{connected:false, exitIP:null, circuit:null}
   };
   var VPN_SERVERS=[
-    {city:'Sydney, AU',      ip:'203.0.113.24', flag:'🇦🇺', ping:9},
+    {city:'Sydney, AU',      ip:'203.0.113.88', flag:'🇦🇺', ping:9},
     {city:'Singapore, SG',   ip:'198.51.100.77',flag:'🇸🇬', ping:92},
     {city:'Frankfurt, DE',   ip:'203.0.113.190',flag:'🇩🇪', ping:271},
     {city:'Zurich, CH',      ip:'198.51.100.12',flag:'🇨🇭', ping:288},
@@ -5705,7 +5705,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       var d=$('#vpn-see',this.body); if(!d)return; var on=ENV.net.vpn.connected;
       d.innerHTML='<div class="vpn-seeh">What your ISP / the local Wi-Fi can see</div>'+
         (on
-          ? '<div class="vpn-seebox ok"><div>→ 203.0.113.x : encrypted (WireGuard) to '+esc(ENV.net.vpn.server.city)+'</div><div>→ 203.0.113.x : encrypted \u2026</div><div class="vpn-seenote">Just an encrypted stream to one address. They can\u2019t tell which sites you visit or read the contents.</div></div>'
+          ? '<div class="vpn-seebox ok"><div>→ '+esc(ENV.net.vpn.ip)+' : encrypted (WireGuard) to '+esc(ENV.net.vpn.server.city)+'</div><div>→ '+esc(ENV.net.vpn.ip)+' : encrypted \u2026</div><div class="vpn-seenote">Just an encrypted stream to one address. They can\u2019t tell which sites you visit or read the contents.</div></div>'
           : '<div class="vpn-seebox bad"><div>→ mail.northwind-lab.local  GET /login.php  (HTTP)</div><div>→ bank.example  DNS lookup</div><div>→ news.example, video.example \u2026</div><div class="vpn-seenote">Every destination is visible, and HTTP requests are readable in full \u2014 exactly what you captured in Lab 4.</div></div>');
     },
     async connect(i){
@@ -6008,14 +6008,14 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
     } else if(t.type==='compare'){
       body='<div class="l5-row"><button class="l5-btn ghost l5-reveal">Show the comparison</button></div><div class="l5-model" style="display:none">'+t.model+'</div>';
     }
-    return '<div class="l5-task" data-ti="'+i+'"><div class="l5-q"><span class="l5-no">'+(i+1)+'</span>'+t.q+'</div>'+body+'</div>';
+    return '<div class="l5-task" data-ti="'+i+'"><div class="l5-q"><span class="l5-no">'+(i+1)+'</span><span class="l5-qt">'+t.q+'</span></div>'+body+'</div>';
   }
   function wire(root,tasks){
     root.querySelectorAll('.l5-task').forEach(function(node){
       var t=tasks[+node.getAttribute('data-ti')]; if(!t||node._w)return; node._w=1;
       node.querySelectorAll('[data-open]').forEach(function(btn){ btn.onclick=function(){ try{ openTool(btn.getAttribute('data-open')); }catch(e){} }; });
       var rev=node.querySelector('.l5-reveal'); if(rev)rev.onclick=function(){ var m=node.querySelector('.l5-model'); var s=m.style.display==='none'; m.style.display=s?'block':'none'; rev.textContent=s?'Hide':(t.type==='compare'?'Show the comparison':'Model answer'); };
-      var conf=node.querySelector('.l5-confirm'); if(conf)conf.onclick=function(){ conf.classList.add('done'); conf.textContent='\u2713 '+conf.textContent.replace(/^\u2713\s*/,''); var fb=node.querySelector('.l5-fb'); if(fb){fb.className='l5-fb good';fb.textContent='Done.';} };
+      var conf=node.querySelector('.l5-confirm'); if(conf)conf.onclick=function(){ var why=t.check&&t.check(); if(why){ var wf=node.querySelector('.l5-fb'); if(wf){wf.className='l5-fb warn';wf.innerHTML=why;} return; } conf.classList.add('done'); conf.textContent='\u2713 '+conf.textContent.replace(/^\u2713\s*/,''); var fb=node.querySelector('.l5-fb'); if(fb){fb.className='l5-fb good';fb.textContent='Done.';} };
       var chk=node.querySelector('.l5-check'); var fb=node.querySelector('.l5-fb');
       if(t.type==='mcq'&&chk)chk.onclick=function(){ var s=node.querySelector('input[name=l5q'+node.getAttribute('data-ti')+']:checked'); if(!s){fb.className='l5-fb warn';fb.textContent='Choose an option.';return;} var ok=+s.value===t.a; fb.className='l5-fb '+(ok?'good':'bad'); fb.innerHTML=(ok?'\u2713 ':'\u2717 ')+t.why; };
     });
@@ -6025,22 +6025,22 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
     return [
       {type:'do',q:'<b>See your exposure first.</b> Before protecting anything, look at what leaks without a VPN.',
         steps:['Open the <b>Terminal</b> and run <code>curl ifconfig.me</code> \u2014 note the public IP your ISP gave you.','Open the <b>VPN</b> client. It shows the same real IP and a red \u201cUnprotected\u201d banner.','Read the <b>\u201cWhat your ISP / local Wi-Fi can see\u201d</b> panel \u2014 every destination, and full HTTP requests, are visible.'],
-        launch:[['__terminal','Open Terminal'],['__vpn','Open VPN client']], confirm:'I can see my real IP and exposed traffic'},
+        launch:[['__terminal','Open Terminal'],['__vpn','Open VPN client']], confirm:'I can see my real IP and exposed traffic', check:function(){ var n=ENV.net||{}; if(!n.ipChecks) return 'Not yet: run <code>curl ifconfig.me</code> in the terminal and note your IP.'; if(!n.sawExposed) return 'Not yet: open the VPN client while it is <b>disconnected</b> and read the red panel.'; return ''; }},
       {type:'mcq',q:'Without a VPN, on a caf\u00e9\u2019s open Wi-Fi, who can see that you visited <code>http://mail.example/login.php</code> and read the password you submitted?',
         o:['Nobody \u2014 traffic is always encrypted','Anyone on that Wi-Fi and your ISP \u2014 the destination is visible and HTTP content is readable','Only the website\u2019s owner','Only someone with your password already'],a:1,
         why:'On open Wi-Fi, other users and the network operator can capture your packets (exactly like Lab 4), and your ISP sees every destination. HTTP content is in clear text.'},
       {type:'do',q:'<b>Connect the tunnel.</b> Turn the VPN on and watch what changes.',
         steps:['In the VPN client, pick a server (try a different country, e.g. Zurich), then click <b>Connect</b>.','Watch the handshake: authenticate \u2192 negotiate WireGuard keys \u2192 establish tunnel.','When it says <b>Protected</b>, look at the new public IP \u2014 it\u2019s the <i>server\u2019s</i> address, in that country.','Back in the terminal, run <code>curl ifconfig.me</code> again \u2014 the IP has changed.'],
-        launch:[['__vpn','Open VPN client'],['__terminal','Open Terminal']], confirm:'The VPN is connected and my IP changed'},
+        launch:[['__vpn','Open VPN client'],['__terminal','Open Terminal']], confirm:'The VPN is connected and my IP changed', check:function(){ var n=ENV.net||{}; if(!(n.vpn&&n.vpn.connected)) return 'Not yet: pick a server and click <b>Connect</b> in the VPN client.'; if(!n.ipCheckedOnVPN) return 'Almost: run <code>curl ifconfig.me</code> again now the VPN is on, and compare.'; return ''; }},
       {type:'mcq',q:'With the VPN connected, what can the caf\u00e9 Wi-Fi and your ISP now see?',
         o:['Everything, same as before','Only an encrypted stream to a single VPN address \u2014 not which sites you visit or their contents','Your password, but not the website','Nothing at all, ever'],a:1,
         why:'The tunnel encrypts all your traffic to the VPN server. The local network and ISP see only encrypted packets to one IP \u2014 not your destinations or contents. (The VPN <i>provider</i> can see your traffic, though \u2014 see the next question.)'},
       {type:'mcq',q:'A VPN moves your trust. Who can now see which sites you visit?',
         o:['Nobody','The VPN provider \u2014 you\u2019ve shifted trust from your ISP/Wi-Fi to them','Your school','The exit relay'],a:1,
         why:'A VPN doesn\u2019t make you anonymous \u2014 it relocates trust. Your ISP is cut out, but the VPN provider now sits where your ISP was and can see your destinations. That\u2019s why a trustworthy, audited, no-logs provider matters.'},
-      {type:'do',q:'<b>Kill switch.</b> Find the kill-switch option in the VPN client and read what it does.',
-        steps:['With the VPN connected, locate the <b>Kill switch</b> checkbox.','A kill switch blocks <i>all</i> traffic if the tunnel unexpectedly drops, so nothing leaks in the clear during the gap.'],
-        launch:[['__vpn','Open VPN client']], confirm:'I understand the kill switch'},
+      {type:'do',q:'<b>Kill switch.</b> Test what happens when the tunnel drops, with and without the kill switch.',
+        steps:['With the VPN connected, find the <b>Kill switch</b> checkbox and the <b>Simulate a dropped tunnel</b> button.','Turn the kill switch <b>off</b>, then simulate a drop. For a few seconds your traffic goes out unprotected, and the caf\u00e9 Wi-Fi can see it.','Turn it back <b>on</b> and drop the tunnel again. This time all traffic is blocked until the tunnel is back, so nothing leaks.'],
+        launch:[['__vpn','Open VPN client']], confirm:'I tested the kill switch both ways', check:function(){ var v=(ENV.net||{}).vpn||{}; if(!v.dropOff&&!v.dropOn) return 'Not yet: with the VPN connected, click <b>Simulate a dropped tunnel</b>, once with the kill switch off and once with it on.'; if(!v.dropOff) return 'Almost: now turn the kill switch <b>off</b> and drop the tunnel, to see what leaks.'; if(!v.dropOn) return 'Almost: now turn the kill switch <b>on</b> and drop the tunnel, to see it block everything.'; return ''; }},
       {type:'written',q:'In your own words: what does a VPN protect, and what does it <b>not</b> protect?',ph:'Protects\u2026 does not protect\u2026',
         model:'<b>Protects:</b> confidentiality of your traffic from the local network and ISP (they see only an encrypted tunnel to the VPN), and hides your real IP from the websites you visit (they see the VPN server). Useful on untrusted/public Wi-Fi. <b>Does not protect:</b> it is not anonymity \u2014 the VPN provider can see your traffic and knows who you are (payment, account). It doesn\u2019t stop you logging into accounts that identify you, doesn\u2019t remove tracking cookies/fingerprinting, and doesn\u2019t make HTTP safe end-to-end (only to the VPN exit).'}
     ];
@@ -6049,10 +6049,10 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
     return [
       {type:'do',q:'<b>Launch Tor Browser and connect.</b>',
         steps:['Open <b>Tor Browser</b> (or run <code>torbrowser</code>).','Click <b>Connect to the Tor network</b> and watch the bootstrap: it learns the network, then <b>builds a circuit</b> of three relays and negotiates a key with each.','When it lands on the Tor check page, it confirms you\u2019re using Tor and shows an IP \u2014 note that this is the <b>exit relay\u2019s</b> address, not yours.'],
-        launch:[['torbrowser','Open Tor Browser']], confirm:'I connected and reached the Tor check page'},
+        launch:[['torbrowser','Open Tor Browser']], confirm:'I connected and reached the Tor check page', check:function(){ return (ENV.net&&ENV.net.tor&&ENV.net.tor.connected)?'':'Not yet: open Tor Browser and click <b>Connect to the Tor network</b>.'; }},
       {type:'do',q:'<b>Read your circuit.</b> Every site gets its own three-relay path.',
         steps:['On the right, find <b>\u201cTor circuit for this site\u201d</b>: This device \u2192 <b>Guard</b> \u2192 <b>Middle</b> \u2192 <b>Exit</b> \u2192 site, each in a different country.','Click <b>\u201cWatch how onion routing works\u201d</b> and step through the five-stage explainer.'],
-        launch:[['torbrowser','Open Tor Browser'],['__oniondemo','Open onion-routing explainer']], confirm:'I stepped through the onion explainer'},
+        launch:[['torbrowser','Open Tor Browser'],['__oniondemo','Open onion-routing explainer']], confirm:'I stepped through the onion explainer', check:function(){ return (ENV.net&&ENV.net.tor&&ENV.net.tor.explainerDone)?'':'Not yet: open the onion-routing explainer and click <b>Next</b> through all five stages.'; }},
       {type:'mcq',q:'In a Tor circuit, which single relay knows <b>both</b> who you are and which website you\u2019re visiting?',
         o:['The Guard (entry) relay','The Exit relay','None of them \u2014 that\u2019s the whole point','The Middle relay'],a:2,
         why:'No single relay holds both facts. The Guard sees your IP but not the destination; the Exit sees the destination but not you; the Middle sees neither. De-anonymising you would require controlling the Guard and Exit at the same time.'},
@@ -6060,8 +6060,8 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
         o:['Nothing \u2014 Tor encrypts everything end to end','Read and even modify your request, because the final hop to an HTTP site is unencrypted','See who you are but not the content','Only see the time of day'],a:1,
         why:'Tor hides <i>who</i> you are, but the last hop (exit \u2192 website) is only as secure as the site itself. On HTTP the exit can read and tamper with it \u2014 the same lesson as Lab 4. Always use HTTPS, even on Tor.'},
       {type:'do',q:'<b>Visit a hidden service and change identity.</b>',
-        steps:['Open the <b>.onion</b> demo site \u2014 note there\u2019s no public IP and no DNS lookup; the address only exists inside Tor.','Click <b>New Identity</b> (or \u201cNew circuit for this site\u201d) and watch the exit relay \u2014 and your apparent country \u2014 change.'],
-        launch:[['torbrowser','Open Tor Browser']], confirm:'I visited a .onion and got a new circuit'},
+        steps:['Click <b>a .onion site</b>. Notice there is no public IP and no DNS lookup: the address only exists inside Tor, and the circuit panel shows there is <b>no exit relay</b>.','Click <b>New circuit for this site</b> and watch the relays change.','Go to <b>Tor check</b> and click <b>New Identity</b>. Your exit relay, and the country websites think you are in, change.'],
+        launch:[['torbrowser','Open Tor Browser']], confirm:'I visited a .onion and got a new circuit', check:function(){ var t=(ENV.net||{}).tor||{}; if(!t.visitedOnion) return 'Not yet: click <b>a .onion site</b> in Tor Browser.'; if(!t.newCircuits) return 'Almost: click <b>New circuit for this site</b> or <b>New Identity</b>.'; return ''; }},
       {type:'mcq',q:'Why does a <code>.onion</code> hidden service protect the <b>server</b> as well as the visitor?',
         o:['It uses a stronger password','Neither side learns the other\u2019s IP \u2014 they meet through relays, so the server\u2019s location stays hidden too','It\u2019s hosted by the Tor Project','It only works on weekends'],a:1,
         why:'Onion services never expose a public IP or use DNS; client and server connect through rendezvous relays, so each side\u2019s location is hidden. That protects at-risk hosts (journalists, whistle-blower drop boxes) \u2014 and, being dual-use, is also abused by criminals.'},
@@ -9198,6 +9198,219 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
     '.l4-flown{display:inline-flex;width:18px;height:18px;border-radius:50%;align-items:center;justify-content:center;background:#2f4066;color:#cfe0ff;font:700 10px var(--mono);margin-bottom:4px}'+
     '.l4-flowst.ok .l4-flown{background:#2f8f5b;color:#fff}.l4-flowst.now .l4-flown{background:#f6a723;color:#1a1200}'+
     '.l4-flowar{align-self:center;color:#5d7399;font-size:14px}';
+  var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
+})();
+
+/* ============================================================================
+   LAB 5 FIX (VPN & Tor)  (Nov 2026)
+   - VPN: a "Simulate a dropped tunnel" test shows what the kill switch does
+     (off: traffic leaks; on: everything is blocked); the window fits its
+     content so the kill switch is not hidden below the fold.
+   - Tor Browser: Back goes to the previous page (and explains when there is
+     none); each site keeps its own circuit; New Identity clears circuits and
+     history; .onion circuits show a rendezvous point and no exit relay.
+   - Worksheet: progress tracking for the Done checks and a "How the pieces
+     connect" strip at the top of Part A (VPN) and Part B (Tor).
+   ========================================================================== */
+(function(){
+  if(!window.TorBrowser || !window.VPNApp || !window.Lab5 || typeof ENV==='undefined' || !ENV.net) return;
+  var TB=window.TorBrowser, VA=window.VPNApp, N=ENV.net;
+  var $q=function(s,r){ return (r||document).querySelector(s); };
+  var say=function(m){ try{ toast(m); }catch(e){} };
+  N.tor.circuits=N.tor.circuits||{};
+  TB.hist=TB.hist||[];
+
+  /* ---------------- Tor: per-site circuits, history, onion circuits ---------------- */
+  var KNOWN=['check.torproject.org','duckduckgo.com','example.onion','neverssl.com'];
+  var GUARD={role:'Guard (entry)', place:'Nuremberg, DE', ip:'185.220.101.4', flag:'🇩🇪'};
+  var MIDS=[{place:'Amsterdam, NL',ip:'62.102.148.67',flag:'🇳🇱'},{place:'Paris, FR',ip:'51.15.43.205',flag:'🇫🇷'},{place:'Stockholm, SE',ip:'193.11.114.43',flag:'🇸🇪'},{place:'Prague, CZ',ip:'89.248.168.10',flag:'🇨🇿'}];
+  var EXITS=[{place:'Reykjavík, IS',ip:'82.221.139.25',flag:'🇮🇸'},{place:'Zurich, CH',ip:'185.220.100.9',flag:'🇨🇭'},{place:'Ottawa, CA',ip:'162.247.74.201',flag:'🇨🇦'},{place:'Oslo, NO',ip:'171.25.193.77',flag:'🇳🇴'}];
+  var RVS=[{place:'Vienna, AT',ip:'94.16.116.81',flag:'🇦🇹'},{place:'Helsinki, FI',ip:'95.216.33.58',flag:'🇫🇮'},{place:'Bucharest, RO',ip:'89.36.78.22',flag:'🇷🇴'}];
+  function pick(arr, notIp){ var c=arr.filter(function(x){ return x.ip!==notIp; }); if(!c.length) c=arr; return c[Math.floor(Math.random()*c.length)]; }
+  function isOnion(u){ return /\.onion$/.test(u||''); }
+  function build(u, prev){
+    var m=pick(MIDS, prev && prev[1] && prev[1].ip), mid={role:'Middle',place:m.place,ip:m.ip,flag:m.flag};
+    if(isOnion(u)){ var r=pick(RVS, prev && prev[2] && prev[2].ip); return [GUARD, mid, {role:'Rendezvous point',place:r.place,ip:r.ip,flag:r.flag}]; }
+    var e=pick(EXITS, prev && prev[2] && prev[2].ip); return [GUARD, mid, {role:'Exit',place:e.place,ip:e.ip,flag:e.flag}];
+  }
+  function use(u){ var C=N.tor.circuits; if(!C[u]) C[u]=build(u); N.tor.circuit=C[u]; if(!isOnion(u)) N.tor.exitIP=C[u][2].ip; }
+
+  TB.newCircuit=function(){
+    var u=this.url||'check.torproject.org', C=N.tor.circuits;
+    C[u]=build(u, C[u]); N.tor.circuit=C[u]; if(!isOnion(u)) N.tor.exitIP=C[u][2].ip;
+  };
+  TB.go=function(u, isBack){
+    u=String(u||'').trim().replace(/^https?:\/\//,'').replace(/\/$/,'');
+    if(!u) return;
+    if(KNOWN.indexOf(u)<0){ say('(Simulation) Only the demo sites work here: Tor check, DuckDuckGo, a .onion site and an HTTP site'); return; }
+    if(!isBack && this.url && this.url!==u) this.hist.push(this.url);
+    this.url=u; use(u);
+    if(isOnion(u)) N.tor.visitedOnion=true;
+    this.render();
+  };
+  var _rb=TB.renderBrowser;
+  TB.renderBrowser=function(){
+    var r=_rb.apply(this, arguments), b=this.body; if(!b) return r;
+    var back=$q('#tor-back', b);
+    if(back){
+      var can=TB.hist.length>0;
+      back.classList.toggle('off', !can);
+      back.title=can ? ('Back to '+TB.hist[TB.hist.length-1]) : 'No earlier page yet';
+      back.onclick=function(){ if(!TB.hist.length){ say('No earlier page to go back to yet'); return; } TB.go(TB.hist.pop(), true); };
+    }
+    setTimeout(fitTor, 0);
+    var nid=$q('#tor-newid', b);
+    if(nid) nid.onclick=function(){
+      var old=N.tor.exitIP; N.tor.circuits={}; TB.hist=[]; N.tor.newCircuits=(N.tor.newCircuits||0)+1;
+      TB.url='check.torproject.org'; N.tor.circuits[TB.url]=build(TB.url, [null,null,{ip:old}]); use(TB.url);
+      say('🧅 New Identity: new circuits, history and cookies cleared'); TB.render();
+    };
+    return r;
+  };
+  TB.drawCircuit=function(){
+    var c=this.body && $q('#tor-circuit', this.body); if(!c) return;
+    var u=this.url||'check.torproject.org'; if(!N.tor.circuits[u]) use(u);
+    var cir=N.tor.circuits[u], onion=isOnion(u);
+    var hop=function(icon, title, sub, cls){ return '<div class="tor-hop'+(cls?' '+cls:'')+'">'+icon+' <div><b>'+esc(title)+'</b><span>'+esc(sub)+'</span></div></div>'; };
+    var html='<div class="tor-cirh">Tor circuit for this site</div>'+hop('💻','This device',N.realCity,'you');
+    cir.forEach(function(r){ html+='<div class="tor-arrow">↓</div>'+hop('<span class="tor-flag">'+(r.flag||'🌐')+'</span>', r.role, r.place+' · '+r.ip); });
+    if(onion) html+='<div class="tor-arrow">↓</div>'+hop('🧅','The service’s own relays','it reaches the rendezvous point from its side');
+    html+='<div class="tor-arrow">↓</div>'+hop('🌐', u, onion?'never sees your IP · no exit relay':'sees only the exit relay’s IP','site');
+    html+='<div class="tor-row"><button class="tor-newc2" id="tor-newcir">New circuit for this site</button></div>'+
+      '<div class="tor-note">'+(onion
+        ? 'Inside Tor all the way: there is <b>no exit relay</b>. You and the service meet at a rendezvous relay, so neither learns the other’s IP.'
+        : 'Each relay knows only the hop before and after it. The Guard knows you but not the site; the Exit knows the site but not you. Your Guard stays the same for months; the Middle and Exit change.')+'</div>'+
+      '<button class="tor-onionbtn" id="tor-onionbtn">▶ Watch how onion routing works</button>';
+    c.innerHTML=html;
+    var self=this;
+    $q('#tor-newcir', c).onclick=function(){ var C=N.tor.circuits; C[u]=build(u, C[u]); N.tor.circuit=C[u]; if(!onion) N.tor.exitIP=C[u][2].ip; N.tor.newCircuits=(N.tor.newCircuits||0)+1; say('New circuit built for '+u); self.paint(); self.drawCircuit(); };
+    $q('#tor-onionbtn', c).onclick=function(){ if(window.OnionDemo) OnionDemo.open(); };
+    setTimeout(fitTor, 0);
+  };
+  if(window.OnionDemo){
+    var _odr=OnionDemo.render;
+    OnionDemo.render=function(){ var r=_odr.apply(this, arguments); if(this.steps && this.step>=this.steps.length-1) N.tor.explainerDone=true; return r; };
+  }
+
+  /* ---------------- VPN: kill-switch test, window that fits ---------------- */
+  // Grow a window so its inner scrolling box shows everything (up to the screen height).
+  function grow(id, scroller){
+    var w=Windows[id]; if(!w || !scroller) return;
+    var over=scroller.scrollHeight-scroller.clientHeight; if(over<=2) return;
+    var el=w.el, h=Math.min(el.offsetHeight+over+4, window.innerHeight-60);
+    el.style.height=h+'px';
+    var top=parseInt(el.style.top||'60', 10);
+    if(top+h>window.innerHeight-10) el.style.top=Math.max(36, window.innerHeight-10-h)+'px';
+  }
+  function fit(){ if(VA.body) grow('vpn', $q('.vpn-wrap', VA.body)||VA.body); }
+  function fitTor(){ if(TB.body) grow('torbrowser', $q('#tor-circuit', TB.body)); }
+  function applyDrop(b){
+    var leak=VA._drop==='leak';
+    var hero=$q('.vpn-hero', b); if(hero){ hero.classList.remove('on'); hero.classList.add(leak?'vpn-leak':'vpn-block'); }
+    var st=$q('.vpn-status', b); if(st) st.textContent=leak?'Tunnel dropped: exposed!':'Tunnel dropped: traffic blocked';
+    var su=$q('.vpn-sub', b); if(su) su.innerHTML=leak
+      ? 'The kill switch is <b>off</b>, so apps kept sending traffic straight out, unencrypted. Reconnecting…'
+      : 'The kill switch is <b>on</b>, so all traffic is blocked until the tunnel is back. Reconnecting…';
+    var pw=$q('#vpn-power', b); if(pw) pw.disabled=true;
+    var ipv=$q('.vpn-ipval', b), ipw=$q('.vpn-ipwho', b);
+    if(leak){ if(ipv) ipv.textContent=N.realIP; if(ipw) ipw.textContent='Your real address is showing again, in '+N.realCity; }
+    else { if(ipv) ipv.textContent='—'; if(ipw) ipw.textContent='No traffic is leaving your device'; }
+    var dg=$q('#vpn-diagram', b); if(dg) dg.innerHTML='<div class="vpn-flow"><div class="vpn-node">💻<span>You</span></div>'+
+      '<div class="vpn-link plain"><span>'+(leak?'⚠ plain traffic':'✕ blocked by kill switch')+'</span></div><div class="vpn-node">🌐<span>Internet</span></div></div>'+
+      '<div class="vpn-cap">'+(leak?'The tunnel is down and the kill switch is off, so packets go straight out where the café Wi-Fi and the ISP can read them.':'The tunnel is down and the kill switch stops every packet until it is back.')+'</div>';
+    var see=$q('#vpn-see', b); if(see) see.innerHTML='<div class="vpn-seeh">What your ISP / the local Wi-Fi can see right now</div>'+(leak
+      ? '<div class="vpn-seebox bad"><div>→ mail.northwind-lab.local  GET /login.php  (HTTP)</div><div>→ bank.example  DNS lookup</div><div class="vpn-seenote">The gap is short, but anything sent during it is exposed. That is what a kill switch prevents.</div></div>'
+      : '<div class="vpn-seebox ok"><div>(nothing: all traffic is blocked)</div><div class="vpn-seenote">Apps wait a few seconds instead of leaking. That is the kill switch working.</div></div>');
+    var dr=$q('#vpn-drop', b); if(dr){ dr.disabled=true; dr.textContent='Tunnel down…'; }
+    var ksb=$q('#vpn-ks', b); if(ksb) ksb.disabled=true;
+  }
+  var _vr=VA.render;
+  VA.render=function(){
+    var r=_vr.apply(this, arguments), b=this.body; if(!b) return r;
+    var v=N.vpn;
+    if(!v.connected) N.sawExposed=true; else v.everConnected=true;
+    var ks=$q('.vpn-ks', b);
+    if(ks && v.connected){
+      var row=document.createElement('div'); row.className='vpn-droprow';
+      row.innerHTML='<button class="btn sm" id="vpn-drop">Simulate a dropped tunnel</button><span class="vpn-dropnote">Try it with the kill switch off, then on.</span>';
+      ks.parentNode.insertBefore(row, ks.nextSibling);
+      $q('#vpn-drop', b).onclick=function(){ VA.dropTest(); };
+    }
+    if(VA._drop) applyDrop(b);
+    setTimeout(fit, 0);
+    return r;
+  };
+  VA.dropTest=function(){
+    if(!N.vpn.connected || VA._drop) return;
+    var ksOn=!!N.vpn.killswitch; VA._drop=ksOn?'blocked':'leak'; VA.render();
+    setTimeout(function(){
+      if(ksOn) N.vpn.dropOn=true; else N.vpn.dropOff=true;
+      VA._drop=null; VA.render();
+      say(ksOn ? 'Tunnel back. With the kill switch on, nothing leaked while it was down.' : 'Tunnel back. With the kill switch off, your traffic was exposed while it was down.');
+    }, 3200);
+  };
+
+  /* ---------------- terminal: count IP checks for the worksheet ---------------- */
+  if(typeof CMD!=='undefined'){
+    var IPRE=/(ifconfig\.me|ipinfo\.io|icanhazip|api\.ipify\.org|ip\.me)/i;
+    function noteIP(){ N.ipChecks=(N.ipChecks||0)+1; if(N.vpn.connected) N.ipCheckedOnVPN=true; }
+    var _curl=CMD.curl;
+    CMD.curl=function(a, line){ if(line && IPRE.test(line)) noteIP(); return _curl ? _curl.apply(this, arguments) : undefined; };
+    var _myip=CMD.myip;
+    CMD.myip=function(){ noteIP(); return _myip ? _myip.apply(this, arguments) : undefined; };
+  }
+
+  /* ---------------- worksheet: "How the pieces connect" strips ---------------- */
+  var FLOWS={
+    V:[['See what leaks','no VPN yet',function(){ return !!(N.sawExposed && N.ipChecks); }],
+       ['Connect the tunnel','pick a server',function(){ return !!N.vpn.everConnected; }],
+       ['Check your new IP','curl ifconfig.me',function(){ return !!N.ipCheckedOnVPN; }],
+       ['Test the kill switch','drop it both ways',function(){ return !!(N.vpn.dropOn && N.vpn.dropOff); }],
+       ['Know the limits','who still sees you?',function(){ return false; }]],
+    T:[['Connect to Tor','builds a circuit',function(){ return !!N.tor.connected; }],
+       ['Peel the onion','five-stage explainer',function(){ return !!N.tor.explainerDone; }],
+       ['Visit a .onion','no exit relay',function(){ return !!N.tor.visitedOnion; }],
+       ['New circuit','relays change',function(){ return !!N.tor.newCircuits; }],
+       ['Weigh the trade-offs','good uses vs limits',function(){ return false; }]]
+  };
+  function drawFlow(box, steps){
+    var now=-1;
+    box.innerHTML='<div class="l5-flowh">How the pieces connect</div><div class="l5-flowrow">'+steps.map(function(f, k){
+      var ok=false; try{ ok=f[2](); }catch(e){}
+      var cls=ok?'ok':(now<0?(now=k,'now'):'');
+      return (k?'<span class="l5-flowar">→</span>':'')+'<div class="l5-flowst '+cls+'"><span class="l5-flown">'+(ok?'✓':(k+1))+'</span><b>'+f[0]+'</b><small>'+f[1]+'</small></div>';
+    }).join('')+'</div>';
+  }
+  var _l5go=Lab5.go;
+  Lab5.go=function(id){
+    var r=_l5go.apply(this, arguments);
+    clearInterval(Lab5._flowT);
+    if(FLOWS[id] && this._main){
+      var first=$q('.l5-task', this._main);
+      if(first){
+        var box=document.createElement('div'); box.className='l5-flow'; first.parentNode.insertBefore(box, first);
+        var steps=FLOWS[id]; drawFlow(box, steps);
+        Lab5._flowT=setInterval(function(){ if(!document.body.contains(box)){ clearInterval(Lab5._flowT); return; } drawFlow(box, steps); }, 700);
+      }
+    }
+    return r;
+  };
+
+  /* ---------------- styles ---------------- */
+  var css=''+
+    '.tor-cbtn.off{opacity:.35;cursor:not-allowed}'+
+    '.tor-hop.svc{border-style:dashed}'+
+    '.vpn-droprow{display:flex;align-items:center;gap:8px;margin-top:8px}.vpn-dropnote{font-size:11.5px;color:#9fb0cc}'+
+    '.vpn-hero.vpn-leak{background:linear-gradient(160deg,#3a1414,#251010)!important}.vpn-hero.vpn-block{background:linear-gradient(160deg,#3a3012,#231d0c)!important}'+
+    '.l5-flow{margin:4px 0 16px;padding:10px 12px;border:1px solid #3a2f5c;border-radius:10px;background:#14112a}'+
+    '.l5-flowh{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#b9a8e8;margin-bottom:8px}'+
+    '.l5-flowrow{display:flex;align-items:stretch;gap:4px;flex-wrap:wrap}'+
+    '.l5-flowst{flex:1 1 90px;min-width:86px;padding:7px 7px;border-radius:8px;background:#1d1838;border:1px solid #33295a;color:#a99fc8;font-size:11.5px;line-height:1.3}'+
+    '.l5-flowst b{display:block;color:#ece4fb;font-size:12px}.l5-flowst small{display:block;margin-top:2px;color:#9488b8}'+
+    '.l5-flowst.now{border-color:#f6a723;box-shadow:0 0 0 1px #f6a723 inset}.l5-flowst.ok{border-color:#2f8f5b;background:#123022}.l5-flowst.ok b{color:#9ff0c0}'+
+    '.l5-flown{display:inline-flex;width:18px;height:18px;border-radius:50%;align-items:center;justify-content:center;background:#3d3270;color:#e6dcff;font:700 10px var(--mono);margin-bottom:4px}'+
+    '.l5-flowst.ok .l5-flown{background:#2f8f5b;color:#fff}.l5-flowst.now .l5-flown{background:#f6a723;color:#1a1200}'+
+    '.l5-flowar{align-self:center;color:#6b5f99;font-size:14px}';
   var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 })();
 
