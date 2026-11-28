@@ -8017,7 +8017,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
         ['ARP poisoning and the on-path attack','The adversary sends falsified ARP messages to the default gateway, claiming the target\u2019s IP belongs to the adversary\u2019s MAC address. The gateway updates its table and delivers the target\u2019s traffic to the adversary. Faking a MAC address this way is <b>MAC spoofing</b>. The result is an <b>on-path attack</b> (man-in-the-middle): the adversary sits inside a conversation, captures what both sides send, and can copy or alter it \u2014 while both parties believe they are talking directly. The exam asks <i>why the gateway believed the lie</i>: because ARP has no way to verify a claim.'],
         ['MAC flooding and eavesdropping','A switch keeps a table of which MAC sits on which port. The adversary floods it with frames carrying different fake MAC addresses until the table is full; some switches fall back to <b>broadcasting frames to every port</b>. The adversary then receives everything crossing the switch \u2014 <b>eavesdropping</b> (sniffing). The point students miss: this does not break encryption. It captures traffic; whether that traffic is readable depends entirely on the protocol carrying it.'],
         ['DNS poisoning and credential harvesting','DNS servers translate names into addresses. In <b>DNS poisoning</b> the adversary impersonates an authoritative name server and plants a false record, so traffic for a legitimate name goes to a malicious site \u2014 usually a convincing copy of a real login page. Users type genuine credentials into it: <b>credential harvesting</b>. Connect back to Unit 1: the evil-twin captive portal and the phishing link reach the same outcome by different routes. Same objective, three delivery mechanisms.'],
-        ['Smurf attacks, DoS, and DDoS','A <b>denial of service</b> makes a resource unavailable to those entitled to use it. In a <b>smurf attack</b> the adversary sends many ICMP requests carrying the victim\u2019s address as sender, aimed at the network\u2019s broadcast address; the gateway relays them to every device, and every device replies to the victim, who is buried under responses to requests it never made. Many machines attacking at once is a <b>distributed denial of service (DDoS)</b>. The adversary makes the victim\u2019s own neighbours do the flooding.'],
+        ['Smurf attacks, DoS, and DDoS','A <b>denial of service</b> makes a resource unavailable to those entitled to use it. In a <b>smurf attack</b> the adversary sends many ICMP requests carrying the victim\u2019s address as sender, aimed at the network\u2019s broadcast address; the gateway relays them to every device, and every device replies to the victim, who is buried under responses to requests it never made. Many machines attacking at once is a <b>distributed denial of service (DDoS)</b>. The adversary makes the victim\u2019s own neighbors do the flooding.'],
         ['How adversaries get onto the network (3.1.B)','Where students underperform, because it is less memorable than the named attacks. Inbound malicious traffic can flood, map, or impersonate, and a network with no firewall (or a bad one) has nothing in the way. A compromised device is used to reach others on the same local network (<b>lateral movement</b>). Someone who plugs into a <b>live data port</b> reaches the local network through the switch unless <b>port security</b> is on \u2014 enabling DoS, MAC flooding, MAC spoofing. Wireless signal and <b>beacon frames</b> carrying beyond the walls let an outsider gather information and attempt eavesdropping. And an open port lets an adversary plug in a <b>rogue access point</b>, handing them the internal network wirelessly, bypassing the firewall \u2014 possibly from the car park.'],
         ['Rating network risk, and the skill factor','Network vulnerabilities threaten all of confidentiality, integrity and availability. One factor is distinctive here: exploiting a network vulnerability often demands real technical skill, which reduces the population of capable adversaries and <b>lowers likelihood</b>. Students who carry the Unit 2 likelihood factors here beat those who treat every technical vulnerability as automatically high. <b>Vulnerability scanners</b> sweep for known weaknesses and report severity \u2014 treat the report as an input to assessment, not the assessment. <b>High:</b> easy, significant impact (a flat network on weak wireless carrying a key server). <b>Moderate:</b> yields information rather than direct compromise (an external firewall not blocking inbound ICMP). <b>Low:</b> hard to exploit, minimal impact (beacon frames naming the network).']
       ],
@@ -8025,7 +8025,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
             ['\u201cA smurf attack steals data.\u201d','It attacks availability only. Keep asking which letter of the triad each attack targets.'],
             ['\u201cARP poisoning exploits a bug.\u201d','ARP is working exactly as designed. The vulnerability is that the design contains no verification step \u2014 which generalizes straight to DNS.'],
             ['\u201cAll network vulnerabilities are high risk because they are technical.\u201d','Required skill is a likelihood factor. A hard exploit against a low-value asset is not high risk, and saying so earns credit.']],
-      trap:'Students memorize attack names and cannot explain mechanisms. The exam gives a behaviour and asks for the attack, or gives the attack and asks what the adversary gains. Drill both directions, and insist every answer names the protocol abused and the reason it believed the adversary.',
+      trap:'Students memorize attack names and cannot explain mechanisms. The exam gives a behavior and asks for the attack, or gives the attack and asks what the adversary gains. Drill both directions, and insist every answer names the protocol abused and the reason it believed the adversary.',
       vocab:['MAC address','Default gateway','Address resolution protocol (ARP)','ARP poisoning','MAC spoofing','On-path attack','MAC flooding','Eavesdropping','DNS poisoning','Credential harvesting','Smurf attack','Denial of service (DoS)','Distributed denial of service (DDoS)','Port security','Rogue access point','Beacon frame','Vulnerability scanner'],
       links:[['drills','Attack ID drill'],['sa','Scenario A \u00b7 The Print Queue'],['mcq','Practice bank']]
     },
@@ -8250,11 +8250,11 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
   function renderDrills(main){
     main.innerHTML=crumb('Drills \u00b7 pacing-guide activities','Skills drills','The label-to-scenario habits the exam tests: <b>network-attack ID</b> (Day 3), the <b>port drill</b> (Day 14), <b>IDS vs IPS</b> (Day 21), and an <b>ACL first-match</b> drill (Day 19).');
     var tasks=[
-      {type:'tags',n:1,q:'<b>Network-attack ID (3.1).</b> Given the behaviour, name the attack. Name the protocol abused in your head as you go.',labels:['ARP poisoning','MAC flooding','DNS poisoning','Smurf attack','On-path attack','Rogue access point','Eavesdropping','MAC spoofing'],items:[
+      {type:'tags',n:1,q:'<b>Network-attack ID (3.1).</b> Given the behavior, name the attack. Name the protocol abused in your head as you go.',labels:['ARP poisoning','MAC flooding','DNS poisoning','Smurf attack','On-path attack','Rogue access point','Eavesdropping','MAC spoofing'],items:[
         {text:'Falsified messages tell the gateway a target\u2019s IP now belongs to the adversary\u2019s MAC; traffic is redirected.',ans:'ARP poisoning',why:'ARP has no verification step, so the gateway believes the false IP\u2192MAC claim.'},
         {text:'A switch is flooded with frames bearing thousands of fake MACs until it broadcasts frames to every port.',ans:'MAC flooding',why:'Overwhelms the switch\u2019s address table so it fails open to broadcasting \u2014 enabling sniffing.'},
         {text:'A false record on a name server sends users typing a real address to a convincing fake login page.',ans:'DNS poisoning',why:'Corrupts name resolution; the fake page then does credential harvesting.'},
-        {text:'ICMP requests spoofing the victim\u2019s address are sent to the broadcast address; every device replies to the victim.',ans:'Smurf attack',why:'The victim\u2019s own neighbours flood it \u2014 a denial of service (availability).'},
+        {text:'ICMP requests spoofing the victim\u2019s address are sent to the broadcast address; every device replies to the victim.',ans:'Smurf attack',why:'The victim\u2019s own neighbors flood it \u2014 a denial of service (availability).'},
         {text:'The adversary sits inside a conversation, relaying and able to alter traffic, while both parties think it\u2019s direct.',ans:'On-path attack',why:'Man-in-the-middle \u2014 usually the result of ARP poisoning.'},
         {text:'An attacker plugs their own wireless access point into a live office port, handing out internal access from the car park.',ans:'Rogue access point',why:'Bypasses the perimeter firewall entirely by joining the internal network wirelessly.'},
         {text:'The adversary presents a false hardware address to impersonate an allowed device.',ans:'MAC spoofing',why:'A false MAC \u2014 which is exactly why MAC filtering is not a real control.'},
@@ -8359,7 +8359,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       {type:'written',n:5,q:'Maximum transmit power reaches the courtyard and the street. Explain why this is simultaneously a network-security and a physical-security decision, and name the reconnaissance activity it assists.',ph:'Network + physical\u2026 recon\u2026',
         model:'Signal that leaves the building is available to anyone outside it, so a decision about <b>physical geometry</b> (how far the radio reaches) is also a decision about <b>network exposure</b> (who can attempt to join, eavesdrop, or attack the encryption). Max power extends the attack surface into the street and car park where you have no physical control. The reconnaissance activity it assists is <b>war driving</b> \u2014 surveying wireless networks from outside a building.'},
       {type:'written',n:6,q:'The conservation store\u2019s climate control is on the same network. Using the CIA triad, explain why an attack on it could matter more than an attack on ticketing.',ph:'CIA\u2026 why climate control is worse\u2026',
-        model:'Ticketing is mostly a <b>confidentiality/availability</b> concern about payment and sales data \u2014 serious, but recoverable. Climate control is an <b>integrity and availability</b> concern with physical, irreversible consequences: an attacker who alters setpoints or denies the system (integrity/availability) can destroy irreplaceable artefacts through heat or humidity. The impact is permanent loss of the collection, which outweighs a ticketing outage \u2014 and it shows why building services must be isolated from a public network.'}
+        model:'Ticketing is mostly a <b>confidentiality/availability</b> concern about payment and sales data \u2014 serious, but recoverable. Climate control is an <b>integrity and availability</b> concern with physical, irreversible consequences: an attacker who alters setpoints or denies the system (integrity/availability) can destroy irreplaceable artifacts through heat or humidity. The impact is permanent loss of the collection, which outweighs a ticketing outage \u2014 and it shows why building services must be isolated from a public network.'}
     ];
     mount(main,tasks);
   }
@@ -8410,54 +8410,59 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
     var tasks=[
       {type:'written',n:1,q:'State where Firewall A and Firewall B belong and justify each placement in terms of what must cross that point and what must never. Name the resulting network structure.',ph:'Firewall A\u2026 Firewall B\u2026 structure\u2026',
         model:'<b>Firewall A</b> sits between the internet and the web server (the perimeter): it must permit inbound HTTPS to the web server from anywhere and must never let external traffic reach the internal network. <b>Firewall B</b> sits between the web server segment and the internal network: it must permit staff\u2192file-server traffic and must never let the internet-facing web server initiate connections inward to crew records. The web server thus sits in a <b>screened subnet (DMZ)</b> between the two firewalls \u2014 external traffic reaches it and stops there.'},
-      {type:'firewall',n:2,q:'<b>2.</b> Write the ACL for <b>Firewall A</b> (perimeter). Permit inbound HTTPS to the web server from anywhere; permit SSH to the web server from the admin workstation (10.20.0.9) only; permit staff outbound; deny all else inbound. Order correctly and finish with a deny-all.',n:4,
+      {type:'firewall',n:2,q:'<b>2.</b> Write the ACL for <b>Firewall A</b> (perimeter). Permit inbound HTTPS to the web server from anywhere; permit staff outbound; deny all else inbound. (The admin workstation\u2019s SSH runs from inside the network to the web server, so it never crosses Firewall A \u2014 you will handle it at Firewall B.) Order correctly and finish with a deny-all.',n:4,
         check:function(node){
           var rows=[].map.call(node.querySelectorAll('tr[data-r]'),function(tr){var g=function(f){var el=tr.querySelector('[data-f='+f+']')||tr.querySelector('[data-f="'+f+'"]');return el?String(el.value||'').trim().toLowerCase():'';};return {action:g('action'),source:g('source'),dest:g('dest'),dir:g('dir'),port:g('port'),proto:g('proto')};}).filter(function(r){return r.action||r.dest||r.port;});
-          if(rows.length<3) return {cls:'warn',msg:'Write the HTTPS allow, the SSH-from-admin allow, and a final deny-all (outbound allow optional).'};
+          if(rows.length<3) return {cls:'warn',msg:'Write the HTTPS allow, the staff outbound allow, and a final deny-all.'};
           var https=rows.findIndex(function(r){return r.action==='allow'&&r.dir==='inbound'&&/203\.0\.113\.40/.test(r.dest)&&/443/.test(r.port);});
-          var ssh=rows.findIndex(function(r){return r.action==='allow'&&r.dir==='inbound'&&/10\.20\.0\.9/.test(r.source)&&/203\.0\.113\.40/.test(r.dest)&&/22/.test(r.port);});
+          var out=rows.findIndex(function(r){return r.action==='allow'&&r.dir==='outbound';});
           var deny=rows.findIndex(function(r){return r.action==='deny'&&r.dir==='inbound'&&(r.source==='all'||r.source==='')&&(r.port==='all'||r.port==='');});
           var probs=[];
           if(https<0)probs.push('no rule allowing inbound HTTPS (443) to 203.0.113.40 from anywhere');
-          if(ssh<0)probs.push('no rule allowing inbound SSH (22) to the web server from 10.20.0.9 ONLY');
+          if(out<0)probs.push('no rule allowing staff outbound');
           if(deny<0)probs.push('no final deny-all-inbound');
-          var badSSH=rows.findIndex(function(r){return r.action==='allow'&&/22/.test(r.port)&&r.source==='all';});
-          if(badSSH>=0)probs.push('rule '+(badSSH+1)+' allows SSH from ALL \u2014 admin SSH must be from 10.20.0.9 only');
+          var badSSH=rows.findIndex(function(r){return r.action==='allow'&&r.dir==='inbound'&&/(^|\D)22(\D|$)/.test(r.port);});
+          if(badSSH>=0)probs.push('rule '+(badSSH+1)+' allows SSH in from the internet \u2014 the admin SSH path runs inside the network through Firewall B, so Firewall A should not allow port 22 inbound at all');
           if(https>=0&&deny>=0&&deny<https)probs.push('deny-all sits above the HTTPS allow (shadowed rule) \u2014 put specific allows first');
           if(probs.length) return {cls:'bad',msg:'\u2717 '+probs.join('; ')+'.'};
-          return {cls:'good',msg:'\u2713 Firewall A is correct: HTTPS to the web server from anywhere, SSH to it from the admin box only, deny all other inbound \u2014 in that order.'};
+          return {cls:'good',msg:'\u2713 Firewall A is correct: HTTPS to the web server from anywhere, staff outbound, deny all other inbound \u2014 in that order. Admin SSH is handled at Firewall B.'};
         },
         model:'<table class="ap2-mtable"><tr><th>#</th><th>Action</th><th>Source</th><th>Destination</th><th>Dir</th><th>Port</th><th>Proto</th></tr>'+
           '<tr><td>1</td><td>Allow</td><td>ALL</td><td>203.0.113.40</td><td>Inbound</td><td>443</td><td>TCP</td></tr>'+
-          '<tr><td>2</td><td>Allow</td><td>10.20.0.9</td><td>203.0.113.40</td><td>Inbound</td><td>22</td><td>TCP</td></tr>'+
-          '<tr><td>3</td><td>Allow</td><td>10.20.0.0/24</td><td>ALL</td><td>Outbound</td><td>ALL</td><td>ALL</td></tr>'+
-          '<tr><td>4</td><td>Deny</td><td>ALL</td><td>ALL</td><td>Inbound</td><td>ALL</td><td>ALL</td></tr></table>'},
-      {type:'firewall',n:3,q:'<b>3.</b> Write the ACL for <b>Firewall B</b> (internal boundary), meeting the requirement that only internal staff machines reach the crew records file server (10.20.0.15). Deny the internet-facing web server from reaching it. End with deny-all.',n:3,
+          '<tr><td>2</td><td>Allow</td><td>10.20.0.0/24</td><td>ALL</td><td>Outbound</td><td>ALL</td><td>ALL</td></tr>'+
+          '<tr><td>3</td><td>Deny</td><td>ALL</td><td>ALL</td><td>Inbound</td><td>ALL</td><td>ALL</td></tr></table><p>No port 22 here: SSH from the admin workstation goes from the internal network into the DMZ, which is Firewall B\u2019s boundary.</p>'},
+      {type:'firewall',n:3,q:'<b>3.</b> Write the ACL for <b>Firewall B</b> (internal boundary), meeting two requirements: only internal staff machines reach the crew records file server (10.20.0.15), and only the admin workstation (10.20.0.9) may SSH to the web server (203.0.113.40). Deny the internet-facing web server from reaching the file server. End with deny-all.',n:4,
         check:function(node){
           var rows=[].map.call(node.querySelectorAll('tr[data-r]'),function(tr){var g=function(f){var el=tr.querySelector('[data-f='+f+']')||tr.querySelector('[data-f="'+f+'"]');return el?String(el.value||'').trim().toLowerCase():'';};return {action:g('action'),source:g('source'),dest:g('dest'),dir:g('dir'),port:g('port'),proto:g('proto')};}).filter(function(r){return r.action||r.dest||r.port;});
-          if(rows.length<2) return {cls:'warn',msg:'Allow staff (10.20.0.0/24) to the file server, then deny all else.'};
+          if(rows.length<3) return {cls:'warn',msg:'Allow SSH from 10.20.0.9 to the web server, allow staff (10.20.0.0/24) to the file server, then deny all else.'};
           var staff=rows.findIndex(function(r){return r.action==='allow'&&/10\.20\.0\.0\/24/.test(r.source)&&/10\.20\.0\.15/.test(r.dest);});
           var deny=rows.findIndex(function(r){return r.action==='deny'&&(r.source==='all'||r.source==='')&&(r.dest==='all'||/10\.20\.0\.15/.test(r.dest));});
           var badWeb=rows.findIndex(function(r){return r.action==='allow'&&/203\.0\.113\.40/.test(r.source)&&/10\.20\.0\.15/.test(r.dest);});
+          var ssh=rows.findIndex(function(r){return r.action==='allow'&&/10\.20\.0\.9(?!\d)/.test(r.source)&&/203\.0\.113\.40/.test(r.dest)&&/(^|\D)22(\D|$)/.test(r.port);});
+          var sshWide=rows.findIndex(function(r){return r.action==='allow'&&/(^|\D)22(\D|$)/.test(r.port)&&!/10\.20\.0\.9(?!\d)/.test(r.source);});
           var probs=[];
+          if(ssh<0)probs.push('no rule allowing SSH (22) from the admin workstation 10.20.0.9 to the web server 203.0.113.40');
+          if(sshWide>=0)probs.push('rule '+(sshWide+1)+' allows SSH from more than the admin workstation');
+          if(ssh>=0&&deny>=0&&deny<ssh&&(rows[deny].dest==='all'||rows[deny].dest===''))probs.push('the deny-all sits above the admin SSH allow, so SSH is blocked (shadowed)');
           if(staff<0)probs.push('no rule allowing the staff network 10.20.0.0/24 to reach the file server 10.20.0.15');
           if(deny<0)probs.push('no final deny protecting the file server');
           if(badWeb>=0)probs.push('a rule lets the web server (203.0.113.40) reach crew records \u2014 that must never be permitted');
           if(staff>=0&&deny>=0&&deny<staff)probs.push('the deny sits above the staff allow (shadowed) \u2014 specific allow first');
           if(probs.length) return {cls:'bad',msg:'\u2717 '+probs.join('; ')+'.'};
-          return {cls:'good',msg:'\u2713 Firewall B is correct: only the staff network reaches crew records; everything else (including the DMZ web server) is denied.'};
+          return {cls:'good',msg:'\u2713 Firewall B is correct: only the admin workstation can SSH to the web server, only the staff network reaches crew records, and everything else (including the DMZ web server) is denied.'};
         },
         model:'<table class="ap2-mtable"><tr><th>#</th><th>Action</th><th>Source</th><th>Destination</th><th>Dir</th><th>Port</th><th>Proto</th></tr>'+
-          '<tr><td>1</td><td>Allow</td><td>10.20.0.0/24</td><td>10.20.0.15</td><td>Inbound</td><td>445</td><td>TCP</td></tr>'+
-          '<tr><td>2</td><td>Deny</td><td>ALL</td><td>10.20.0.15</td><td>Inbound</td><td>ALL</td><td>ALL</td></tr></table><p>Only the staff /24 reaches crew records; the web server in the DMZ is not in that range, so rule 2 denies it.</p>'},
+          '<tr><td>1</td><td>Allow</td><td>10.20.0.9</td><td>203.0.113.40</td><td>Outbound</td><td>22</td><td>TCP</td></tr>'+
+          '<tr><td>2</td><td>Allow</td><td>10.20.0.0/24</td><td>10.20.0.15</td><td>Inbound</td><td>445</td><td>TCP</td></tr>'+
+          '<tr><td>3</td><td>Deny</td><td>ALL</td><td>10.20.0.15</td><td>Inbound</td><td>ALL</td><td>ALL</td></tr></table><p>Rule 1 is the admin path: from the internal network out to the DMZ, the only place SSH to the web server should come from. Only the staff /24 reaches crew records; the web server in the DMZ is not in that range, so rule 3 denies it.</p>'},
       {type:'written',n:4,q:'For each rule you wrote, state the requirement it satisfies. Any rule you cannot trace to a requirement should not be in the list.',ph:'FW-A rule 1 \u2192 \u2026',
-        model:'FW-A r1 \u2192 \u201cweb server reachable from anywhere over HTTPS\u201d. FW-A r2 \u2192 \u201conly 10.20.0.9 administers the web server over SSH\u201d. FW-A r3 \u2192 staff internet access (outbound). FW-A r4 / FW-B r2 \u2192 deny by default (the implicit deny made explicit). FW-B r1 \u2192 \u201ccrew records reachable only from internal staff machines\u201d. Every rule maps to a stated requirement \u2014 anything that doesn\u2019t should be removed.'},
+        model:'FW-A r1 \u2192 \u201cweb server reachable from anywhere over HTTPS\u201d. FW-A r2 \u2192 staff internet access (outbound). FW-A r3 / FW-B r3 \u2192 deny by default (the implicit deny made explicit). FW-B r1 \u2192 \u201conly 10.20.0.9 administers the web server over SSH\u201d (that path runs from the internal network into the DMZ, so it belongs on Firewall B). FW-B r2 \u2192 \u201ccrew records reachable only from internal staff machines\u201d. Every rule maps to a stated requirement \u2014 anything that doesn\u2019t should be removed.'},
       {type:'mcq',n:5,q:'What happens to a packet arriving at Firewall A on port 3389 (RDP) from an external address, and which rule handles it?',o:[
         'Allowed by the HTTPS rule',
-        'It matches no allow (not 443, not SSH-from-admin, not outbound), so evaluation falls through to the final deny-all-inbound, which drops it',
+        'It matches no allow (not 443 to the web server, not outbound), so evaluation falls through to the final deny-all-inbound, which drops it',
         'Allowed by the outbound rule',
         'The firewall forwards it to the file server'],a:1,
-        why:'3389 isn\u2019t 443 and isn\u2019t SSH from 10.20.0.9, and it\u2019s inbound not outbound, so no allow matches; first-match reaches the deny-all and the packet is dropped. RDP should never be reachable from the internet anyway.'},
+        why:'3389 isn\u2019t 443, and it\u2019s inbound not outbound, so no allow matches; first-match reaches the deny-all and the packet is dropped. RDP should never be reachable from the internet anyway.'},
       {type:'written',n:6,q:'The operations manager asks you to add a rule allowing ALL inbound traffic from the terminal\u2019s public wireless \u201cso the staff tablets work\u201d. Write your response, arguing from deny by default and from what that rule would expose.',ph:'Dear manager\u2026',
         model:'Refuse, with reasoning. <b>Deny by default</b> means we open access <i>per service</i>, not per source \u2014 \u201call inbound from that network\u201d opens every port (SMB, RDP, the file server, everything listening), not just what the tablets need. Public wireless is untrusted and a source address can be spoofed or that network compromised, so this effectively hands the internal network to anyone on the terminal Wi-Fi. The workable alternative: identify exactly which service(s) the tablets need and allow only those specific ports to the specific destination \u2014 or put the tablets on VPN/an isolated segment. We add the minimum required, not a blanket allow.'}
     ];
@@ -8600,7 +8605,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       {type:'written',q:'<b>(B) [6]</b> Identify the three most serious findings. For each, cite the rule number, name the service/exposure, and explain the specific harm.',ph:'Finding 1\u2026 2\u2026 3\u2026',
         model:'<b>Rule 4</b> exposes SMB (file sharing) on the staff records server 10.40.5.30 to the entire internet \u2014 directly contradicting the requirement and offering access to the records themselves. <b>Rule 3</b> permits inbound FTP to every internal host \u2014 unencrypted file transfer sends credentials in the clear and offers a foothold anywhere. <b>Rule 2</b> permits SSH admin of the catalog server from <b>any</b> source rather than only 10.40.5.9 \u2014 exposing it to credential attack. (Accept rule 6, unrestricted outbound, as a fourth, argued on exfiltration.) Two points per finding: rule number + harm.'},
       {type:'written',q:'<b>(C) [3]</b> Rule 5 was written to block a known malicious address. Does it function as intended? Justify by how the list is evaluated.',ph:'Works / doesn\u2019t, because\u2026',
-        model:'<b>It does not function.</b> Rule 3 (inbound FTP to the whole /16) and rule 4 (SMB to 10.40.5.30) appear above it and match inbound traffic from any source including 203.0.113.200, so that traffic is allowed and evaluation stops before rule 5 is reached. One point: conclusion. One: naming the shadowing rules (3 and/or 4). One: first-match evaluation as the cause.'},
+        model:'<b>Not as intended.</b> Rules 1\u20134 sit above it and allow traffic from <i>any</i> source on their ports, so 203.0.113.200 can still reach HTTPS and SSH on the catalog server, FTP on every internal host and SMB on the records server \u2014 evaluation stops at those allows before rule 5 is reached. Rule 5 only stops that host on ports nothing above it allows, which leaves it free on exactly the services that matter. One point: conclusion (the host is not blocked on the exposed services). One: naming the shadowing rules (3 and 4 at minimum; 1 and 2 also match). One: first-match evaluation as the cause.'},
       {type:'firewall',q:'<b>(D) [6]</b> Rewrite the ACL so it meets the requirements and nothing more: HTTPS to 10.40.2.10 from anywhere; SSH to 10.40.2.10 from 10.40.5.9 only; block 203.0.113.200; staff outbound; nothing else inbound. Order correctly.',n:5,
         check:function(node){
           var rows=[].map.call(node.querySelectorAll('tr[data-r]'),function(tr){var g=function(f){var el=tr.querySelector('[data-f='+f+']')||tr.querySelector('[data-f="'+f+'"]');return el?String(el.value||'').trim().toLowerCase():'';};return {action:g('action'),source:g('source'),dest:g('dest'),dir:g('dir'),port:g('port'),proto:g('proto')};}).filter(function(r){return r.action||r.dest||r.port;});
@@ -8679,7 +8684,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
     mcqList(main,MCQ,'Score');
   }
   function renderTickets(main){
-    main.innerHTML=crumb('Exit Tickets','Five-minute checks','One per topic plus a review ticket, three prompts each. Write, then reveal the model to self-mark.');
+    main.innerHTML=crumb('Exit Tickets','Five-minute checks','One per topic, three prompts each. Write, then reveal the model to self-mark.');
     TICKETS.forEach(function(tk){
       var d=document.createElement('div'); d.className='ap1-ticket';
       d.innerHTML='<h3>Exit Ticket \u2014 '+esc(tk.t)+'</h3>'+tk.p.map(function(q,i){ return '<div class="ap1-tq">'+(i+1)+'. '+esc(q)+'</div>'+ta('',true)+'<div class="ap1-row"><button class="ap1-btn ghost ap3-tkrev" data-i="'+i+'">Show model</button></div><div class="ap1-model ap3-tkmodel" data-i="'+i+'" style="display:none">'+tk.m[i]+'</div>'; }).join('');
@@ -9594,7 +9599,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       var hots=n.querySelectorAll('.ap1-hot[data-h]');
       if(hots.length) return n.querySelectorAll('.ap1-hot.hit[data-h]').length>=hots.length;
       if(n.querySelector('.ap1-wifi')) return n.getAttribute('data-netok')==='1';
-      if(n.querySelector('.ap1-lrow') && !fbOk(n.querySelector('.ap1-logfb,.ap2-logfb'))) return false;
+      if(n.querySelector('.ap1-lrow') && !fbOk(n.querySelector('.ap1-logfb,.ap2-logfb,.ap3-aclfb,.ap3-ffb'))) return false;
       if(n.querySelector('.ap1-drill') && !fbOk(n.querySelector('.ap1-drillfb'))) return false;
       var cks=n.querySelectorAll('.ap1-check'), i;
       for(i=0;i<cks.length;i++){ var t=cks[i].closest('.ap1-task'); if(!fbOk(t&&t.querySelector('.ap1-fb'),isAttempt(id))) return false; }
@@ -9772,7 +9777,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       var id=U._apCur, pane=P[id]; if(!pane) return;
       if(id===cfg.home){ refreshHome(pane); return; }
       if(cfg.unlock&&cfg.unlock[id]) cfg.unlock[id](pane,api);
-      pane.querySelectorAll(RSEL).forEach(function(rv){ rv.classList.toggle('ap-dim',!!gateReason(rv)); });
+      pane.querySelectorAll(RSEL).forEach(function(rv){ var why=!!gateReason(rv); rv.classList.toggle('ap-dim',why); if(!why&&rv.parentNode){ var g=rv.parentNode.querySelector('.ap-gatemsg'); if(g) g.remove(); } });
       pane.querySelectorAll('.ap-score').forEach(function(s){ var t=s.closest('.ap1-task'); s.style.display=(t&&t.getAttribute('data-seen')==='1')?'':'none'; });
       var st=stepsOf(pane,id), d=0, curSet=false;
       var chips=pane.querySelectorAll('.ap-chip');
@@ -10093,6 +10098,135 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       er1:function(pane){ F.addScores(pane,/\[(\d+) points?\]/); },
       er2:function(pane){ F.addScores(pane,/\[(\d+) points?\]/); },
       check:function(pane,api){ var r=pane.querySelector('.ap2-redraw'); if(r) r.onclick=function(){ api.rerender('check'); }; }
+    }
+  });
+})();
+
+/* ---------- Unit 3 configuration (Securing Networks) ---------- */
+(function(){
+  var F=window.APFlow, U=window.APUnit3; if(!F||!U) return;
+  var mk=F.mk, btn=F.btn;
+  function vis(m){ return !!m && m.style.display!=='none'; }
+  function hint(task,summary,html){ if(!task||task.querySelector('.ap-hintd')) return; var q=task.querySelector('.ap1-q'); var d=mk('details','ap-hintd','<summary>'+summary+'</summary>'+html); if(q) q.parentNode.insertBefore(d,q.nextSibling); else task.insertBefore(d,task.firstChild); }
+  var AXES='<b>Type</b> = where it acts: physical space, digital (technical), or rules and policy (managerial). <b>Function</b> = when it acts: before the attack (preventative), during it (detective), or after it (corrective).';
+  var FWHOW='Each row is one rule. The firewall reads rules <b>top to bottom and stops at the first match</b>, so specific allows go above the final deny-all. Type <b>ALL</b> for “any” (“any” and “*” are accepted too). <b>Inbound</b> = coming into the network the firewall protects; <b>Outbound</b> = leaving it. Leave spare rows empty.';
+  function readTask(pane,code){
+    var t=mk('div','ap1-task ap-readtask','<div class="ap1-q">Finished Topic '+code+'?</div><p class="ap1-story" style="margin:0 0 8px">Before you tick this off, check you could explain the <b>misconceptions</b> and the <b>exam trap</b> above to a classmate in your own words. The “Do it in the lab” buttons take you to the activities for this topic.</p>');
+    var b=btn('ap1-btn ap-readbtn','✓ I’ve read Topic '+code);
+    b.onclick=function(){ var on=t.getAttribute('data-read')!=='1'; t.setAttribute('data-read',on?'1':'0'); b.textContent=on?'✓ Marked as read — click to undo':'✓ I’ve read Topic '+code; b.classList.toggle('ghost',on); };
+    t.appendChild(b); pane.appendChild(t);
+  }
+  function blanks(n){ var a=[]; for(var i=0;i<n;i++) a.push(''); return a; }
+  var mcqCounter=function(total){ return function(p){ var a=0,c=0; p.querySelectorAll('.ap1-task .ap1-fb').forEach(function(f){ if(f.classList.contains('good')){a++;c++;} else if(f.classList.contains('bad')) a++; }); return 'Answered '+a+' of '+total+' · '+c+' correct'; }; };
+  /* move a story-level activity (table + buttons + feedback + model) into a numbered task box */
+  function wrap(pane,first,qhtml,extraBefore){
+    var t=mk('div','ap1-task ap-added','<div class="ap1-q">'+qhtml+'</div>');
+    first.parentNode.insertBefore(t,first);
+    if(extraBefore) t.appendChild(extraBefore);
+    var n=first, stop=pane.querySelector('.ap1-task:not(.ap-added)');
+    while(n && n!==stop && !(n.classList&&n.classList.contains('ap1-task'))){ var nx=n.nextSibling; t.appendChild(n); n=nx; }
+    return t;
+  }
+
+  F.enhance(U,{
+    flow:['t31','t32','t33','t34','t35','drills','sa','sb','sc','sd','se','sf','mcq','er1','er2','tickets','check'],
+    ref:['pacing','gloss','align'],
+    noStrip:['t31','t32','t33','t34','t35'],
+    revealSel:'.ap1-reveal,.ap1-reveal2,.ap3-revacl,.ap3-revf,.ap3-tkrev',
+    steps:{
+      t31:['Read the notes'],t32:['Read the notes'],t33:['Read the notes'],t34:['Read the notes'],t35:['Read the notes'],
+      drills:['Name the attack','Port drill','IDS vs IPS','ACL first-match'],
+      sa:['Read the ARP tables','Why ARP believed it','The certificate warning','Explain the printing','The live port','Risk register'],
+      sb:['Spot the flaws','Write the spec','Classify the policy','Draft the policy','MAC filtering?','Signal leakage','Climate control'],
+      sc:['Design segments','Rules at each boundary','Unpatchable controllers','Pick the technique','Why guests get a segment','Vendor access'],
+      sd:['Place the firewalls','Firewall A rules','Firewall B rules','Trace every rule','The RDP packet','Answer the manager'],
+      se:['Flag shadowed rules','Why rule 4 fails','The other dead rules','Why rule 9 can’t help','RDP and Telnet','Rewrite the list','Worse than nothing'],
+      sf:['Baseline + flags','The scan','The beacon','Entry 11','Entry 12','The benign rows','Pick detectors','Place them'],
+      mcq:blanks(30),
+      er1:['A · Evaluation','B · Findings','C · Rule 5','D · Rewrite','E · Contractor'],
+      er2:['A · Baseline','B · Departures','C · The scan','D · Classify','D · Placement','E · Triage','F · IPS?'],
+      tickets:['3.1','3.2','3.3','3.4','3.5'],
+      check:blanks(12)
+    },
+    stripTitle:{ mcq:'Questions — click a number to jump', check:'Mixed set — click a number to jump', er1:'Parts — 20 points in all', er2:'Parts — 25 points in all', tickets:'One ticket per topic', drills:'Four drills' },
+    compact:{ mcq:true, check:true },
+    attempt:['mcq','check'],
+    stepSel:{ tickets:'.ap1-ticket' },
+    doneAny:function(n){
+      if(n.classList.contains('ap-readtask')) return n.getAttribute('data-read')==='1';
+      if(n.classList.contains('ap1-ticket')){ var t=n.querySelectorAll('textarea'); for(var i=0;i<t.length;i++) if(F.tl(t[i])<3) return false; return true; }
+      return undefined;
+    },
+    gate:function(rv,task){
+      if(rv.classList.contains('ap3-revacl')){ if(vis(task&&task.querySelector('.ap3-aclmodel'))) return ''; var fb=task&&task.querySelector('.ap3-aclfb'); if(!fb||!fb.textContent.trim()) return 'Flag the rules you think can never fire and press Check shadowed rules first.'; return ''; }
+      if(rv.classList.contains('ap3-revf')){ if(vis(task&&task.querySelector('.ap3-fbase'))) return ''; var ta=task&&task.querySelector('textarea'); if(ta&&F.tl(ta)<F.MIN) return 'Write your baseline sentence first, then flag the entries and press Check my flags.'; var fb3=task&&task.querySelector('.ap3-ffb'); if(!fb3||!fb3.textContent.trim()) return 'Flag the entries that depart from the baseline and press Check my flags first.'; return ''; }
+      if(rv.classList.contains('ap3-tkrev')){ var m=rv.parentNode.nextElementSibling; if(vis(m)) return ''; var t2=rv.parentNode.previousElementSibling; if(t2&&t2.tagName==='TEXTAREA'&&F.tl(t2)<3) return 'Write your answer first — then check it against the model.'; return ''; }
+      if(task && rv.classList.contains('ap1-reveal') && task.querySelector('.ap2-reg')){ if(vis(task.querySelector('.ap1-model'))) return ''; var fb2=task.querySelector('.ap1-fb'); if(!fb2||!fb2.classList.contains('good')) return 'Fill in every field, then press Check completeness — the model register opens once yours is complete.'; return ''; }
+      if(task && rv.classList.contains('ap1-reveal') && task.querySelector('.ap4-fwtbl')){ if(vis(task.querySelector('.ap1-model'))) return ''; var fb4=task.querySelector('.ap1-fb'); if(!fb4||!fb4.textContent.trim()) return 'Write your rules and press Check rule table first — then compare with a model table.'; return ''; }
+      return undefined;
+    },
+    why:{
+      drills:'Exam questions describe a behavior and expect the attack, port or tool by name. These drills make that recall quick.',
+      sa:'On a flat office network, one poisoned table can put an attacker between every device and the gateway. Reading this evidence is how support staff catch it.',
+      sb:'Public Wi-Fi gets added to museums, libraries and schools all the time, often by contractors. Knowing which settings matter, and why, is how you push back on a weak proposal.',
+      sc:'Factories and hospitals run machines that can’t be patched. Segmentation is how real networks keep those machines away from everything else.',
+      sd:'Firewall rules decide what the internet can reach. Writing rules that each trace to a requirement is a core job skill, and the free-response question is built on a rule table.',
+      se:'A firewall that looks strict on paper can still let everything through. Auditing inherited rules line by line is how admins find the one rule that undoes the rest.',
+      sf:'Intrusions often show up first in connection logs. Analysts read entries against a baseline to spot the scan, the beacon and the theft.'
+    },
+    counter:{ mcq:mcqCounter(30), check:mcqCounter(12), er1:F.scoreCounter(20), er2:F.scoreCounter(25) },
+    copy:{
+      er1:F.collect('AP Cybersecurity Unit 3 — Extended Response 1: Firewall Configuration Analysis'),
+      er2:F.collect('AP Cybersecurity Unit 3 — Extended Response 2: Network Detection and Log Analysis'),
+      tickets:F.collect('AP Cybersecurity Unit 3 — Exit Tickets','.ap1-ticket')
+    },
+    howto:'<b>How to work through this lab</b><ol>'+
+      '<li>Read the <b>topic notes</b> (3.1 → 3.5), then do the <b>Drills</b>.</li>'+
+      '<li>Work through Scenarios <b>A → F</b>. Each section lists its steps at the top and ticks them off as you go; <b>Back</b> and <b>Next</b> sit at the bottom.</li>'+
+      '<li>Finish with the <b>Practice</b> bank, both <b>Extended Responses</b> (mark yourself against the scoring guide), the <b>Exit Tickets</b> and the <b>Unit 3 Check</b>.</li>'+
+      '<li>Written answers: write yours first, then open the model and compare.</li></ol>'+
+      '<p>Teachers: the <b>Pacing guide</b> links each day of the 26-period plan to its activity. Student work stays put when they switch sections or close this window; it clears only when the page is reloaded.</p>',
+    fixAll:function(pane){
+      pane.querySelectorAll('.ap1-task').forEach(function(t){
+        if(t.querySelector('.ap2-type')) hint(t,'Need a reminder of type vs function?',AXES);
+        if(t.querySelector('.ap4-fwtbl')) hint(t,'How the rule table works',FWHOW);
+      });
+      /* restore each reveal button's own label after it is hidden again */
+      pane.querySelectorAll('.ap1-reveal').forEach(function(rv){ rv.setAttribute('data-lbl',rv.textContent); rv.addEventListener('click',function(){ setTimeout(function(){ var t=rv.closest('.ap1-task'), m=t&&t.querySelector('.ap1-model'); if(m&&m.style.display==='none') rv.textContent=rv.getAttribute('data-lbl'); },0); }); });
+      /* rule builders accept any / * / 0.0.0.0/0 for ALL */
+      pane.addEventListener('click',function(e){ var c=e.target.closest('.ap1-check'); if(!c) return; var t=c.closest('.ap1-task'); if(!t||!t.querySelector('.ap4-fwtbl')) return;
+        t.querySelectorAll('.ap4-fwin').forEach(function(f){ var v=String(f.value||'').trim().toLowerCase(); if(v==='any'||v==='*'||v==='0.0.0.0/0'||v==='all') f.value='ALL'; }); },true);
+    },
+    fix:{
+      t31:function(p){ readTask(p,'3.1'); }, t32:function(p){ readTask(p,'3.2'); }, t33:function(p){ readTask(p,'3.3'); }, t34:function(p){ readTask(p,'3.4'); }, t35:function(p){ readTask(p,'3.5'); },
+      sa:function(pane){
+        var t=pane.querySelector('.ap1-task[data-ti="4"]'), tags=t&&t.querySelector('.ap1-tags'); if(!tags) return;
+        var d=mk('div','ap-sub','Before you check: which <b>switch feature</b> addresses this port? <input class="ap2-in ap-mini" placeholder="name the feature" style="max-width:240px;margin-left:6px"> <span style="color:#7f8ba2">(the feedback tells you if you’re right)</span>');
+        tags.parentNode.insertBefore(d,tags.nextSibling);
+      },
+      se:function(pane){
+        var story=pane.querySelector('.ap1-story'); if(story) story.innerHTML=story.innerHTML.replace(/\s*<b>Click every rule that can never fire<\/b> to flag it as shadowed\./,'');
+        var tbl=pane.querySelector('.ap3-acl'); if(!tbl) return;
+        var t=wrap(pane,tbl,'<b>Start here.</b> <b>Click every rule that can never fire</b> to flag it as shadowed, then press <b>Check shadowed rules</b>. Click a rule again to unflag it.');
+        /* rule 9 is unreachable for traffic to the college, so flagging it is not marked wrong */
+        var chk=t.querySelector('.ap3-checkacl');
+        if(chk) chk.onclick=function(){ var right=0,total=0,wrong=0,nine=false; t.querySelectorAll('.ap3-aclrow').forEach(function(tr){ var num=+tr.cells[0].textContent, sus=tr.getAttribute('data-sus')==='1', fl=tr.classList.contains('flag'); tr.classList.remove('ok','miss','over');
+            if(num===9){ if(fl){ nine=true; tr.classList.add('ok'); } return; }
+            if(sus) total++; if(sus&&fl){ right++; tr.classList.add('ok'); } else if(sus&&!fl) tr.classList.add('miss'); else if(!sus&&fl){ wrong++; tr.classList.add('over'); } });
+          var fb=t.querySelector('.ap3-aclfb'), ok=right===total&&wrong===0;
+          var note=nine?' <br><b>Rule 9:</b> fair flag — for traffic to the college it is never reached, because rule 3 allows it first. It isn’t counted either way, since it would still catch inbound traffic addressed outside 10.30.0.0/16.':'';
+          fb.className='ap1-fb ap3-aclfb '+(ok?'good':'bad');
+          fb.innerHTML=(ok?'✓ Correct — rules 4, 5, 7 and 8 are all shadowed by rule 3 (Allow ALL inbound to the whole /16). First-match-wins means evaluation never reaches them.':('You found '+right+' of '+total+' shadowed rules'+(wrong?(', and over-flagged '+wrong):'')+'. Look for rules below rule 3 whose destination is inside 10.30.0.0/16.'))+note; };
+      },
+      sf:function(pane){
+        var story=pane.querySelector('.ap1-story'); if(story) story.innerHTML=story.innerHTML.replace(/\s*<b>Click every entry that departs from the baseline<\/b> to flag it\./,'');
+        var tbl=pane.querySelector('.ap1-log'); if(!tbl) return;
+        var ta=document.createElement('textarea'); ta.className='ap1-ta sm'; ta.placeholder='Normal traffic here is … (when, from which hosts, to where, over which port)';
+        wrap(pane,tbl,'<b>1.</b> State the <b>baseline</b> in one sentence, then <b>click every entry that departs from it</b> and press <b>Check my flags</b>. Click an entry again to unflag it.',ta);
+      },
+      er1:function(pane){ F.addScores(pane,/\[(\d+)\]/); },
+      er2:function(pane){ F.addScores(pane,/\[(\d+)\]/); },
+      check:function(pane,api){ var r=pane.querySelector('.ap3-redraw'); if(r) r.onclick=function(){ api.rerender('check'); }; }
     }
   });
 })();
