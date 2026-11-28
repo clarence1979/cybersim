@@ -7777,9 +7777,9 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
     {q:'Explain how a digital signature is produced and verified. Name the key used at each step and the two properties verification establishes.',
      model:'<b>Producing:</b> the sender hashes the message and encrypts the hash with their own <b>private key</b> \u2014 that encrypted hash is the signature, sent alongside the message. <b>Verifying:</b> the recipient decrypts the signature with the sender\u2019s <b>public key</b> to recover the original hash, independently hashes the received message, and compares. If they match, verification establishes <b>authenticity</b> (only the private-key holder could have produced it) and <b>integrity</b> (the message has not changed since signing).'},
     {q:'The payment instruction was signed with the employee\u2019s credentials and the system accepted it. Explain why the signature was technically valid and what that reveals about what signatures do and do not prove.',
-     model:'The signature was <b>technically valid</b> because it was produced with the employee\u2019s genuine private key (obtained when they authenticated to the fake portal), so it verified correctly against their public key. This reveals the limit of signatures: they prove <b>who signed and that the content is unaltered</b> \u2014 they do <b>not</b> prove the signer <i>intended</i> the action or was not deceived. A validly signed instruction from a tricked user is still validly signed. Authenticity and integrity are not the same as intent or good faith.'},
+     model:'The signature was <b>technically valid</b> because it really was produced with the employee\u2019s own signing key: the fake page relayed their sign-in and approval through to the real finance system (an adversary-in-the-middle), so the instruction was signed exactly as any approval by that employee would be, and it verified correctly against their public key. This reveals the limit of signatures: they prove <b>who signed and that the content is unaltered</b> \u2014 they do <b>not</b> prove the signer <i>intended</i> the action or was not deceived. A validly signed instruction from a tricked user is still validly signed. Authenticity and integrity are not the same as intent or good faith.'},
     {q:'Name the third property that digital signatures provide, and explain why it makes the employee\u2019s position difficult even though they were deceived.',
-     model:'The third property is <b>non-repudiation</b>: because only the employee\u2019s private key could have produced the signature, they cannot credibly deny having authorised it. That is precisely what makes their position difficult \u2014 the cryptography attests that <i>their</i> key approved the payment, so \u201cit wasn\u2019t me / I was tricked\u201d is hard to sustain against a valid signature. Non-repudiation is a feature (it stops false denials) that becomes a trap for a deceived but genuine signer.'},
+     model:'The third property is <b>non-repudiation</b>: because only the employee\u2019s private key could have produced the signature, they cannot credibly deny having authorized it. That is precisely what makes their position difficult \u2014 the cryptography attests that <i>their</i> key approved the payment, so \u201cit wasn\u2019t me / I was tricked\u201d is hard to sustain against a valid signature. Non-repudiation is a feature (it stops false denials) that becomes a trap for a deceived but genuine signer.'},
     {q:'Recommend three controls that address different points in this chain. At least one must come from a previous unit, and each must state its mechanism.',
      model:'Examples (any three at different points, each with a mechanism): <b>1 (prior unit \u2014 Unit 1):</b> phishing-resistant training + reporting, mechanism: the employee verifies the sender/link out-of-band before acting, breaking the delivery step. <b>2:</b> a <b>hardware security key</b> for authentication, mechanism: it checks the requesting site\u2019s identity before responding, so it produces nothing on the fake portal \u2014 the credentials are never handed over. <b>3:</b> never allow click-through on certificate errors for finance systems (policy + browser config), mechanism: removes the human override that discarded the identity assurance. Also creditable: out-of-band payment verification (call-back on a known number) so a single signed instruction can\u2019t move money; and CA/certificate pinning for the real portal.'}
   ];
@@ -9733,7 +9733,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       pane.addEventListener('change',function(e){ var s=e.target.closest('.ap1-sel'); if(s){ var r=s.closest('.ap1-matchrow'); if(r) r.classList.remove('ap-rok','ap-rbad'); } refresh(); });
       pane.addEventListener('input',function(){ refresh(); });
       pane.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ') && e.target.matches && e.target.matches('.ap1-hot,.ap1-lrow')){ e.preventDefault(); e.target.click(); } });
-      if(id===cfg.home){ decorateHome(pane); a11y(pane); return; }
+      if(id===cfg.home){ decorateHome(pane); if(cfg.fix&&cfg.fix[id]){ try{ cfg.fix[id](pane,api); }catch(err){} } a11y(pane); return; }
       if(cfg.fixAll) { try{ cfg.fixAll(pane,id,api); }catch(err){ if(window.console) console.warn('APFlow fixAll '+id,err); } }
       if(cfg.fix&&cfg.fix[id]) { try{ cfg.fix[id](pane,api); }catch(err){ if(window.console) console.warn('APFlow fix '+id,err); } }
       buildWhy(pane,id);
@@ -9866,7 +9866,8 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
   '.ap-copymsg{color:#b6f0cf;font-size:12.5px}'+
   '.ap2-line.ap-miss{background:#1a1f29;color:#8c97ab;text-decoration:line-through;text-decoration-color:#7d3540;border-color:#3a2a30}'+
   '.ap-hintd{background:#0c1622;border:1px dashed #2a3a58;border-radius:8px;padding:6px 10px;margin:-2px 0 10px;color:#b6c4de;font-size:12.5px}.ap-hintd summary{cursor:pointer;color:#8fd0f0;font-weight:600}.ap-hintd[open] summary{margin-bottom:5px}'+
-  '.ap-readtask .ap-readbtn{margin-top:4px}';
+  '.ap-readtask .ap-readbtn{margin-top:4px}'+
+  '.ap-demosteps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}.ap-demostep{background:#0b1220;border:1px solid #26324a;border-radius:8px;padding:7px 11px;font-size:13px;color:#cfe0f5;cursor:pointer}.ap-demostep:hover{border-color:#3a597f}.ap-demostep.cur{border-color:#2f7bff}.ap-demostep[data-ok="1"]{border-color:#2f7d55;background:#0f2a1c;color:#b6f0cf}.ap-ds-ic{display:inline-block;width:14px;font-weight:700}';
   var stE=document.createElement('style'); stE.textContent=css; document.head.appendChild(stE);
   window.APFlow=APFlow;
 })();
@@ -10344,6 +10345,64 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       check:function(pane,api){ var r=pane.querySelector('.ap4-redraw'); if(r) r.onclick=function(){ api.rerender('check'); }; }
     }
   });
+})();
+
+/* ---------- Unit 5 sample configuration (Digital Signatures & Certificates) ---------- */
+(function(){
+  var F=window.APFlow, U=window.APUnit5; if(!F||!U) return;
+  var mk=F.mk;
+  F.enhance(U,{
+    home:'about',
+    flow:['demo','scenario','mcq'],
+    revealSel:'.rev,.ap1-reveal',
+    steps:{
+      demo:['Secrecy','Proof'],
+      scenario:['What a certificate is','Why the warning','How signing works','Why it was valid','Non-repudiation','Three controls'],
+      mcq:['','','','','']
+    },
+    stripTitle:{ demo:'Two goals — find the right key for each', mcq:'Questions — click a number to jump' },
+    compact:{ mcq:true },
+    attempt:['mcq'],
+    stepSel:{ demo:'.ap-demostep' },
+    doneAny:function(n){
+      if(n.classList.contains('ap-demostep')) return n.getAttribute('data-ok')==='1';
+      var c=n.querySelector('.chk'); if(c){ var fb=n.querySelector('.ap1-fb'); return !!fb && (fb.classList.contains('good')||fb.classList.contains('bad')); }
+      return undefined;
+    },
+    counter:{ mcq:function(p){ var a=0,c=0; p.querySelectorAll('.ap1-task .ap1-fb').forEach(function(f){ if(f.classList.contains('good')){a++;c++;} else if(f.classList.contains('bad')) a++; }); return 'Answered '+a+' of 5 · '+c+' correct'; } },
+    why:{
+      demo:'Every HTTPS site, signed software update and secure email depends on using the right key for the job. Mixing up the two directions is the most common mistake on this topic.',
+      scenario:'Fake portals with certificate warnings are a common way payment fraud starts. Knowing what a certificate and a signature actually prove tells you exactly what was lost when the warning was ignored.'
+    },
+    copy:{ scenario:F.collect('AP Cybersecurity Unit 5 sample — The Certificate Nobody Checked') },
+    howto:'<b>How to work through this sample</b><ol>'+
+      '<li>Start with the <b>Key-direction demo</b>: find the right key for secrecy and for proof.</li>'+
+      '<li>Then the <b>Scenario</b>: six written tasks. Write yours first, then open the model answer and compare.</li>'+
+      '<li>Finish with the five <b>Practice questions</b>.</li></ol>'+
+      '<p>Your work stays put when you switch sections or close this window; it clears only when the page is reloaded.</p>',
+    fix:{
+      about:function(pane){ var cards=pane.querySelector('.ap1-cards'); if(!cards) return; ['demo','scenario','mcq'].forEach(function(id){ var c=cards.querySelector('.ap1-card[data-go="'+id+'"]'); if(c) cards.appendChild(c); }); },
+      demo:function(pane){
+        var box=pane.querySelector('.ap5-demo'); if(!box) return;
+        var t=mk('div','ap1-task ap-added','<div class="ap1-q">Find the right key for each goal. Pick a goal, then click the key you would use — the feedback explains the wrong choices too.</div>');
+        box.parentNode.insertBefore(t,box);
+        var list=mk('div','ap-demosteps','<div class="ap-demostep cur" data-g="secret" role="button" tabindex="0"><span class="ap-ds-ic">○</span> <b>Secrecy:</b> only the recipient can read it</div><div class="ap-demostep" data-g="prove" role="button" tabindex="0"><span class="ap-ds-ic">○</span> <b>Proof:</b> it’s from me and unaltered</div>');
+        t.appendChild(list); t.appendChild(box);
+        var done=mk('div','ap1-fb good',''); t.appendChild(done);
+        function syncCur(){ var g=box.querySelector('.ap5-g.on'); list.querySelectorAll('.ap-demostep').forEach(function(s){ s.classList.toggle('cur',!!g&&s.getAttribute('data-g')===g.getAttribute('data-g')); }); }
+        list.querySelectorAll('.ap-demostep').forEach(function(s){ s.addEventListener('click',function(){ var b=box.querySelector('.ap5-g[data-g="'+s.getAttribute('data-g')+'"]'); if(b) b.click(); syncCur(); }); s.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); s.click(); } }); });
+        box.querySelectorAll('.ap5-g').forEach(function(b){ b.addEventListener('click',syncCur); });
+        box.querySelectorAll('.ap5-k').forEach(function(k){ k.addEventListener('click',function(){
+          var g=box.querySelector('.ap5-g.on'), fb=box.querySelector('.ap5-fb'); if(!g||!fb.classList.contains('good')) return;
+          var st=list.querySelector('.ap-demostep[data-g="'+g.getAttribute('data-g')+'"]'); st.setAttribute('data-ok','1'); st.querySelector('.ap-ds-ic').textContent='✓';
+          if(list.querySelectorAll('.ap-demostep[data-ok="1"]').length===2) done.innerHTML='✓ Both found. Say it until it’s automatic: <b>encrypt with the recipient’s public key for secrecy; sign with your own private key for proof.</b>';
+          else { var other=list.querySelector('.ap-demostep:not([data-ok="1"])'); if(other) fb.insertAdjacentHTML('beforeend',' <br>Now switch to the other goal: <b>'+other.querySelector('b').textContent.replace(':','')+'</b>.'); }
+        }); });
+      }
+    }
+  });
+  /* overview first in the sidebar, then the teaching order: concept (demo) -> application (scenario) -> check (practice) */
+  var m0=U.mount; U.mount=function(b){ var r=m0.apply(U,arguments); var aside=b.querySelector('.ap1-nav'); if(aside){ ['about','demo','scenario','mcq'].forEach(function(id){ var nb=aside.querySelector('.ap1-navb[data-go="'+id+'"]'); if(nb) aside.appendChild(nb); }); var ab=aside.querySelector('.ap1-navb[data-go="about"]'); if(ab){ ab.textContent='Overview'; ab.setAttribute('data-label','Overview'); } } return r; };
 })();
 
 </script>
