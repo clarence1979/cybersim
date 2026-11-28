@@ -6244,7 +6244,6 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       b.innerHTML=''+
       '<div class="burp-wrap">'+
         '<div class="burp-tabs">'+
-          ['proxy','Proxy'].join('')+
           '<button class="burp-tab '+(this.tab==='proxy'?'on':'')+'" data-t="proxy">Proxy</button>'+
           '<button class="burp-tab '+(this.tab==='history'?'on':'')+'" data-t="history">HTTP history</button>'+
           '<button class="burp-tab '+(this.tab==='repeater'?'on':'')+'" data-t="repeater">Repeater</button>'+
@@ -6301,7 +6300,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       var body=(edited.split('\n\n')[1]||''); var pathLine=edited.split('\n')[0]||'';
       var resp='', cls='';
       if(/username=admin/i.test(body)){ resp='HTTP/1.1 200 OK\n\nWelcome, admin. (Auth bypass demo: the server trusted a tampered field.)'; cls='bad'; State.addSkill&&State.addSkill('Burp: parameter tampering',20); }
-      else if(/price=1\b|price=0\b/i.test(body)){ resp='HTTP/1.1 200 OK\n\nOrder confirmed: 1 widget for $0.01. (Broken access control: price trusted from the client.)'; cls='bad'; State.addSkill&&State.addSkill('Burp: price tampering',20); }
+      else if(/price=1\b|price=0\b/i.test(body)){ resp='HTTP/1.1 200 OK\n\nOrder confirmed: 1 widget for $0.01. (Business-logic flaw: the server trusted a price sent by the client.)'; cls='bad'; State.addSkill&&State.addSkill('Burp: price tampering',20); }
       else if(/id=1008/i.test(pathLine)||/id=1008/i.test(edited)){ resp='HTTP/1.1 200 OK\n\nAccount 1008 \u2014 Jordan Blake \u2014 balance $12,340. (IDOR: you read another user\u2019s data.)'; cls='bad'; State.addSkill&&State.addSkill('Burp: IDOR',20); }
       else { resp='HTTP/1.1 200 OK\n\nRequest processed normally (nothing tampered).'; cls='ok'; }
       var r=$('#burp-resp',this.body); if(r){ r.className='burp-resp '+cls; r.innerHTML='<div class="burp-resplbl">Server response</div><pre>'+esc(resp)+'</pre>'; }
@@ -6405,9 +6404,9 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       T('Make                            : Canon');
       T('Camera Model Name               : Canon EOS 250D');
       T('Create Date                     : 2024:11:04 22:47:11','y');
-      T('GPS Latitude                    : 37 deg 48\' 51.2" S','g');
-      T('GPS Longitude                   : 144 deg 57\' 47.6" E','g');
-      T('GPS Position                    : -37.8142, 144.9632  (Melbourne Docklands)','g');
+      T('GPS Latitude                    : 37 deg 48\' 57.6" S','g');
+      T('GPS Longitude                   : 144 deg 56\' 45.6" E','g');
+      T('GPS Position                    : -37.8160, 144.9460  (Melbourne Docklands)','g');
       T('User Comment                    : do not forget the passphrase','y');
       T('');T('<span class="dim">↳ Metadata leaks a lot: exact time, camera, and GPS coordinates. Strip EXIF before sharing photos.</span>');
       State.addSkill&&State.addSkill('exiftool: read metadata',10);
@@ -6434,7 +6433,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
     CMD.strings=function(a){
       var f=arg(a)||'';
       if(/photo|jpg|jpeg|evidence/i.test(f)||f===ENV.evidence.file){
-        ['JFIF','Canon EOS 250D','do not forget the passphrase','PK\u0003\u0004','secret.txt','flag{exif_and_carving_ftw}'].forEach(function(s){T(esc(s));});
+        ['JFIF','Canon EOS 250D','do not forget the passphrase','PK\u0003\u0004','secret.txt','flag{exif_and_carving_ftw}','note to self: steghide passphrase = letmein'].forEach(function(s){T(esc(s));});
         T('<span class="dim">↳ strings dumps every readable run of text in a binary \u2014 fast way to spot hidden notes, URLs, or flags.</span>');
         State.addSkill&&State.addSkill('strings: find readable text',10); return;
       }
@@ -6457,7 +6456,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
     CMD.cat=function(a){
       var f=(a&&a[0])||'';
       if(f==='hidden.txt'){ if(ENV.evidence.extracted){ T(ENV.evidence.secret,'g'); return; } T('cat: hidden.txt: No such file or directory','r'); return; }
-      if(/secret\.txt$/.test(f)){ if(ENV.evidence.carved){ T('flag{exif_and_carving_ftw}','g'); return; } T('cat: '+esc(f)+': No such file or directory','r'); return; }
+      if(/secret\.txt$/.test(f)){ if(ENV.evidence.carved){ ENV.evidence.readSecret=true; T('flag{exif_and_carving_ftw}','g'); T('note to self: steghide passphrase = letmein'); T('<span class="dim">\u21b3 That is the passphrase for the photo. Try it in Steghide Studio (or: steghide extract -sf suspect_photo.jpg -p letmein).</span>'); return; } T('cat: '+esc(f)+': No such file or directory','r'); return; }
       return _cat?_cat.apply(this,arguments):T('cat: '+esc(f)+': No such file or directory','r');
     };
     var _help=CMD.help; CMD.help=function(){ _help&&_help(); T(''); T('  <span class="b">Forensics</span> <span class="dim">exiftool · binwalk [-e] · strings · steghide extract -sf <img> -p <pass> · foremost</span>'); };
@@ -6514,8 +6513,8 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
         '<div class="steg-out" id="steg-out"></div></div>';
       $('#steg-ext',v).onclick=function(){ var p=$('#steg-pass',v).value.trim(); var o=$('#steg-out',v);
         if(p===ENV.evidence.pass){ o.className='steg-out ok'; o.innerHTML='✔ Passphrase accepted. Hidden message recovered:<div class="steg-secret">\u201c'+esc(ENV.evidence.secret)+'\u201d</div>Wrote <b>hidden.txt</b>. Evidence secured.'; ENV.evidence.extracted=true; State.addSkill&&State.addSkill('steghide: crack passphrase',25); if(window.LabEvents)LabEvents.emit&&LabEvents.emit('forensics'); }
-        else { o.className='steg-out bad'; o.innerHTML='�’ Wrong passphrase \u2014 no data extracted. Steghide won\u2019t even confirm data is present without the right key.'; } };
-      $('#steg-hintbtn',v).onclick=function(){ var o=$('#steg-out',v); o.className='steg-out'; o.innerHTML='💡 Run <code>exiftool '+esc(ENV.evidence.file)+'</code> and <code>strings '+esc(ENV.evidence.file)+'</code> in the terminal \u2014 both leak the passphrase (<code>letmein</code>). Metadata and readable strings are always the first place a forensic examiner looks.'; };
+        else { o.className='steg-out bad'; o.innerHTML='✖ Wrong passphrase \u2014 no data extracted. Steghide won\u2019t even confirm data is present without the right key.'; } };
+      $('#steg-hintbtn',v).onclick=function(){ var o=$('#steg-out',v); o.className='steg-out'; o.innerHTML='💡 The metadata (<code>exiftool</code>) only says a passphrase exists. Find the passphrase itself: carve the hidden ZIP out with <code>binwalk -e '+esc(ENV.evidence.file)+'</code> and read its <code>secret.txt</code>, or run <code>strings '+esc(ENV.evidence.file)+'</code>. Examiners read metadata first, then look for hidden files.'; };
     }
   };
   window.Steg=Steg;
@@ -6716,14 +6715,14 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
     } else if(t.type==='written'){
       body='<textarea class="l6-ta" placeholder="'+esc(t.ph||'Type your answer\u2026')+'"></textarea><div class="l6-row"><button class="l6-btn ghost l6-reveal">Model answer</button></div><div class="l6-model" style="display:none">'+t.model+'</div>';
     }
-    return '<div class="l6-task" data-ti="'+i+'"><div class="l6-q"><span class="l6-no">'+(i+1)+'</span>'+t.q+'</div>'+body+'</div>';
+    return '<div class="l6-task" data-ti="'+i+'"><div class="l6-q"><span class="l6-no">'+(i+1)+'</span><span class="l6-qt">'+t.q+'</span></div>'+body+'</div>';
   }
   function wire(root,tasks){
     root.querySelectorAll('.l6-task').forEach(function(node){
       var t=tasks[+node.getAttribute('data-ti')]; if(!t||node._w)return; node._w=1;
       node.querySelectorAll('[data-open]').forEach(function(btn){ btn.onclick=function(){ try{ openTool(btn.getAttribute('data-open')); }catch(e){} }; });
       var rev=node.querySelector('.l6-reveal'); if(rev)rev.onclick=function(){ var m=node.querySelector('.l6-model'); var s=m.style.display==='none'; m.style.display=s?'block':'none'; rev.textContent=s?'Hide':(t.type==='text'?'Hint':'Model answer'); };
-      var conf=node.querySelector('.l6-confirm'); if(conf)conf.onclick=function(){ conf.classList.add('done'); conf.textContent='\u2713 '+conf.textContent.replace(/^\u2713\s*/,''); var fb=node.querySelector('.l6-fb'); if(fb){fb.className='l6-fb good';fb.textContent='Done.';} };
+      var conf=node.querySelector('.l6-confirm'); if(conf)conf.onclick=function(){ var why=t.check&&t.check(); if(why){ var wf=node.querySelector('.l6-fb'); if(wf){wf.className='l6-fb warn';wf.innerHTML=why;} return; } conf.classList.add('done'); conf.textContent='\u2713 '+conf.textContent.replace(/^\u2713\s*/,''); var fb=node.querySelector('.l6-fb'); if(fb){fb.className='l6-fb good';fb.textContent='Done.';} };
       var chk=node.querySelector('.l6-check'); var fb=node.querySelector('.l6-fb');
       if(t.type==='mcq'&&chk)chk.onclick=function(){ var s=node.querySelector('input[name=l6q'+node.getAttribute('data-ti')+']:checked'); if(!s){fb.className='l6-fb warn';fb.textContent='Choose an option.';return;} var ok=+s.value===t.a; fb.className='l6-fb '+(ok?'good':'bad'); fb.innerHTML=(ok?'\u2713 ':'\u2717 ')+t.why; };
       if(t.type==='text'&&chk)chk.onclick=function(){ var val=(node.querySelector('.l6-in').value||'').trim().toLowerCase(); var ok=t.answers.some(function(a){return val===a.toLowerCase();}); fb.className='l6-fb '+(ok?'good':'bad'); fb.innerHTML=ok?('\u2713 '+(t.ok||'Correct.')):('\u2717 '+(t.no||'Not quite \u2014 try the hint.')); };
@@ -6734,19 +6733,19 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
     return [
       {type:'do',q:'<b>Meet the proxy.</b> Burp sits between the browser and the server so you can pause and edit requests. Open it and read the <b>How it works</b> tab.',
         steps:['Open <b>Burp Suite</b> (or run <code>burpsuite</code>).','Read <b>How it works</b>, then go to the <b>Proxy</b> tab and make sure <b>Intercept is on</b>.'],
-        launch:[['burpsuite','Open Burp Suite']], confirm:'I opened Burp and turned Intercept on'},
+        launch:[['burpsuite','Open Burp Suite']], confirm:'I opened Burp and turned Intercept on', check:function(){ var B=window.Burp, s=ENV.burp||{}; if(!(B&&B.body)) return 'Not yet: open Burp Suite.'; if(!s.learn) return 'Not yet: read the <b>How it works</b> tab.'; if(!B.intercept) return 'Not yet: in the <b>Proxy</b> tab, turn <b>Intercept</b> on.'; return ''; }},
       {type:'mcq',q:'Why can Burp change values the website\u2019s form would never let you edit (like a hidden price field)?',
         o:['It hacks the server directly','The request pauses at the proxy on its way out, so you edit it after the browser builds it but before the server sees it','It guesses the admin password','It only works on your own computer\u2019s files'],a:1,
         why:'Burp is a man-in-the-middle for your own browser. The browser\u2019s rules (hidden fields, dropdowns, JS validation) are already applied; Burp lets you override them before the server receives the request.'},
       {type:'do',q:'<b>Parameter tampering.</b> Catch a login and log in as someone you\u2019re not.',
         steps:['In Burp\u2019s Proxy tab, click <b>\u201cSubmit a login\u201d</b> \u2014 the request is held.','In the editor, change <code>username=guest</code> to <code>username=admin</code>.','Click <b>Forward</b> and read the server response.'],
-        launch:[['burpsuite','Open Burp Suite']], confirm:'I logged in as admin by editing the request'},
+        launch:[['burpsuite','Open Burp Suite']], confirm:'I logged in as admin by editing the request', check:function(){ return (ENV.burp&&ENV.burp.login)?'':'Not yet: catch the login, change <code>username=guest</code> to <code>username=admin</code>, then click <b>Forward</b>.'; }},
       {type:'do',q:'<b>Client-side price.</b> Buy a $49.99 widget for a cent.',
         steps:['Click <b>\u201cCheckout a $49.99 widget\u201d</b> to hold the request.','Change <code>price=4999</code> to <code>price=1</code> and Forward.'],
-        launch:[['burpsuite','Open Burp Suite']], confirm:'I changed the price and the server accepted it'},
+        launch:[['burpsuite','Open Burp Suite']], confirm:'I changed the price and the server accepted it', check:function(){ return (ENV.burp&&ENV.burp.price)?'':'Not yet: catch the checkout, change <code>price=4999</code> to <code>price=1</code>, then click <b>Forward</b>.'; }},
       {type:'do',q:'<b>IDOR.</b> Read another user\u2019s account by changing one number.',
         steps:['Click <b>\u201cOpen my account page\u201d</b> (id=1007).','Change <code>id=1007</code> to <code>id=1008</code> and Forward \u2014 or use the <b>Repeater</b> tab to try several ids quickly.'],
-        launch:[['burpsuite','Open Burp Suite']], confirm:'I read account 1008 (not mine)'},
+        launch:[['burpsuite','Open Burp Suite']], confirm:'I read account 1008 (not mine)', check:function(){ return (ENV.burp&&ENV.burp.idor)?'':'Not yet: catch the account request (or use Repeater), change <code>id=1007</code> to <code>id=1008</code>, then Forward or Send.'; }},
       {type:'mcq',q:'All three bugs share one root cause. What is it?',
         o:['Weak passwords','The server trusted data sent by the client instead of checking it itself','The website used HTTP not HTTPS','The user clicked a phishing link'],a:1,
         why:'Parameter tampering, client-side pricing and IDOR all happen because the server trusted the client. The fix is server-side: re-check prices, look up the logged-in user, and enforce access control on every object.'},
@@ -6758,20 +6757,20 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
     return [
       {type:'do',q:'<b>The case.</b> A suspect\u2019s phone yielded <code>suspect_photo.jpg</code> \u2014 an ordinary-looking holiday snap. Start with its <b>metadata</b>.',
         steps:['Open the <b>Terminal</b> and run <code>exiftool suspect_photo.jpg</code>.','Note the GPS coordinates, the exact timestamp, and the <b>User Comment</b> field.'],
-        launch:[['__terminal','Open Terminal']], confirm:'I read the photo\u2019s metadata'},
+        launch:[['__terminal','Open Terminal']], confirm:'I read the photo\u2019s metadata', check:function(){ return (ENV.evidence&&ENV.evidence.exif)?'':'Not yet: run <code>exiftool suspect_photo.jpg</code> in the terminal.'; }},
       {type:'text',q:'What Melbourne location do the GPS coordinates point to? (one word)',answers:['docklands','docks'],ok:'Docklands \u2014 metadata placed the suspect at the scene.',no:'Look at the GPS Position line in the exiftool output.',
         model:'The exiftool GPS Position line resolves to <b>Melbourne Docklands</b>. Photo metadata routinely leaks exact location and time \u2014 which is why it matters both to investigators and to your own privacy.'},
       {type:'do',q:'<b>Look for hidden files.</b> The \u201cphoto\u201d may be more than an image.',
-        steps:['Run <code>binwalk suspect_photo.jpg</code> \u2014 notice a ZIP archive appended after the image.','Carve it out: <code>binwalk -e suspect_photo.jpg</code>, then <code>cat</code> the extracted <code>secret.txt</code>.','Also try <code>strings suspect_photo.jpg</code> to spot readable text fast.'],
-        launch:[['__terminal','Open Terminal']], confirm:'I carved out the hidden ZIP'},
+        steps:['Run <code>binwalk suspect_photo.jpg</code> \u2014 notice a ZIP archive appended after the image.','Carve it out: <code>binwalk -e suspect_photo.jpg</code>, then <code>cat</code> the extracted <code>secret.txt</code>. Read it carefully: you need it in step 5.','Also try <code>strings suspect_photo.jpg</code> to spot readable text fast.'],
+        launch:[['__terminal','Open Terminal']], confirm:'I carved out the hidden ZIP', check:function(){ var e=ENV.evidence||{}; if(!e.carved) return 'Not yet: run <code>binwalk -e suspect_photo.jpg</code>.'; if(!e.readSecret) return 'Almost: read the carved file with <code>cat _suspect_photo.jpg.extracted/secret.txt</code>.'; return ''; }},
       {type:'mcq',q:'A JPEG that also contains a ZIP appended after the image data \u2014 what technique is this, and what tool found it?',
         o:['Encryption, found by nmap','File concatenation / carving, found by binwalk','Phishing, found by Gophish','A virus, found by antivirus'],a:1,
         why:'Extra data appended after a valid image is a classic hiding trick; binwalk recognises the embedded file\u2019s signature and carves it out. strings and file also help.'},
       {type:'do',q:'<b>Steganography.</b> The metadata hinted \u201cdo not forget the passphrase.\u201d Extract what\u2019s hidden <i>inside</i> the image with Steghide.',
-        steps:['Open <b>Steghide Studio</b> (or run <code>steghide</code>).','Find the passphrase: it\u2019s leaked by <code>exiftool</code> and <code>strings</code> (it\u2019s <code>letmein</code>).','Enter it in the Extract tab and recover the hidden message.'],
-        launch:[['steg','Open Steghide Studio'],['__terminal','Open Terminal']], confirm:'I recovered the hidden message'},
+        steps:['Open <b>Steghide Studio</b> (or run <code>steghide</code>).','Find the passphrase. The metadata only says one exists; the note you carved out in step 3 gives it (and <code>strings</code> shows it too).','Enter it in the Extract tab and recover the hidden message.'],
+        launch:[['steg','Open Steghide Studio'],['__terminal','Open Terminal']], confirm:'I recovered the hidden message', check:function(){ return (ENV.evidence&&ENV.evidence.extracted)?'':'Not yet: enter the passphrase from <code>secret.txt</code> in Steghide Studio and click <b>Extract</b>.'; }},
       {type:'mcq',q:'How is steganography different from encryption?',
-        o:['They\u2019re the same thing','Encryption hides the <i>contents</i> of a message; steganography hides the <i>existence</i> of the message','Steganography is always unbreakable','Encryption only works on images'],a:1,
+        o:['They\u2019re the same thing','Encryption hides the contents of a message; steganography hides the fact that a message exists','Steganography is always unbreakable','Encryption only works on images'],a:1,
         why:'Encryption makes a message unreadable but obvious; steganography conceals that any message exists, by tucking it into the unused bits of a normal-looking file. Attackers combine both.'},
       {type:'written',q:'You\u2019re advising someone on privacy. What two habits stop the leaks you exploited in this investigation?',ph:'Two habits\u2026',
         model:'<b>1. Strip metadata</b> before sharing photos (remove EXIF/GPS) \u2014 most phones and tools can do this; it stops leaking your exact location and time. <b>2. Don\u2019t rely on \u201chidden\u201d as \u201csecure.\u201d</b> Steganography and appended files are trivially found; if data is sensitive, encrypt it with a strong passphrase (and don\u2019t write the passphrase in the file\u2019s metadata!). Defence in depth: assume anything shared can be inspected.'}
@@ -9411,6 +9410,102 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
     '.l5-flown{display:inline-flex;width:18px;height:18px;border-radius:50%;align-items:center;justify-content:center;background:#3d3270;color:#e6dcff;font:700 10px var(--mono);margin-bottom:4px}'+
     '.l5-flowst.ok .l5-flown{background:#2f8f5b;color:#fff}.l5-flowst.now .l5-flown{background:#f6a723;color:#1a1200}'+
     '.l5-flowar{align-self:center;color:#6b5f99;font-size:14px}';
+  var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
+})();
+
+/* ============================================================================
+   LAB 6 FIX (Web & Forensics)  (Nov 2026)
+   - Records real progress (Burp: How it works read, login / price / IDOR
+     shown; forensics: metadata read) so the worksheet's Done buttons can
+     check the work.
+   - A "How the pieces connect" strip at the top of Part A (Burp) and Part B
+     (forensics) ticks off each stage, so students see how each clue leads
+     to the next: metadata -> carved note -> passphrase -> hidden message.
+   ========================================================================== */
+(function(){
+  if(!window.Lab6 || typeof ENV==='undefined') return;
+  var $q=function(s,r){ return (r||document).querySelector(s); };
+  ENV.burp=ENV.burp||{};
+  ENV.evidence=ENV.evidence||{};
+
+  /* ---------- Burp progress ---------- */
+  var B=window.Burp;
+  if(B){
+    var _learn=B.drawLearn;
+    B.drawLearn=function(){ ENV.burp.learn=true; return _learn.apply(this, arguments); };
+    function noteReply(text){
+      text=text||'';
+      if(/Welcome, admin/.test(text)) ENV.burp.login=true;
+      if(/Order confirmed/.test(text)) ENV.burp.price=true;
+      if(/Account 1008|another user/.test(text)) ENV.burp.idor=true;
+    }
+    var _fwd=B.forward;
+    B.forward=function(){
+      var self=this, r=_fwd.apply(this, arguments);
+      Promise.resolve(r).then(function(){ var el=self.body && $q('#burp-resp', self.body); noteReply(el && el.textContent); });
+      return r;
+    };
+    var _rep=B.drawRepeater;
+    B.drawRepeater=function(v){
+      var r=_rep.apply(this, arguments);
+      var send=v && $q('#burp-repsend', v);
+      if(send) send.addEventListener('click', function(){ setTimeout(function(){ var el=$q('#burp-reprsp', v); noteReply(el && el.textContent); }, 0); });
+      return r;
+    };
+  }
+
+  /* ---------- forensics progress ---------- */
+  if(typeof CMD!=='undefined' && CMD.exiftool){
+    var _exif=CMD.exiftool;
+    CMD.exiftool=function(){ ENV.evidence.exif=true; return _exif.apply(this, arguments); };
+  }
+
+  /* ---------- "How the pieces connect" strips ---------- */
+  var FLOWS={
+    B:[['Proxy on','How it works + Intercept',function(){ return !!(ENV.burp.learn && B && B.intercept); }],
+       ['Tamper a login','guest → admin',function(){ return !!ENV.burp.login; }],
+       ['Change a price','4999 → 1',function(){ return !!ENV.burp.price; }],
+       ['Read account 1008','IDOR',function(){ return !!ENV.burp.idor; }],
+       ['The fix','never trust the client',function(){ return false; }]],
+    F:[['Read the metadata','exiftool',function(){ return !!ENV.evidence.exif; }],
+       ['Carve the hidden ZIP','binwalk -e',function(){ return !!ENV.evidence.carved; }],
+       ['Read secret.txt','it holds the passphrase',function(){ return !!ENV.evidence.readSecret; }],
+       ['Extract with Steghide','the hidden message',function(){ return !!ENV.evidence.extracted; }],
+       ['Protect yourself','strip metadata',function(){ return false; }]]
+  };
+  function drawFlow(box, steps){
+    var now=-1;
+    box.innerHTML='<div class="l6-flowh">How the pieces connect</div><div class="l6-flowrow">'+steps.map(function(f, k){
+      var ok=false; try{ ok=f[2](); }catch(e){}
+      var cls=ok?'ok':(now<0?(now=k,'now'):'');
+      return (k?'<span class="l6-flowar">→</span>':'')+'<div class="l6-flowst '+cls+'"><span class="l6-flown">'+(ok?'✓':(k+1))+'</span><b>'+f[0]+'</b><small>'+f[1]+'</small></div>';
+    }).join('')+'</div>';
+  }
+  var _go=Lab6.go;
+  Lab6.go=function(id){
+    var r=_go.apply(this, arguments);
+    clearInterval(Lab6._flowT);
+    if(FLOWS[id] && this._main){
+      var first=$q('.l6-task', this._main);
+      if(first){
+        var box=document.createElement('div'); box.className='l6-flow'; first.parentNode.insertBefore(box, first);
+        var steps=FLOWS[id]; drawFlow(box, steps);
+        Lab6._flowT=setInterval(function(){ if(!document.body.contains(box)){ clearInterval(Lab6._flowT); return; } drawFlow(box, steps); }, 700);
+      }
+    }
+    return r;
+  };
+
+  var css=''+
+    '.l6-flow{margin:4px 0 16px;padding:10px 12px;border:1px solid #4a3a26;border-radius:10px;background:#1a140d}'+
+    '.l6-flowh{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#e2c39a;margin-bottom:8px}'+
+    '.l6-flowrow{display:flex;align-items:stretch;gap:4px;flex-wrap:wrap}'+
+    '.l6-flowst{flex:1 1 90px;min-width:86px;padding:7px 7px;border-radius:8px;background:#241b11;border:1px solid #3d2f1f;color:#c8b49a;font-size:11.5px;line-height:1.3}'+
+    '.l6-flowst b{display:block;color:#f2e6d4;font-size:12px}.l6-flowst small{display:block;margin-top:2px;color:#a8957c}'+
+    '.l6-flowst.now{border-color:#f6a723;box-shadow:0 0 0 1px #f6a723 inset}.l6-flowst.ok{border-color:#2f8f5b;background:#123022}.l6-flowst.ok b{color:#9ff0c0}'+
+    '.l6-flown{display:inline-flex;width:18px;height:18px;border-radius:50%;align-items:center;justify-content:center;background:#4a3a26;color:#f2e6d4;font:700 10px var(--mono);margin-bottom:4px}'+
+    '.l6-flowst.ok .l6-flown{background:#2f8f5b;color:#fff}.l6-flowst.now .l6-flown{background:#f6a723;color:#1a1200}'+
+    '.l6-flowar{align-self:center;color:#7d6a52;font-size:14px}';
   var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 })();
 
