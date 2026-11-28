@@ -7238,7 +7238,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
   function renderDrills(main){
     main.innerHTML=crumb('Drills \u00b7 pacing-guide activities','Skills drills','Short, scored drills for the label-to-scenario habits the exam tests: <b>Malware ID</b> (Day 3), <b>Factor types</b> (Day 9), <b>Control classifier</b> (Days 13\u201315), and a <b>vulnerability</b> matcher.');
     var tasks=[
-      {type:'tags',n:1,q:'<b>Malware ID (4.1).</b> Given a symptom, name the family. Read behaviour, not vibes.',labels:['Virus','Worm','Trojan','Ransomware','Rootkit','Keylogger','Logic bomb','Fileless malware','Botnet','Spyware'],items:[
+      {type:'tags',n:1,q:'<b>Malware ID (4.1).</b> Given a symptom, name the family. Read behavior, not vibes.',labels:['Virus','Worm','Trojan','Ransomware','Rootkit','Keylogger','Logic bomb','Fileless malware','Botnet','Spyware'],items:[
         {text:'Spread to 40 machines overnight; nobody clicked anything and nobody was in the building.',ans:'Worm',why:'Self-propagation with no user action is the defining property of a worm.'},
         {text:'A free \u201cPDF converter\u201d works as advertised but also quietly installs a remote control channel.',ans:'Trojan',why:'Disguised as something the user wants to install \u2014 a trojan (the control channel it drops is a RAT).'},
         {text:'Every file now ends in .lockd and a note demands payment for a key.',ans:'Ransomware',why:'Encrypts data and demands payment \u2014 attacks availability (and confidentiality if data was copied first).'},
@@ -7444,7 +7444,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
         'Offline means the adversary already holds the stolen credential file and tests guesses on their own hardware, where nothing counts, locks, or logs \u2014 lockout/rate-limiting only exist on the live service they are no longer touching',
         'Because the passwords were encrypted',
         'Because the companies had firewalls'],a:1,
-        why:'Lockout and rate limiting are online defences: they count and throttle guesses at a live server. Once the file is stolen, the attacker never talks to that server again, so those defences can\u2019t apply. That\u2019s why storage (slow hash + salt) is what mattered.'},
+        why:'Lockout and rate limiting are online defenses: they count and throttle guesses at a live server. Once the file is stolen, the attacker never talks to that server again, so those defenses can\u2019t apply. That\u2019s why storage (slow hash + salt) is what mattered.'},
       {type:'written',n:6,q:'A Vane user had the password Summer2024!. Explain why it was among the small number recovered despite everything Vane did correctly, and state what would have protected that specific account.',ph:'Why it fell\u2026 what would have saved it\u2026',
         model:'Salting and a slow hash defeat wholesale cracking, but they don\u2019t protect a <b>weak, predictable</b> password. Summer2024! is a top dictionary/pattern guess (season+year+!), so even at a low guess rate it falls early \u2014 the attacker tries the obvious candidates first. What would have protected it: a <b>long, unique, unpredictable</b> password or passphrase (ideally from a password manager), and <b>MFA</b>, so a cracked password alone isn\u2019t enough.'}
     ];
@@ -7535,14 +7535,16 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       [9,'14:40','Security tool','real-time protection disabled','svc_backup',1],
       [10,'22:51','Logon','interactive logon succeeded','svc_backup',1],
       [11,'22:58','Network','connection to 10.9.0.20:445, 4.2 GB','svc_backup',1],
-      [12,'23:40','Log','security log cleared','svc_backup',1]
+      [12,'23:40','Log','security log cleared','svc_backup',1],
+      [13,'08:36 (Wed)','Logon','interactive logon succeeded','j.abara',0],
+      [14,'08:38 (Wed)','Process start','outlook.exe (parent: explorer.exe)','j.abara',0]
     ];
     main.innerHTML=crumb('Scenario F \u00b7 4.4 Detecting Attacks on Devices','Tuesday Night on WKS-114','You are reviewing endpoint evidence from a single workstation, WKS-114, at an accountancy firm. The assigned user works 08:30\u201317:00 and is <b>not</b> an administrator. The firm\u2019s file server is <b>10.9.0.20</b>. <b>Click every entry that departs from the baseline</b> to flag it.')+
       '<table class="ap1-log"><tr><th>#</th><th>Time</th><th>Event</th><th>Detail</th><th>Account</th></tr>'+
       rows.map(function(r){return '<tr class="ap1-lrow" data-sus="'+r[5]+'"><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td><td>'+esc(r[4])+'</td></tr>';}).join('')+'</table>'+
       ta('Baseline, in one or two sentences, citing the entries that establish it\u2026',true)+
       '<div class="ap1-row"><button class="ap1-btn ap4-checklog">Check my flags</button> <button class="ap1-btn ghost ap4-revbase">Show baseline + reading</button></div><div class="ap1-fb ap4-logfb"></div>'+
-      '<div class="ap1-model ap4-base" style="display:none"><b>Baseline:</b> the assigned user <b>j.abara</b> works 08:30\u201317:00 and is not an administrator; a normal day is that account, in hours, doing office work. <b>The whole sequence is the attack</b> \u2014 there is essentially no benign activity here once it starts. The give-aways: an Office app spawning PowerShell spawning network calls (1\u20133); a brand-new admin account and its actions running as <b>svc_backup</b> and <b>SYSTEM</b>, not j.abara; activity at 22:51\u201323:40, far outside working hours; and a 4.2 GB transfer to the file server followed by the log being cleared.</div>';
+      '<div class="ap1-model ap4-base" style="display:none"><b>Baseline:</b> the assigned user <b>j.abara</b> works 08:30\u201317:00 and is not an administrator; a normal day is that account, in hours, doing office work. Entries <b>13\u201314</b> (Wednesday morning) show a normal start: j.abara logs on in hours and opens Outlook from the desktop. <b>Entries 2\u201312 are the attack.</b> Entry 1 is borderline: opening a spreadsheet from email is normal on its own, but this one launched PowerShell (entry 2), so it is where the intrusion began. The give-aways: an Office app spawning PowerShell spawning network calls (1\u20133); a brand-new admin account and its actions running as <b>svc_backup</b> and <b>SYSTEM</b>, not j.abara; activity at 22:51\u201323:40, far outside working hours; and a 4.2 GB transfer to the file server followed by the log being cleared.</div>';
     var self=this;
     main.querySelectorAll('.ap1-lrow').forEach(function(tr){ tr.onclick=function(){ tr.classList.toggle('flag'); }; });
     main.querySelector('.ap4-revbase').onclick=function(){ var m=main.querySelector('.ap4-base'); m.style.display=m.style.display==='none'?'block':'none'; };
@@ -7576,7 +7578,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
      EXTENDED RESPONSE 1 — Device Security Analysis (29 pts)
      ====================================================================== */
   function renderER1(main){
-    main.innerHTML=crumb('Extended Response 1 \u00b7 29 points','Device Security Analysis','Modelled on the device-analysis free-response format: interpret evidence, then justify recommendations. The sources describe one workstation, used by a single finance-team member in a shared open-plan office, that accesses the payroll system.');
+    main.innerHTML=crumb('Extended Response 1 \u00b7 29 points','Device Security Analysis','Modeled on the device-analysis free-response format: interpret evidence, then justify recommendations. The sources describe one workstation, used by a single finance-team member in a shared open-plan office, that accesses the payroll system.');
     // Source 1: firewall table (read-only)
     appendHTML(main,'<h3>Source 1 \u00b7 Device firewall settings</h3><p class="ap1-story">IP <b>10.12.4.31</b>; internal network <b>10.12.0.0/16</b>; IT admin workstation <b>10.12.9.5</b>. Rules evaluated top to bottom, first match wins.</p>'+
       '<table class="ap2-mtable"><tr><th>#</th><th>Action</th><th>Source</th><th>Destination</th><th>Direction</th><th>Port</th><th>Protocol</th></tr>'+
@@ -7590,9 +7592,9 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       {type:'written',q:'<b>(A) [4]</b> Using Source 1, identify the two most serious firewall problems. For each, cite the rule number, name the exposed service, and explain the specific harm.',ph:'Finding 1\u2026 Finding 2\u2026',
         model:'<b>Rule 1</b> allows inbound <b>RDP (3389) from ALL</b> \u2014 anyone who can reach the machine gets an interactive remote-desktop path to it. <b>Rule 2</b> allows inbound <b>SMB (445) from ALL</b> \u2014 direct file-share access and a well-worn malware-spread route (this is the port a worm uses). Accept <b>Rule 5</b> (unrestricted outbound ALL) as an alternative, argued on exfiltration / C2. Two points per finding: rule number + service + specific harm.'},
       {type:'written',q:'<b>(B) [3]</b> Rule 3 was written to block a known malicious address (203.0.113.55). Does it function as intended? Justify by how the list is evaluated.',ph:'Works / doesn\u2019t, because\u2026',
-        model:'<b>It does not function.</b> Rules 1 and 2 sit above it and match inbound RDP and SMB from <i>any</i> source \u2014 which includes 203.0.113.55 \u2014 so that traffic is <b>allowed and evaluation stops before rule 3 is ever reached</b> (first match wins). One point: conclusion. One: naming rules 1/2 as the shadowing rules. One: citing first-match evaluation as the cause.'},
+        model:'<b>It does not function.</b> Rules 1 and 2 sit above it and match inbound RDP and SMB from <i>any</i> source \u2014 which includes 203.0.113.55 \u2014 so that traffic is <b>allowed and evaluation stops before rule 3 is ever reached</b> (first match wins). (Rule 3 still blocks that host on other ports, but rule 6 denies those anyway, so rule 3 adds nothing.) One point: conclusion. One: naming rules 1/2 as the shadowing rules. One: citing first-match evaluation as the cause.'},
       {type:'written',q:'<b>(C) [6]</b> Using Source 2, identify three distinct vulnerabilities and the mechanism by which each could be exploited. At least one must NOT involve software updates.',ph:'Three vulns + mechanisms\u2026',
-        model:'Any three, each with a mechanism: <b>OS 14 months unpatched</b> \u2192 publicly documented exploits apply. <b>Anti-malware signatures 9 months stale</b> \u2192 recent malware isn\u2019t recognised. <b>No disk encryption</b> \u2192 a stolen device yields readable payroll data. <b>No screen lock + auto-login in open-plan office</b> \u2192 any passer-by has an authenticated session (non-update finding). <b>Daily account is administrator</b> \u2192 any compromise owns the machine. <b>Supplier default \u2018admin\u2019 with unchanged password</b> \u2192 a known credential. <b>No backups</b> \u2192 ransomware/failure means total loss. Full marks require the mechanism, and at least one non-update item.'},
+        model:'Any three, each with a mechanism: <b>OS 14 months unpatched</b> \u2192 publicly documented exploits apply. <b>Anti-malware signatures 9 months stale</b> \u2192 recent malware isn\u2019t recognized. <b>No disk encryption</b> \u2192 a stolen device yields readable payroll data. <b>No screen lock + auto-login in open-plan office</b> \u2192 any passer-by has an authenticated session (non-update finding). <b>Daily account is administrator</b> \u2192 any compromise owns the machine. <b>Supplier default \u2018admin\u2019 with unchanged password</b> \u2192 a known credential. <b>No backups</b> \u2192 ransomware/failure means total loss. Full marks require the mechanism, and at least one non-update item.'},
       {type:'written',q:'<b>(D) [5]</b> Using Source 3, state the baseline, identify the departures, and explain what entries 3\u20136 indicate.',ph:'Baseline\u2026 departures\u2026 pattern 3\u20136\u2026',
         model:'<b>Baseline (1 pt):</b> the \u2018finance\u2019 account, from the console, during working hours (entries 1\u20132). <b>Departures (2 pts):</b> entries 3\u20137 \u2014 the \u2018admin\u2019 account, ~23:47\u201300:12 (outside hours), from <b>10.12.4.88</b>, an internal host. <b>Pattern 3\u20136 (2 pts):</b> repeated failures against \u2018admin\u2019 compressed into under a minute followed by a success = a <b>successful online password-guessing attack</b>; and the source being another internal host indicates <b>lateral movement</b> from an already-compromised machine, not an external intruder.'},
       {type:'written',q:'<b>(E) [3]</b> Explain how the Source 2 vulnerabilities and the Source 3 activity are connected. Identify the specific configuration weakness that made the log activity possible.',ph:'The link is\u2026',
@@ -7604,7 +7606,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
         {label:'Enable disk encryption + screen lock; remove auto-login & admin rights',type:'Technical',func:'Preventative',why:'Unreadable stolen disk; ends the open session; limits blast radius.'}
       ],model:'Two points per mitigation: correct dual classification + mechanism. Also creditable: configure isolated backups (technical, corrective). Award zero for the mechanism half wherever a control is only named.'},
       {type:'written',q:'(F continued) State the specific mechanism for each of your four mitigations.',ph:'1\u2026 2\u2026 3\u2026 4\u2026',
-        model:'Restrict inbound \u2192 the exposed RDP/SMB services can no longer be reached from arbitrary hosts. Disable default \u2018admin\u2019 \u2192 the guessed credential no longer exists. Patch + update signatures \u2192 documented flaws are closed and recent malware is recognised. Disk encryption + screen lock + remove auto-login/admin \u2192 stolen disk is unreadable, no unattended authenticated session, and a compromise can\u2019t own the machine.'}
+        model:'Restrict inbound \u2192 the exposed RDP/SMB services can no longer be reached from arbitrary hosts. Disable default \u2018admin\u2019 \u2192 the guessed credential no longer exists. Patch + update signatures \u2192 documented flaws are closed and recent malware is recognized. Disk encryption + screen lock + remove auto-login/admin \u2192 stolen disk is unreadable, no unattended authenticated session, and a compromise can\u2019t own the machine.'}
     ];
     mount(main,tasks);
     appendHTML(main,'<div class="ap1-fb warn" style="display:block;max-width:900px">Self-marking: 29 points total (A 4, B 3, C 6, D 5, E 3, F 8). Open each scoring guide after you write, not before.</div>');
@@ -9599,7 +9601,7 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       var hots=n.querySelectorAll('.ap1-hot[data-h]');
       if(hots.length) return n.querySelectorAll('.ap1-hot.hit[data-h]').length>=hots.length;
       if(n.querySelector('.ap1-wifi')) return n.getAttribute('data-netok')==='1';
-      if(n.querySelector('.ap1-lrow') && !fbOk(n.querySelector('.ap1-logfb,.ap2-logfb,.ap3-aclfb,.ap3-ffb'))) return false;
+      if(n.querySelector('.ap1-lrow') && !fbOk(n.querySelector('.ap1-logfb,.ap2-logfb,.ap3-aclfb,.ap3-ffb,.ap4-logfb'))) return false;
       if(n.querySelector('.ap1-drill') && !fbOk(n.querySelector('.ap1-drillfb'))) return false;
       var cks=n.querySelectorAll('.ap1-check'), i;
       for(i=0;i<cks.length;i++){ var t=cks[i].closest('.ap1-task'); if(!fbOk(t&&t.querySelector('.ap1-fb'),isAttempt(id))) return false; }
@@ -10227,6 +10229,119 @@ function forceRevealDesktop(){ const b=document.getElementById('boot'); if(b){ b
       er1:function(pane){ F.addScores(pane,/\[(\d+)\]/); },
       er2:function(pane){ F.addScores(pane,/\[(\d+)\]/); },
       check:function(pane,api){ var r=pane.querySelector('.ap3-redraw'); if(r) r.onclick=function(){ api.rerender('check'); }; }
+    }
+  });
+})();
+
+/* ---------- Unit 4 configuration (Securing Devices) ---------- */
+(function(){
+  var F=window.APFlow, U=window.APUnit4; if(!F||!U) return;
+  var mk=F.mk, btn=F.btn;
+  function vis(m){ return !!m && m.style.display!=='none'; }
+  function hint(task,summary,html){ if(!task||task.querySelector('.ap-hintd')) return; var q=task.querySelector('.ap1-q'); var d=mk('details','ap-hintd','<summary>'+summary+'</summary>'+html); if(q) q.parentNode.insertBefore(d,q.nextSibling); else task.insertBefore(d,task.firstChild); }
+  var AXES='<b>Type</b> = where it acts: physical space, digital (technical), or rules and policy (managerial). <b>Function</b> = when it acts: before the attack (preventative), during it (detective), or after it (corrective).';
+  var FWHOW='Each row is one rule. The firewall reads rules <b>top to bottom and stops at the first match</b>, so specific allows go above the final deny-all. Type <b>ALL</b> for “any” (“any” and “*” are accepted too). <b>Inbound</b> = coming into the device; <b>Outbound</b> = leaving it. Leave spare rows empty.';
+  function readTask(pane,code){
+    var t=mk('div','ap1-task ap-readtask','<div class="ap1-q">Finished Topic '+code+'?</div><p class="ap1-story" style="margin:0 0 8px">Before you tick this off, check you could explain the <b>misconceptions</b> and the <b>exam trap</b> above to a classmate in your own words. The “Do it in the lab” buttons take you to the activities for this topic.</p>');
+    var b=btn('ap1-btn ap-readbtn','✓ I’ve read Topic '+code);
+    b.onclick=function(){ var on=t.getAttribute('data-read')!=='1'; t.setAttribute('data-read',on?'1':'0'); b.textContent=on?'✓ Marked as read — click to undo':'✓ I’ve read Topic '+code; b.classList.toggle('ghost',on); };
+    t.appendChild(b); pane.appendChild(t);
+  }
+  function blanks(n){ var a=[]; for(var i=0;i<n;i++) a.push(''); return a; }
+  var mcqCounter=function(total){ return function(p){ var a=0,c=0; p.querySelectorAll('.ap1-task .ap1-fb').forEach(function(f){ if(f.classList.contains('good')){a++;c++;} else if(f.classList.contains('bad')) a++; }); return 'Answered '+a+' of '+total+' · '+c+' correct'; }; };
+  function wrap(pane,first,qhtml){
+    var t=mk('div','ap1-task ap-added','<div class="ap1-q">'+qhtml+'</div>');
+    first.parentNode.insertBefore(t,first);
+    var n=first, stop=pane.querySelector('.ap1-task:not(.ap-added)');
+    while(n && n!==stop && !(n.classList&&n.classList.contains('ap1-task'))){ var nx=n.nextSibling; t.appendChild(n); n=nx; }
+    return t;
+  }
+
+  F.enhance(U,{
+    flow:['t41','t42','t43','t44','drills','sa','sb','sc','sd','se','sf','mcq','er1','er2','tickets','check'],
+    ref:['pacing','gloss','align'],
+    noStrip:['t41','t42','t43','t44'],
+    revealSel:'.ap1-reveal,.ap1-reveal2,.ap4-revbase,.ap4-tkrev',
+    steps:{
+      t41:['Read the notes'],t42:['Read the notes'],t43:['Read the notes'],t44:['Read the notes'],
+      drills:['Malware ID','Factor types','Control classifier','Vulnerability matcher'],
+      sa:['Name the malware','Quote the evidence','Why the worm is urgent','Device 4’s weaknesses','Explain the mechanisms','The tablet','Risk register','The one change'],
+      sb:['Why patches add risk','What changed Day 0/2','The Day 11 beacon','Emergency patching','Compensating control','Classify the controls'],
+      sc:['MFA or not?','Name the factors','Proposal 1’s weakness','SMS vs app','Biometric problems','Fix the password rules','Final scheme'],
+      sd:['What a hash is','Hallam’s mistakes','Name the attacks','What a salt does','Why slow is safe','Why lockout didn’t help','Summer2024!'],
+      se:['Hardening list','Classify actions','Kiosk firewall','The RDP packet','Admin auto-login','Answer the manager'],
+      sf:['Baseline + flags','The 1–3 chain','The beacon','Entries 6–8','Entry 11','Entry 12','Pick detectors','Catches and costs'],
+      mcq:blanks(31),
+      er1:['A · Firewall','B · Rule 3','C · Weaknesses','D · The log','E · The link','F · Classify','F · Mechanisms'],
+      er2:['A · Password rules','B · No salt','C · Scheme','D · Stolen laptop','E · Personal laptops','F · Detection'],
+      tickets:['4.1','4.2','4.3','4.4','Review'],
+      check:blanks(12)
+    },
+    stripTitle:{ mcq:'Questions — click a number to jump', check:'Mixed set — click a number to jump', er1:'Parts — 29 points in all', er2:'Parts — 28 points in all', tickets:'One ticket per topic, plus a review', drills:'Four drills' },
+    compact:{ mcq:true, check:true },
+    attempt:['mcq','check'],
+    stepSel:{ tickets:'.ap1-ticket' },
+    doneAny:function(n){
+      if(n.classList.contains('ap-readtask')) return n.getAttribute('data-read')==='1';
+      if(n.classList.contains('ap1-ticket')){ var t=n.querySelectorAll('textarea'); for(var i=0;i<t.length;i++) if(F.tl(t[i])<3) return false; return true; }
+      return undefined;
+    },
+    gate:function(rv,task){
+      if(rv.classList.contains('ap4-revbase')){ if(vis(task&&task.querySelector('.ap4-base'))) return ''; var ta=task&&task.querySelector('textarea'); if(ta&&F.tl(ta)<F.MIN) return 'Write your baseline first, then flag the entries and press Check my flags.'; var fb=task&&task.querySelector('.ap4-logfb'); if(!fb||!fb.textContent.trim()) return 'Flag the entries that depart from the baseline and press Check my flags first.'; return ''; }
+      if(rv.classList.contains('ap4-tkrev')){ var m=rv.parentNode.nextElementSibling; if(vis(m)) return ''; var t2=rv.parentNode.previousElementSibling; if(t2&&t2.tagName==='TEXTAREA'&&F.tl(t2)<3) return 'Write your answer first — then check it against the model.'; return ''; }
+      if(task && rv.classList.contains('ap1-reveal') && task.querySelector('.ap2-reg')){ if(vis(task.querySelector('.ap1-model'))) return ''; var fb2=task.querySelector('.ap1-fb'); if(!fb2||!fb2.classList.contains('good')) return 'Fill in every field, then press Check completeness — the model register opens once yours is complete.'; return ''; }
+      if(task && rv.classList.contains('ap1-reveal') && task.querySelector('.ap4-fwtbl')){ if(vis(task.querySelector('.ap1-model'))) return ''; var fb4=task.querySelector('.ap1-fb'); if(!fb4||!fb4.textContent.trim()) return 'Write your rules and press Check rule table first — then compare with a model table.'; return ''; }
+      return undefined;
+    },
+    why:{
+      drills:'Exam questions describe a symptom or a setup and expect the right label. These drills make that recognition quick.',
+      sa:'Small clinics and offices face weeks exactly like this: different trouble on different machines. Naming what each one is decides how fast you have to act.',
+      sb:'Many breaches use flaws that already had a patch available. The gap between a patch being published and being installed is where attackers win or lose.',
+      sc:'Every school, hospital and bank has to decide how staff log in. Knowing which second factors actually stop attacks is how you choose well.',
+      sd:'Password files get stolen regularly. How the passwords were stored decides whether the breach is a nuisance or a disaster for every user.',
+      se:'Public kiosks and lobby PCs sit on real office networks. Hardening one is a routine IT job, and its rule table is the same skill the exam tests.',
+      sf:'When a workstation is compromised, its own logs tell the story. Analysts read them against what the user normally does to find where the attack began.'
+    },
+    counter:{ mcq:mcqCounter(31), check:mcqCounter(12), er1:F.scoreCounter(29), er2:F.scoreCounter(28) },
+    copy:{
+      er1:F.collect('AP Cybersecurity Unit 4 — Extended Response 1: Device Security Analysis'),
+      er2:F.collect('AP Cybersecurity Unit 4 — Extended Response 2: Authentication and Endpoint Detection'),
+      tickets:F.collect('AP Cybersecurity Unit 4 — Exit Tickets','.ap1-ticket')
+    },
+    howto:'<b>How to work through this lab</b><ol>'+
+      '<li>Read the <b>topic notes</b> (4.1 → 4.4), then do the <b>Drills</b>.</li>'+
+      '<li>Work through Scenarios <b>A → F</b>. Each section lists its steps at the top and ticks them off as you go; <b>Back</b> and <b>Next</b> sit at the bottom.</li>'+
+      '<li>Finish with the <b>Practice</b> bank, both <b>Extended Responses</b> (mark yourself against the scoring guide), the <b>Exit Tickets</b> and the <b>Unit 4 Check</b>.</li>'+
+      '<li>Written answers: write yours first, then open the model and compare.</li></ol>'+
+      '<p>Teachers: the <b>Pacing guide</b> links each day of the 23-period plan to its activity. Student work stays put when they switch sections or close this window; it clears only when the page is reloaded.</p>',
+    fixAll:function(pane){
+      pane.querySelectorAll('.ap1-task').forEach(function(t){
+        if(t.querySelector('.ap2-type')) hint(t,'Need a reminder of type vs function?',AXES);
+        if(t.querySelector('.ap4-fwtbl')) hint(t,'How the rule table works',FWHOW);
+      });
+      pane.querySelectorAll('.ap1-reveal').forEach(function(rv){ rv.setAttribute('data-lbl',rv.textContent); rv.addEventListener('click',function(){ setTimeout(function(){ var t=rv.closest('.ap1-task'), m=t&&t.querySelector('.ap1-model'); if(m&&m.style.display==='none') rv.textContent=rv.getAttribute('data-lbl'); },0); }); });
+      pane.addEventListener('click',function(e){ var c=e.target.closest('.ap1-check'); if(!c) return; var t=c.closest('.ap1-task'); if(!t||!t.querySelector('.ap4-fwtbl')) return;
+        t.querySelectorAll('.ap4-fwin').forEach(function(f){ var v=String(f.value||'').trim().toLowerCase(); if(v==='any'||v==='*'||v==='0.0.0.0/0'||v==='all') f.value='ALL'; }); },true);
+    },
+    fix:{
+      t41:function(p){ readTask(p,'4.1'); }, t42:function(p){ readTask(p,'4.2'); }, t43:function(p){ readTask(p,'4.3'); }, t44:function(p){ readTask(p,'4.4'); },
+      sf:function(pane){
+        var story=pane.querySelector('.ap1-story'); if(story) story.innerHTML=story.innerHTML.replace(/\s*<b>Click every entry that departs from the baseline<\/b> to flag it\./,'');
+        var tbl=pane.querySelector('.ap1-log'); if(!tbl) return;
+        var t=wrap(pane,tbl,'<b>1.</b> State the <b>baseline</b> (cite the entries that show it), then <b>click every entry that departs from it</b> and press <b>Check my flags</b>. Click an entry again to unflag it.');
+        /* entry 1 (Excel opened from Outlook) is normal on its own, so it is accepted either way */
+        var chk=t.querySelector('.ap4-checklog');
+        if(chk) chk.onclick=function(){ var right=0,total=0,wrong=0,one=null; t.querySelectorAll('.ap1-lrow').forEach(function(tr){ var num=+tr.cells[0].textContent, sus=tr.getAttribute('data-sus')==='1', fl=tr.classList.contains('flag'); tr.classList.remove('ok','miss','over');
+            if(num===1){ one=fl; if(fl) tr.classList.add('ok'); return; }
+            if(sus) total++; if(sus&&fl){ right++; tr.classList.add('ok'); } else if(sus&&!fl) tr.classList.add('miss'); else if(!sus&&fl){ wrong++; tr.classList.add('over'); } });
+          var fb=t.querySelector('.ap4-logfb'), ok=right===total&&wrong===0;
+          var note=' <br><b>Entry 1:</b> fair either way. Opening a spreadsheet from email is normal on its own; it matters because it launched PowerShell (entry 2).';
+          fb.className='ap1-fb ap4-logfb '+(ok?'good':'bad');
+          fb.innerHTML=(ok?'✓ Right: entries 2–12 are the intrusion, and 13–14 are j.abara’s normal Wednesday morning — the baseline to compare against.':('You flagged '+right+' of '+total+' attack entries (2–12)'+(wrong?(' and over-flagged '+wrong+' — entries 13–14 are the normal baseline'):'')+'. Green = correct, amber = missed, red = over-flagged.'))+note; };
+      },
+      er1:function(pane){ F.addScores(pane,/\[(\d+)\]/); },
+      er2:function(pane){ F.addScores(pane,/\[(\d+)\]/); },
+      check:function(pane,api){ var r=pane.querySelector('.ap4-redraw'); if(r) r.onclick=function(){ api.rerender('check'); }; }
     }
   });
 })();
